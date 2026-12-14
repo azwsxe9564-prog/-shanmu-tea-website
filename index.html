@@ -297,6 +297,68 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .skip-link:focus{transform:translateY(0);outline:3px solid var(--but);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.skip-link{transition:none}}
 </style>
+
+<style id="origin-journey-refinement">
+/* Origin journey: quiet editorial storytelling, inspired by Japanese agricultural sites. */
+#origin.origin-journey{position:relative;overflow:hidden;background:#1e392a;color:#f8f5ed;padding:clamp(68px,9vw,116px) 5vw}
+#origin .eyebrow{color:#d8b878}
+#origin h2.t{color:#f8f5ed}
+#origin .lead{color:rgba(248,245,237,.72);max-width:42em}
+#origin .origin-heading{display:flex;align-items:end;justify-content:space-between;gap:36px;margin-bottom:clamp(38px,6vw,70px)}
+#origin .origin-altitude{width:min(300px,34%);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding-bottom:8px}
+#origin .altitude-now{font:500 clamp(1.6rem,3vw,2.5rem)/1 "Noto Serif TC",serif;color:#e2bd7a;white-space:nowrap}
+#origin .altitude-now span,#origin .altitude-end{font:400 .76rem "Noto Sans TC",sans-serif;color:rgba(248,245,237,.65)}
+#origin .altitude-line{height:1px;background:rgba(248,245,237,.24);position:relative;overflow:hidden}
+#origin .altitude-line i{display:block;width:0;height:100%;background:#e2bd7a;transition:width .5s ease}
+#origin .origin-stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:start}
+#origin .origin-stage{min-width:0;opacity:.58;transition:opacity .35s,transform .35s}
+#origin .origin-stage.is-active{opacity:1;transform:translateY(-5px)}
+#origin .stage-visual{position:relative;aspect-ratio:4/5;overflow:hidden;background:#344f3d;border:1px solid rgba(248,245,237,.15);display:flex;align-items:center;justify-content:center}
+#origin .stage-visual:before{content:"";position:absolute;inset:0;background-size:cover;background-position:center;opacity:.78;transition:transform .7s}
+#origin .origin-stage:hover .stage-visual:before{transform:scale(1.04)}
+#origin .tea-field:before{background-image:linear-gradient(0deg,rgba(14,34,22,.42),transparent 65%),var(--img-terr)}
+#origin .tea-making:before{background:radial-gradient(ellipse at 50% 60%,rgba(219,187,126,.24),transparent 42%),repeating-linear-gradient(135deg,rgba(226,184,107,.08) 0 1px,transparent 1px 16px),linear-gradient(145deg,#536b50,#243d2d)}
+#origin .pasture:before{background-image:linear-gradient(0deg,rgba(14,34,22,.35),transparent 65%),var(--img-cow)}
+#origin .store-stop:before{background:linear-gradient(135deg,rgba(226,184,107,.12),transparent 60%),repeating-linear-gradient(90deg,rgba(248,245,237,.06) 0 1px,transparent 1px 22px),linear-gradient(145deg,#8c7655,#344b37)}
+#origin .stage-number,.stage-caption{position:absolute;z-index:1;left:15px;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+#origin .stage-number{top:13px;font:500 .72rem "Noto Sans TC",sans-serif;letter-spacing:.16em}
+#origin .stage-caption{bottom:13px;font:500 .62rem "Noto Sans TC",sans-serif;letter-spacing:.14em}
+#origin .leaf-mark,#origin .store-mark{position:relative;z-index:1;color:#f1d7a5;border:1px solid rgba(241,215,165,.58);width:82px;height:82px;display:grid;place-items:center;font:500 2rem "Noto Serif TC",serif;transform:rotate(-8deg)}
+#origin .store-mark{transform:none;letter-spacing:.18em}
+#origin .stage-copy{padding:18px 2px 0;border-top:1px solid rgba(248,245,237,.25);margin-top:14px}
+#origin .stage-kicker{font-size:.72rem;letter-spacing:.16em;color:#d8b878}
+#origin .stage-copy h3{font-size:1.08rem;font-weight:500;color:#f8f5ed;margin:7px 0}
+#origin .stage-copy p{font-size:.82rem;line-height:1.8;color:rgba(248,245,237,.68);margin:0}
+#seasons.tea-seasons{background:#f3f0e8;padding:clamp(64px,8vw,104px) 5vw}
+#seasons .season-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(30,57,42,.25);border-bottom:1px solid rgba(30,57,42,.25);margin-top:34px}
+#seasons .season-card{padding:24px 22px 26px;border-right:1px solid rgba(30,57,42,.16)}
+#seasons .season-card:last-child{border-right:0}
+#seasons .season-card span{font-size:.68rem;letter-spacing:.16em;color:#8c6239}
+#seasons .season-card h3{font-size:1.12rem;font-weight:500;color:#1e392a;margin:12px 0 8px}
+#seasons .season-card p{font-size:.82rem;line-height:1.8;color:#647064;margin:0}
+#seasons .season-note{font-size:.72rem;color:#7b8177;margin-top:15px}
+@media(max-width:800px){
+ #origin .origin-heading{display:block}
+ #origin .origin-altitude{width:100%;max-width:360px;margin-top:24px}
+ #origin .origin-stages{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}
+ #origin .origin-stage.is-active{transform:translateY(-3px)}
+ #seasons .season-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #seasons .season-card:nth-child(2){border-right:0}
+ #seasons .season-card:nth-child(-n+2){border-bottom:1px solid rgba(30,57,42,.16)}
+}
+@media(max-width:480px){
+ #origin .origin-stages{gap:22px 12px}
+ #origin .stage-copy h3{font-size:.94rem}
+ #origin .stage-copy p{font-size:.76rem}
+ #origin .stage-caption{font-size:.55rem;left:9px}
+ #origin .stage-number{left:9px}
+ #seasons .season-card{padding:18px 13px 20px}
+ #seasons .season-card h3{font-size:1rem}
+ #seasons .season-card p{font-size:.76rem}
+}
+@media(prefers-reduced-motion:reduce){#origin .origin-stage,#origin .stage-visual:before,#origin .altitude-line i{transition:none}}
+</style>
+
 </head>
 <body>
 <a class="skip-link" href="#menu">跳至主要內容</a>
@@ -324,7 +386,58 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 <div class="pr3"><div><b>01</b><h3>高山手摘</h3><p>海拔 1,200 公尺，只摘一心二葉。</p></div><div><b>02</b><h3>牧場直送</h3><p>當天清晨裝瓶，當天送到門市。</p></div><div><b>03</b><h3>現點現搖</h3><p>一杯一杯手作，等你來拿。</p></div></div></div>
 <div class="ph2 rv"><div class="im a" role="img" aria-label="採茶人用手摘下茶樹嫩芽" style="background-image:var(--img-hands)" data-speed=".05"></div><div class="im b" role="img" aria-label="牧場裡低頭吃乾草的乳牛" style="background-image:var(--img-cow)" data-speed="-.07"></div></div>
 </div>
-<div class="wrap"><div class="band" role="img" aria-label="山坡上層層排列的茶園"><div data-speed=".08"></div></div></div></section>
+<div class="wrap"><div class="band" role="img" aria-label="山坡上層層排列的茶園"><div data-speed=".08"></div></div></div>
+</section>
+
+<section id="origin" class="origin-journey">
+  <div class="wrap">
+    <div class="origin-heading">
+      <div>
+        <div class="eyebrow">FROM MOUNTAIN TO TABLE</div>
+        <h2 class="t">一片茶葉的旅程</h2>
+        <p class="lead">從山裡的一心二葉，到門市裡的一杯茶。沿著海拔慢慢往下，看看風味如何走進日常。</p>
+      </div>
+      <div class="origin-altitude" aria-label="產地旅程海拔由一千二百公尺下降至零公尺">
+        <span class="altitude-now" id="originAltitude">1,200<span>m</span></span>
+        <div class="altitude-line"><i id="originProgress"></i></div>
+        <span class="altitude-end">0m</span>
+      </div>
+    </div>
+    <div class="origin-stages" id="originStages">
+      <article class="origin-stage is-active" data-altitude="1200" data-step="01">
+        <div class="stage-visual tea-field"><span class="stage-number">01 / 04</span><span class="stage-caption">MOUNTAIN · 1,200M</span></div>
+        <div class="stage-copy"><span class="stage-kicker">山間・清晨</span><h3>茶園｜採下一心二葉</h3><p>晨霧還停留在山坡，依著茶樹生長的節奏，挑選適合製茶的嫩芽。</p></div>
+      </article>
+      <article class="origin-stage" data-altitude="850" data-step="02">
+        <div class="stage-visual tea-making"><span class="stage-number">02 / 04</span><span class="stage-caption">CRAFT · TEA MAKING</span><div class="leaf-mark" aria-hidden="true">葉</div></div>
+        <div class="stage-copy"><span class="stage-kicker">製茶・揉捻</span><h3>製茶廠｜留下茶的香氣</h3><p>經過萎凋、揉捻與乾燥，讓茶葉慢慢形成自己的香氣與風味。</p></div>
+      </article>
+      <article class="origin-stage" data-altitude="300" data-step="03">
+        <div class="stage-visual pasture"><span class="stage-number">03 / 04</span><span class="stage-caption">PASTURE · FRESH MILK</span></div>
+        <div class="stage-copy"><span class="stage-kicker">牧場・每日</span><h3>牧場｜把新鮮送下山</h3><p>以牧場鮮乳的溫潤，平衡茶香的層次；實際供應與配送資訊以品牌公告為準。</p></div>
+      </article>
+      <article class="origin-stage" data-altitude="0" data-step="04">
+        <div class="stage-visual store-stop"><span class="stage-number">04 / 04</span><span class="stage-caption">STORE · YOUR DAILY CUP</span><div class="store-mark" aria-hidden="true">山牧</div></div>
+        <div class="stage-copy"><span class="stage-kicker">門市・此刻</span><h3>門市｜成為日常的一杯</h3><p>茶與奶在此相遇，依照自己的喜好，選一杯今天想喝的味道。</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="seasons" class="tea-seasons">
+  <div class="wrap">
+    <div class="eyebrow">TEA THROUGH THE YEAR</div>
+    <h2 class="t">跟著四季，喝一杯當令的茶</h2>
+    <p class="lead">茶葉風味會隨季節、產區與製程而變化。以下以四季作為風味閱讀的示意，不代表固定採收或供應日期。</p>
+    <div class="season-grid">
+      <article class="season-card"><span>SPRING / 01</span><h3>春・清新回甘</h3><p>春日新芽，感受細緻、清爽的茶香印象。</p></article>
+      <article class="season-card"><span>SUMMER / 02</span><h3>夏・明亮爽朗</h3><p>適合冷泡與冰飲，讓茶感清楚地展開。</p></article>
+      <article class="season-card"><span>AUTUMN / 03</span><h3>秋・醇厚溫潤</h3><p>以較飽滿的香氣，陪伴轉涼的日常。</p></article>
+      <article class="season-card"><span>WINTER / 04</span><h3>冬・沉穩暖香</h3><p>熱茶慢慢入口，品味溫暖而悠長的尾韻。</p></article>
+    </div>
+    <p class="season-note">※ 實際茶款、採收季節與風味，依茶區、氣候及當季供應調整。</p>
+  </div>
+</section>
 
 <section id="menu" style="padding-top:0"><div class="wrap rv">
 <div class="eyebrow">MENU</div><h2 class="t">精選菜單<i class="tagx">價格示意</i></h2><p class="lead">從人氣推薦開始探索，也可以直接快速加入，或依照喜好客製每一杯。</p>
@@ -662,6 +775,28 @@ footer small{max-width:1180px;margin:30px auto 0;padding-top:18px;border-top:1px
 @media(max-width:700px){#stores .flt [aria-disabled="true"]{min-height:40px;padding:8px 10px;font-size:.78rem}#stores .store-disclaimer,#faq .faq-disclaimer{font-size:.78rem}}
 @media(max-width:650px){#dgroup .group-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 10px}#dgroup .group-row label:first-child{grid-column:1/-1}#dgroup .group-row label{min-width:0}#dgroup .group-row .qty-input{max-width:none;width:100%}#dgroup .group-row button{grid-column:2;justify-self:end;min-height:36px;padding:6px 4px}#dgroup .person-head input{width:min(62%,230px);min-width:0}}
 </style>
+
+
+<script id="origin-journey-interaction">
+(function(){
+ var root=document.getElementById('originStages');
+ if(!root)return;
+ var stages=[].slice.call(root.querySelectorAll('.origin-stage'));
+ var number=document.getElementById('originAltitude');
+ var progress=document.getElementById('originProgress');
+ function activate(stage){
+   stages.forEach(function(item){item.classList.toggle('is-active',item===stage)});
+   var altitude=Number(stage.dataset.altitude)||0;
+   if(number)number.innerHTML=altitude.toLocaleString('en-US')+'<span>m</span>';
+   if(progress)progress.style.width=((1200-altitude)/1200*100)+'%';
+ }
+ if(!('IntersectionObserver' in window)){activate(stages[0]);return}
+ var observer=new IntersectionObserver(function(entries){
+   entries.forEach(function(entry){if(entry.isIntersecting)activate(entry.target)});
+ },{rootMargin:'-35% 0px -45% 0px',threshold:0});
+ stages.forEach(function(stage){observer.observe(stage)});
+})();
+</script>
 
 </body>
 </html>

@@ -4671,6 +4671,76 @@ footer small{max-width:1180px;margin:30px auto 0;padding-top:18px;border-top:1px
 @media(prefers-reduced-motion:reduce){
  #menu .menu-search,#menu .tabs button{transition:none}
 }
+
+/* Customization and cart: make the ordering path feel like one coherent experience */
+#custom{background:linear-gradient(180deg,#f7f6f0 0%,#efeee6 100%)}
+#custom .eyebrow{display:flex;align-items:center;gap:13px}
+#custom .eyebrow:after{content:"";height:1px;width:52px;background:var(--car);opacity:.6}
+#custom h2.t{letter-spacing:.04em}
+#custom .lead{line-height:1.9;max-width:42em}
+#custom .simg{gap:clamp(30px,6vw,76px);align-items:start}
+#custom .pv{border-radius:5px;box-shadow:0 18px 46px rgba(30,57,42,.12);background-color:#e8e5d9}
+#custom .pv .nm{font-size:1.25rem;letter-spacing:.06em;padding:42px 22px 18px}
+#custom .cg{margin-bottom:25px;padding-bottom:19px;border-bottom:1px solid rgba(36,61,48,.14)}
+#custom .cg legend{font-size:.98rem;letter-spacing:.04em;margin-bottom:12px}
+#custom .dr{gap:8px;padding:3px 2px 10px}
+#custom .dr button{border-radius:3px;padding:9px 15px;font-size:.88rem;border-color:rgba(36,61,48,.2);transition:background .18s,border-color .18s}
+#custom .dr button[aria-pressed="true"]{background:var(--pine);border-color:var(--pine);color:#fff}
+#custom .chips{gap:9px}
+#custom .chips span{min-width:66px;text-align:center;padding:9px 17px;border-radius:3px;border:1px solid rgba(36,61,48,.2);font-size:.88rem}
+#custom .chips input:checked+span{background:var(--pine);border-color:var(--pine);color:#fff}
+#custom .gauge{gap:20px;color:var(--mute);font-size:.84rem}
+#custom .tip{border-radius:0 3px 3px 0;background:rgba(255,255,255,.58);line-height:1.8;padding:13px 16px;font-size:.88rem}
+#custom .tot{gap:12px;padding-top:20px;border-top:1px solid rgba(36,61,48,.16)}
+#custom .tot b{font-size:2rem;min-width:90px;color:var(--pine);letter-spacing:.015em}
+#custom .tot .btn{min-height:46px;border-radius:3px;padding:10px 20px;letter-spacing:.04em}
+#custom .tot .btn:first-of-type{flex:1}
+#custom .tot .btn.o{background:transparent;border:1px solid rgba(36,61,48,.35);color:var(--pine)}
+#dcart,#dgroup{border:1px solid rgba(36,61,48,.12);border-radius:7px;padding:0;color:var(--ink);background:var(--mist);box-shadow:0 24px 80px rgba(15,35,24,.25);max-height:88dvh}
+#dcart{width:min(92vw,540px)}
+#dcart::backdrop,#dgroup::backdrop{background:rgba(16,29,21,.48);backdrop-filter:blur(3px)}
+#dcart .dg{padding:30px 30px 26px}
+#dcart .dg h3,#dgroup .dg h3{font-size:1.55rem;letter-spacing:.045em;padding-bottom:14px;border-bottom:1px solid rgba(36,61,48,.15)}
+#dcart .ci{padding:15px 0;align-items:center;gap:16px}
+#dcart .ci-main b{font-size:.96rem;color:var(--pine);letter-spacing:.02em}
+#dcart .ci small{margin-top:4px;font-size:.8rem}
+#dcart .qty-control{gap:10px}
+#dcart .qty-control button{width:30px;height:30px;border-radius:3px}
+#dcart .ci-price{font-weight:700;color:var(--pine)}
+#dcart .ci button.remove{font-size:.78rem;font-weight:400;margin-top:5px}
+#dcart .tot{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;padding-top:18px;border-top:1px solid rgba(36,61,48,.16)}
+#dcart .tot b{font-size:1.7rem;color:var(--pine)}
+#dcart #send{grid-column:1/-1;width:100%;min-height:46px;border-radius:3px}
+#dcart #openGroup{border-radius:3px;min-height:44px}
+#dcart .dg>p{line-height:1.7}
+#dgroup .group-dg{padding:30px}
+#dgroup .group-intro{line-height:1.8}
+#dgroup .group-summary{border-radius:3px;border:1px solid rgba(36,61,48,.1);background:#eeeee5}
+#dgroup .group-bottom button{min-height:44px;border-radius:3px}
+@media(max-width:820px){
+ #custom .simg{gap:28px}
+ #custom .pv{max-width:340px;width:100%;margin:0 auto 8px}
+ #custom .tot{gap:9px}
+ #custom .tot .btn{padding:10px 12px;font-size:.86rem}
+}
+@media(max-width:560px){
+ #custom{padding-left:5vw;padding-right:5vw}
+ #custom .pv{max-width:280px}
+ #custom .cg{margin-bottom:20px;padding-bottom:15px}
+ #custom .dr button{font-size:.82rem;padding:8px 12px}
+ #custom .chips span{min-width:58px;padding:8px 12px;font-size:.83rem}
+ #custom .tot{display:grid;grid-template-columns:1fr 1fr}
+ #custom .tot b{grid-column:1/-1;font-size:1.8rem}
+ #custom .tot .btn{width:100%;min-width:0}
+ #dcart{width:100vw;max-width:none;max-height:90dvh;margin:auto 0 0;border-radius:12px 12px 0 0}
+ #dcart .dg{padding:26px 18px 22px}
+ #dcart .ci{gap:9px}
+ #dcart .ci-main b{font-size:.88rem}
+ #dgroup .group-dg{padding:26px 16px}
+}
+@media(prefers-reduced-motion:reduce){
+ #custom .dr button{transition:none}
+}
 </style>
 
 </body>

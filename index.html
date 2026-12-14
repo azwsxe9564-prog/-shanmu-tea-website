@@ -359,6 +359,42 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 @media(prefers-reduced-motion:reduce){#origin .origin-stage,#origin .stage-visual:before,#origin .altitude-line i{transition:none}}
 </style>
 
+
+<style id="navigation-accessibility-refinement">
+/* Navigation refinement: compact mobile browsing, clear keyboard access and section context. */
+html{scroll-behavior:smooth;scroll-padding-top:112px}
+.skip-link{position:fixed;z-index:200;top:8px;left:8px;transform:translateY(-160%);padding:12px 18px;background:var(--pine);color:#fff;border:2px solid #fff;border-radius:4px;font-size:.9rem}
+.skip-link:focus{transform:translateY(0);outline:3px solid var(--but);outline-offset:3px}
+header .nav a{position:relative;white-space:nowrap;transition:color .2s ease,background .2s ease}
+header .nav a[aria-current="location"]{color:var(--pine);font-weight:700}
+header .nav a[aria-current="location"]:after{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:2px;background:var(--car)}
+header a:focus-visible,header button:focus-visible,.car button:focus-visible{outline:3px solid var(--but);outline-offset:3px}
+#main-content{display:block}
+#main-content section[id]{scroll-margin-top:112px}
+@media(max-width:820px){
+ html{scroll-padding-top:124px}
+ header{border-radius:6px}
+ header .hd{flex-wrap:nowrap;gap:10px;min-width:0;padding:8px 12px}
+ header .brand{flex:none}
+ header .tools{flex:none;gap:8px}
+ header .nav{order:0;flex:1 1 auto;width:auto;min-width:0;display:flex;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;white-space:nowrap;padding:2px 0}
+ header .nav::-webkit-scrollbar{display:none}
+ header .nav a{flex:none;padding:9px 10px;font-size:.78rem}
+ header .nav a[aria-current="location"]:after{left:10px;right:10px;bottom:2px}
+ header .tools>.btn{display:none}
+ #main-content section[id]{scroll-margin-top:126px}
+}
+@media(max-width:560px){
+ header{left:2.5vw;right:2.5vw;top:7px}
+ header .hd{gap:6px;padding:7px 9px}
+ header .brand{font-size:.9rem;letter-spacing:.02em}
+ header .brand .mk{margin-right:5px}
+ header .nav a{font-size:.74rem;padding:8px 8px}
+ header .cartb{min-width:38px;min-height:38px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}header .nav a{transition:none}}
+</style>
+
 </head>
 <body>
 <a class="skip-link" href="#menu">跳至主要內容</a>
@@ -367,12 +403,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 <path d="M13.4 133 L86.6 133 L87 142 Q86.6 146 82 146 L18 146 Q13.4 146 13 142 Z" fill="rgba(255,255,255,.4)"/><path d="M13.4 133 L86.6 133" stroke="rgba(255,255,255,.75)" stroke-width=".8"/>
 <ellipse cx="50" cy="8" rx="44" ry="3.4" fill="rgba(255,255,255,.14)" stroke="rgba(255,255,255,.9)" stroke-width="1.5"/><ellipse cx="50" cy="8" rx="44" ry="3.4" fill="none" stroke="rgba(55,70,55,.38)" stroke-width=".5"/>
 <path d="M11 22 L17 22 L20 128 L16 128 Z" fill="url(#hl)"/><path d="M87.5 26 L90 26 L85.5 124 L83.5 124 Z" fill="rgba(255,255,255,.45)"/></symbol></svg>
+<a class="skip-link" href="#main-content">跳至主要內容</a>
 <header><div class="hd">
 <a class="brand" href="#top" aria-label="山牧茶事 首頁"><span class="mk" aria-hidden="true"></span>山牧茶事</a>
 <nav class="nav" aria-label="主選單"><a href="#top">首頁</a><a href="#menu">飲品菜單</a><a href="#about">品牌故事</a><a href="#stores">門市資訊</a><a href="#news">最新消息</a><a href="#custom">立即點單</a></nav>
 <div class="tools"><button class="cartb" id="cartb" type="button" aria-label="開啟我的點單">🧋<i id="cn">0</i></button><a class="btn b s" href="#custom">立即點單</a></div>
 </div></header>
 
+<main id="main-content">
 <div class="car" id="top" role="region" aria-roledescription="輪播" aria-label="最新活動" tabindex="0">
 <div class="sl on"><div class="bg" style="background-image:var(--img-hero);background-position:50% 68%"></div><div class="cn"><small>新品・春茶鮮奶</small><h1>清晨手摘的茶，<br>今早送到的奶</h1><p>一杯從山到牧場的好味道。鮮奶茶系列第二杯 8 折（示意活動）。</p><div class="hero-actions"><a class="btn b" href="#menu">逛逛飲品菜單</a><a class="hero-link" href="#about">認識山牧茶事 <span aria-hidden="true">↗</span></a></div></div></div>
 <div class="sl feat"><div class="blob"></div><div class="gl" style="--im:var(--img-p6)"><div class="lq"></div><div class="lg"></div><svg class="gs" aria-hidden="true"><use href="#glass"/></svg></div><div class="cn"><small>人氣推薦</small><h2>黑糖珍珠鮮奶 <span class="sz" aria-label="大杯">L</span></h2><p>黑糖的焦香，配上今早的鮮奶與 Q 彈珍珠，每一口都紮實。</p><a class="btn b" href="#custom">客製這一杯</a></div></div>
@@ -795,6 +833,35 @@ footer small{max-width:1180px;margin:30px auto 0;padding-top:18px;border-top:1px
    entries.forEach(function(entry){if(entry.isIntersecting)activate(entry.target)});
  },{rootMargin:'-35% 0px -45% 0px',threshold:0});
  stages.forEach(function(stage){observer.observe(stage)});
+})();
+</script>
+
+
+<script id="navigation-accessibility-interaction">
+(function(){
+ var nav=document.querySelector('header .nav');
+ if(!nav)return;
+ var links=[].slice.call(nav.querySelectorAll('a[href^="#"]'));
+ var sections=links.map(function(link){return document.querySelector(link.getAttribute('href'))}).filter(Boolean);
+ function setCurrent(id){
+   links.forEach(function(link){
+     if(link.getAttribute('href')==='#'+id)link.setAttribute('aria-current','location');
+     else link.removeAttribute('aria-current');
+   });
+ }
+ if(!('IntersectionObserver' in window)){setCurrent('top');return}
+ var observer=new IntersectionObserver(function(entries){
+   var visible=entries.filter(function(entry){return entry.isIntersecting})
+     .sort(function(a,b){return b.intersectionRatio-a.intersectionRatio});
+   if(visible[0])setCurrent(visible[0].target.id);
+ },{rootMargin:'-22% 0px -62% 0px',threshold:[0,.1,.25,.5]});
+ sections.forEach(function(section){observer.observe(section)});
+ links.forEach(function(link){
+   link.addEventListener('click',function(){
+     var id=link.getAttribute('href').slice(1);
+     setCurrent(id);
+   });
+ });
 })();
 </script>
 

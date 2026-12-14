@@ -1153,6 +1153,21 @@ footer small{max-width:1180px;margin:30px auto 0;padding-top:18px;border-top:1px
  .rowb .row4{right:max(4vw,calc(50vw - 640px));height:46%;gap:min(1.6vw,18px)}
 }
 
+
+/* Mobile finishing pass: preserve all drink artwork and improve touch comfort. */
+@media(max-width:700px){
+ #menu .tabs button{min-height:44px}
+ #menu .pc .pc-actions .btn{min-height:42px}
+ #custom .dr button{min-height:44px}
+ #dcart .dg{padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))}
+ #dgroup .group-dg{padding-bottom:calc(26px + env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:560px){
+ #dcart{max-height:calc(90dvh - env(safe-area-inset-top,0px))}
+ #dcart .dg{max-height:calc(90dvh - env(safe-area-inset-top,0px));overflow-y:auto;overscroll-behavior:contain}
+ #dgroup .group-dg{max-height:calc(90dvh - env(safe-area-inset-top,0px));overflow-y:auto;overscroll-behavior:contain}
+}
+
 </style>
 
 </body>

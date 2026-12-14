@@ -548,5 +548,95 @@ sim();cartUI();</script>
 @media(prefers-reduced-motion:reduce){#custom .dr button,#custom .chips span{transition:none}}
 </style>
 
+
+<style id="brand-content-refinement">
+/* Brand story: give the editorial content more room and reduce decorative weight. */
+#about{padding-top:clamp(72px,9vw,124px);padding-bottom:clamp(62px,8vw,108px)}
+#about .about{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(36px,6vw,88px);align-items:center}
+#about .about blockquote{font-size:clamp(1.7rem,3.1vw,2.55rem);line-height:1.75;letter-spacing:.035em}
+#about .pr3{gap:clamp(12px,2vw,24px);margin-top:clamp(26px,4vw,42px)}
+#about .pr3 div{border-top:1px solid var(--car);padding-top:12px}
+#about .pr3 b{font-size:1.35rem}
+#about .pr3 h3{font-size:.98rem;margin-top:5px}
+#about .pr3 p{font-size:.82rem;line-height:1.7}
+#about .ph2{height:min(58vw,500px)}
+#about .ph2 .im{border-radius:5px;box-shadow:0 12px 30px rgba(30,57,42,.12)}
+#about .ph2 .b{border:5px solid var(--mist)}
+#about .band{margin-top:clamp(34px,5vw,64px);border-radius:5px}
+/* Store locator: make cards calmer and improve scanability of location details. */
+#stores{padding-top:clamp(62px,8vw,104px);padding-bottom:clamp(62px,8vw,104px)}
+#stores .flt{gap:12px;margin:26px 0 24px;align-items:center}
+#stores .flt label{font-size:.86rem;color:var(--mute)}
+#stores .flt select{min-width:150px;min-height:42px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink);padding:8px 34px 8px 12px}
+#stores .stg{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#stores .st{padding:22px 20px;border-radius:5px;box-shadow:none;transition:border-color .2s,background .2s}
+#stores .st:hover{transform:none;border-color:rgba(30,57,42,.35);background:var(--mist)}
+#stores .st h3{font-family:"Noto Serif TC",serif;font-size:1.12rem;letter-spacing:.03em}
+#stores .st p{line-height:1.7;font-size:.84rem;margin:8px 0 14px}
+#stores .st .btn{min-height:38px;padding:8px 13px;font-size:.82rem}
+/* News: align date, label and title without oversized pill decorations. */
+#news{padding-top:clamp(62px,8vw,104px);padding-bottom:clamp(62px,8vw,104px)}
+#news .news{max-width:940px;margin-top:22px}
+#news .news li button{grid-template-columns:110px 74px minmax(0,1fr) 18px;gap:18px;padding:21px 4px}
+#news .news time{font-variant-numeric:tabular-nums;font-size:.84rem}
+#news .news b{border-radius:3px;padding:4px 7px;font-weight:500}
+#news .news span{font-size:.98rem;line-height:1.55;transition:color .2s}
+#news .news li button i{font-style:normal;color:var(--car);font-size:1.1rem}
+/* FAQ: larger touch targets and a restrained open state. */
+#faq{padding-top:clamp(62px,8vw,104px);padding-bottom:clamp(70px,9vw,116px)}
+#faq details{max-width:940px;padding:19px 4px;border-bottom:1px solid var(--line)}
+#faq summary{position:relative;list-style:none;padding:2px 42px 2px 0;font-size:.98rem;line-height:1.6}
+#faq summary::-webkit-details-marker{display:none}
+#faq summary::after{content:"＋";position:absolute;right:4px;top:0;color:var(--car);font-size:1.1rem;font-weight:400;transition:transform .2s}
+#faq details[open] summary::after{content:"－"}
+#faq details p{max-width:760px;margin:12px 42px 3px 0;font-size:.9rem;line-height:1.8}
+/* Footer: improve hierarchy while retaining existing links and brand colors. */
+footer{padding:clamp(44px,6vw,70px) 5vw 28px}
+footer .fg{grid-template-columns:minmax(220px,1.8fr) repeat(3,minmax(110px,1fr));gap:clamp(18px,3vw,40px)}
+footer .fg>div:first-child p{max-width:290px;color:rgba(250,248,245,.76);font-size:.88rem;line-height:1.8}
+footer h4{font-size:.9rem;letter-spacing:.08em;margin-bottom:13px}
+footer a{font-size:.84rem;line-height:1.8;opacity:.78;transition:opacity .2s}
+footer a:hover{opacity:1;text-decoration:none}
+footer small{max-width:1180px;margin:30px auto 0;padding-top:18px;border-top:1px solid rgba(250,248,245,.16);font-size:.72rem;line-height:1.7}
+@media(max-width:900px){
+ #stores .stg{grid-template-columns:repeat(2,minmax(0,1fr))}
+ footer .fg{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+ #about{padding-top:58px;padding-bottom:54px}
+ #about .about{grid-template-columns:1fr;gap:28px}
+ #about .about blockquote{font-size:clamp(1.55rem,6vw,2rem)}
+ #about .pr3{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:25px}
+ #about .pr3 h3{font-size:.88rem}
+ #about .pr3 p{font-size:.76rem}
+ #about .ph2{height:76vw;max-height:420px}
+ #about .band{height:180px;margin-top:28px}
+ #stores .flt{align-items:stretch}
+ #stores .flt select{flex:1;min-width:0}
+ #stores .flt .btn{flex:1;min-width:0;text-align:center}
+ #stores .stg{grid-template-columns:1fr}
+ #news .news li button{grid-template-columns:86px 66px minmax(0,1fr) 14px;gap:9px;padding:16px 0}
+ #news .news time{font-size:.76rem}
+ #news .news span{font-size:.88rem}
+ #faq details{padding:17px 2px}
+ footer .fg{gap:22px 18px}
+}
+@media(max-width:420px){
+ #about .pr3{grid-template-columns:1fr;gap:14px}
+ #about .pr3 div{display:grid;grid-template-columns:34px 1fr;column-gap:8px;align-items:baseline}
+ #about .pr3 b{grid-row:span 2;font-size:1.2rem}
+ #about .pr3 h3{margin:0}
+ #about .pr3 p{margin:2px 0 0}
+ #news .news li button{grid-template-columns:1fr auto;gap:5px 10px}
+ #news .news time{grid-column:1}
+ #news .news b{grid-column:2;grid-row:1}
+ #news .news span{grid-column:1/-1;grid-row:2}
+ #news .news li button i{display:none}
+ footer .fg{grid-template-columns:1fr 1fr}
+ footer .fg>div:first-child{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){#about .ph2 .im,#stores .st,#faq summary::after,footer a{transition:none}}
+</style>
+
 </body>
 </html>

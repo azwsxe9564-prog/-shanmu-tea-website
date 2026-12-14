@@ -487,6 +487,16 @@ header a:focus-visible,header button:focus-visible,.car button:focus-visible{out
 @media(max-width:800px){#origin .stage-visual{aspect-ratio:4/5}}
 @media(prefers-reduced-motion:reduce){#origin .stage-visual:before{transition:none}#origin .origin-stage:hover .stage-visual:before{transform:none}}
 </style>
+
+<style id="menu-glass-ratio-final">
+/* Keep every menu drink visual portrait-oriented, matching the custom drink preview. */
+#menu .pc .im{aspect-ratio:4/5!important;overflow:hidden;isolation:isolate}
+#menu .pc .im>.gl.c{height:82%;max-height:calc(100% - 22px)}
+#menu .pc .im>.gl.c .gs{overflow:visible}
+#menu .pc .im .bd{z-index:3}
+@media(max-width:820px){#menu .pc .im{aspect-ratio:4/5!important}#menu .pc .im>.gl.c{height:82%}}
+@media(max-width:480px){#menu .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#menu .pc .im{aspect-ratio:4/5!important}#menu .pc .im>.gl.c{height:84%}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="hl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>

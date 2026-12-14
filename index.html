@@ -341,13 +341,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 
 <section id="stores"><div class="wrap rv">
 <div class="eyebrow">STORES</div><h2 class="t">門市查詢<i class="tagx">地址示意</i></h2>
-<div class="flt"><label for="city">縣市</label><select id="city"></select><a class="btn s b" href="#custom">LINE 點單（示意）</a><a class="btn s o" href="#stores">外送平台（示意）</a></div>
+<p class="store-disclaimer">目前門市名稱、地址與營業時間皆為版面示意，尚未提供實際導航或線上點單服務。</p><div class="flt"><label for="city">縣市</label><select id="city"></select><span class="btn s b" aria-disabled="true">LINE 點單（尚未串接）</span><span class="btn s o" aria-disabled="true">外送平台（尚未串接）</span></div>
 <div class="stg" id="stg"></div>
 </div></section>
 
 <section id="news" style="background:var(--soft)"><div class="wrap rv"><div class="eyebrow">NEWS</div><h2 class="t">最新消息<i class="tagx">示意</i></h2><ul class="news" id="newsl"></ul></div></section>
 
-<section id="faq"><div class="wrap rv"><div class="eyebrow">FAQ</div><h2 class="t">常見問題<i class="tagx">示意</i></h2>
+<section id="faq"><div class="wrap rv"><div class="eyebrow">FAQ</div><h2 class="t">常見問題<i class="tagx">示意</i></h2><p class="faq-disclaimer">以下內容為網站版面示意，正式營運前請依實際供應、檢驗與門市政策更新。</p>
 <details><summary>鮮奶從哪裡來？</summary><p>合作牧場每天清晨冷藏裝瓶，當天送到門市，不隔夜。</p></details>
 <details><summary>茶葉有做檢驗嗎？</summary><p>每批茶葉都會送檢，結果可在門市詢問。</p></details>
 <details><summary>乳糖不耐或吃素可以喝嗎？</summary><p>高山烏龍與茉莉綠茶不含奶，可以安心喝；鮮奶茶含乳製品，請留意。</p></details>
@@ -409,7 +409,7 @@ $('confirmGroup').onclick=function(){var x=groupSummary();if(!x.cups){toast('請
 (function(){var m=[['😄','開心想慶祝','草莓鮮奶','粉嫩的草莓配鮮奶，今天的好心情值得一杯甜的。'],['😌','想放鬆一下','高山烏龍','花香清爽，慢慢喝，讓肩膀放下來。'],['😴','有點疲憊','黑糖珍珠鮮奶','黑糖的甜與珍珠的嚼勁，陪你撐過下午。'],['🥹','想被療癒','金萱鮮奶茶','天然乳香很溫柔，像有人輕輕說一句辛苦了。'],['🎯','想專心','檸檬紅茶','酸香清爽，讓腦袋重新整理一下。'],['🍃','平靜自在','抹茶鮮奶','抹茶的安靜香氣，配上柔和的鮮奶。'],['🌤️','心情輕盈','茉莉綠茶','茉莉花香乾淨清爽，剛好配好天氣。'],['✨','想嘗鮮','百香綠茶','酸甜百香加綠茶，給今天一點小驚喜。'],['🎁','犒賞自己','芋頭鮮奶','綿密芋泥配鮮奶，你今天值得一杯。'],['🧸','想懷舊','珍珠鮮奶茶','經典奶茶與珍珠，是熟悉的味道。']],f=$('qz');f.onchange=function(){var d=new FormData(f),k=d.get('m');if(k===null)return;var z=m[+k],hot=d.get('t')==='hot',p=P.filter(function(x){return x.n===z[2]})[0];$('res').innerHTML='<b>'+z[0]+' '+z[1]+'｜'+p.n+(hot?'（熱）':'')+'</b><p>'+z[3]+'</p><a class="btn b s" href="#custom" id="qgo">客製這一杯</a>';$('qgo').onclick=function(){st.i=p.i;st.ic=hot?4:2;sim()}}})();
 function promo(n){$('pk').textContent=n[1];$('pt').textContent=n[2];$('pb').textContent=n[3];var match=P.filter(function(p){return(n[2]+' '+n[3]).indexOf(p.n)>-1})[0];$('pgo').onclick=function(){if(match){st.i=match.i;sim()}$('dpromo').close()};$('dpromo').showModal()}
 $('newsl').innerHTML=N.map(function(n,k){return '<li><button data-n="'+k+'"><time>'+n[0]+'</time><b>'+n[1]+'</b><span>'+n[2]+'</span><i>›</i></button></li>'}).join('');$('newsl').onclick=function(e){var b=e.target.closest('[data-n]');if(b)promo(N[+b.dataset.n])};$('pgo').onclick=function(){$('dpromo').close()};
-(function(){var sel=$('city'),g=$('stg'),cs=['全部縣市'].concat(S.map(function(x){return x[0]}).filter(function(x,i,a){return a.indexOf(x)===i}));sel.innerHTML=cs.map(function(x){return '<option>'+x+'</option>'}).join('');function draw(){g.innerHTML=S.filter(function(x){return sel.value==='全部縣市'||x[0]===sel.value}).map(function(x){return '<div class="st"><h3>'+x[1]+'</h3><p>'+x[2]+'<br>營業時間 '+x[3]+'</p><a class="btn s o" href="#stores">導航（示意）</a></div>'}).join('')}sel.onchange=draw;draw()})();
+(function(){var sel=$('city'),g=$('stg'),cs=['全部縣市'].concat(S.map(function(x){return x[0]}).filter(function(x,i,a){return a.indexOf(x)===i}));sel.innerHTML=cs.map(function(x){return '<option>'+x+'</option>'}).join('');function draw(){g.innerHTML=S.filter(function(x){return sel.value==='全部縣市'||x[0]===sel.value}).map(function(x){return '<div class="st"><h3>'+x[1]+'</h3><p>'+x[2]+'<br>營業時間 '+x[3]+'</p><span class="btn s o" aria-disabled="true">地圖尚未串接</span></div>'}).join('')}sel.onchange=draw;draw()})();
 sim();cartUI();</script>
 
 <script>
@@ -636,6 +636,15 @@ footer small{max-width:1180px;margin:30px auto 0;padding-top:18px;border-top:1px
  footer .fg>div:first-child{grid-column:1/-1}
 }
 @media(prefers-reduced-motion:reduce){#about .ph2 .im,#stores .st,#faq summary::after,footer a{transition:none}}
+</style>
+
+
+<style id="content-integrity-refinement">
+#stores .store-disclaimer,#faq .faq-disclaimer{margin:12px 0 18px;color:var(--mute);font-size:.82rem;line-height:1.7}
+#stores .flt [aria-disabled="true"]{display:inline-flex;align-items:center;justify-content:center;opacity:.68;cursor:not-allowed;pointer-events:none}
+#stores .st [aria-disabled="true"]{display:inline-flex;align-items:center;justify-content:center;opacity:.68;cursor:not-allowed}
+#faq .faq-disclaimer{max-width:940px;margin:10px 0 18px;padding:10px 13px;border-left:2px solid var(--car);background:var(--soft)}
+@media(max-width:700px){#stores .flt [aria-disabled="true"]{min-height:40px;padding:8px 10px;font-size:.78rem}#stores .store-disclaimer,#faq .faq-disclaimer{font-size:.78rem}}
 </style>
 
 </body>

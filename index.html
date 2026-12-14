@@ -4618,6 +4618,59 @@ footer small{max-width:1180px;margin:30px auto 0;padding-top:18px;border-top:1px
  .car .ctl button{width:36px;height:36px}
 }
 @media(prefers-reduced-motion:reduce){.car .ctl button{transition:none}}
+
+/* Menu refinement: product browsing, not a generic catalogue */
+#menu .eyebrow{display:flex;align-items:center;gap:14px}
+#menu .eyebrow:after{content:"";height:1px;width:min(100px,16vw);background:var(--car);opacity:.55}
+#menu h2.t{display:flex;align-items:center;gap:12px;flex-wrap:wrap;letter-spacing:.045em}
+#menu .tagx{font:500 .68rem "Noto Sans TC",sans-serif;letter-spacing:.12em;padding:4px 10px;border-color:rgba(152,116,75,.5);color:var(--car);opacity:1}
+#menu .lead{max-width:42em;line-height:1.9}
+#menu .menu-tools{margin:30px 0 22px;align-items:center}
+#menu .menu-search{border-radius:3px;border-color:rgba(36,61,48,.22);background:rgba(255,255,255,.48);min-height:48px;transition:border-color .2s,background .2s}
+#menu .menu-search:focus-within{border-color:var(--car);background:#fff}
+#menu .menu-search input{min-width:0}
+#menu .menu-hint{line-height:1.7;letter-spacing:.025em}
+#menu .tabs{gap:9px;margin:0 0 26px}
+#menu .tabs button{min-height:40px;padding:7px 19px;border:1px solid rgba(36,61,48,.35);border-radius:2px;font-size:.9rem;letter-spacing:.04em;transition:background .2s,color .2s,border-color .2s}
+#menu .tabs button[aria-pressed="true"]{background:var(--pine);border-color:var(--pine);color:var(--mist)}
+#menu .tabs button:hover:not([aria-pressed="true"]){background:rgba(36,61,48,.07);border-color:var(--pine)}
+#menu .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+#menu .pc{border-radius:4px;border-color:rgba(36,61,48,.12);background:#fbfaf6;box-shadow:0 3px 14px rgba(30,57,42,.035)}
+#menu .pc:hover{transform:translateY(-5px);box-shadow:0 16px 30px rgba(30,57,42,.11)}
+#menu .pc .im{aspect-ratio:4/4.7;overflow:hidden;background-color:#f0eee5}
+#menu .pc .bd{top:11px;left:11px;border-radius:2px;padding:4px 9px;font-size:.68rem;letter-spacing:.08em}
+#menu .pc .tx{padding:15px 15px 16px;gap:5px}
+#menu .pc h3{font-size:1.08rem;letter-spacing:.035em}
+#menu .pc p{font-size:.82rem;line-height:1.75;color:#737b71}
+#menu .pc .pc-foot{margin-top:12px;padding-top:11px;border-top:1px solid rgba(36,61,48,.12)}
+#menu .pc .pc-price{font:600 .83rem "Noto Sans TC",sans-serif;letter-spacing:.025em;color:var(--pine)}
+#menu .pc .pc-actions{display:flex;gap:7px;margin-top:11px}
+#menu .pc .pc-actions .btn{flex:1;min-height:37px;padding:7px 5px;border-radius:2px;font-size:.78rem;letter-spacing:.025em;white-space:nowrap}
+#menu .menu-empty{border-radius:3px;line-height:1.8}
+@media(max-width:1000px){#menu .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
+@media(max-width:700px){
+ #menu .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ #menu .menu-tools{align-items:stretch}
+ #menu .menu-hint{font-size:.76rem}
+ #menu .tabs{gap:7px;margin-bottom:18px}
+ #menu .tabs button{min-height:37px;padding:6px 13px;font-size:.82rem}
+ #menu .pc .tx{padding:11px 11px 12px}
+ #menu .pc h3{font-size:.96rem}
+ #menu .pc p{font-size:.76rem;line-height:1.6;min-height:2.5em}
+ #menu .pc .pc-foot{margin-top:9px;padding-top:9px}
+ #menu .pc .pc-price{font-size:.73rem}
+ #menu .pc .pc-actions{gap:5px;margin-top:9px}
+ #menu .pc .pc-actions .btn{font-size:.7rem;min-height:35px;padding:6px 3px}
+ #menu .pc .bd{top:8px;left:8px;font-size:.62rem}
+}
+@media(max-width:360px){
+ #menu .grid{gap:9px}
+ #menu .pc .tx{padding:9px}
+ #menu .pc .pc-actions .btn{font-size:.66rem}
+}
+@media(prefers-reduced-motion:reduce){
+ #menu .menu-search,#menu .tabs button{transition:none}
+}
 </style>
 
 </body>

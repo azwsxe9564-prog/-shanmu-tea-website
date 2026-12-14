@@ -130,6 +130,15 @@ section{padding:clamp(64px,8vw,104px) 6vw}h2.t{font-weight:700;letter-spacing:.0
 .menu-tools{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:22px 0 18px}.menu-search{display:flex;align-items:center;gap:10px;width:min(100%,390px);padding:10px 14px;border:1px solid var(--line);background:rgba(255,255,255,.55)}.menu-search span{font-size:1.35rem;color:var(--car)}.menu-search input{width:100%;border:0;outline:0;background:transparent;color:var(--ink);font:inherit}.menu-hint{font-size:.84rem;color:var(--mute)}
 @media(max-width:820px){header{left:3vw;right:3vw;top:8px}.hd{padding:7px 12px}.nav{gap:0}.nav a{padding:7px 9px;font-size:.82rem}.car{height:78svh;min-height:560px}.cn{left:7vw;right:7vw;bottom:19%}.ctl{left:7vw}.menu-tools{align-items:flex-start;flex-direction:column;gap:8px}.menu-search{width:100%}}
 @media(max-width:480px){.brand{font-size:.98rem}.car{min-height:520px}.cn h1,.cn h2{font-size:2.15rem}}
+
+/* Group ordering and cart usability */
+#dcart .dg,#dgroup .dg{max-height:84vh;overflow:auto}
+#dcart .dg{width:100%}
+.ci{align-items:center}.ci-main{flex:1;min-width:0}.ci-price{white-space:nowrap;text-align:right}.qty-control{display:inline-flex;align-items:center;gap:9px;margin-top:6px}.qty-control button{width:26px;height:26px;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:3px;cursor:pointer}.ci button.remove{display:block;margin-left:auto}
+#dgroup{width:min(96vw,850px)}.group-dg{padding:28px}.group-intro,.group-note{color:var(--mute);font-size:.9rem}.group-top{display:flex;align-items:end;gap:12px;justify-content:space-between;margin:18px 0}.group-top label,.group-row label{display:grid;gap:5px;font-size:.82rem;color:var(--mute)}.group-top input,.group-row select,.group-row input{min-width:0;width:100%;padding:9px 10px;border:1px solid var(--line);background:var(--mist);color:var(--ink);font:inherit;border-radius:3px}
+.group-top input{min-width:190px}.group-person{border-top:1px solid var(--line);padding:14px 0}.person-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.person-head input{font:700 1rem inherit;border:0;border-bottom:1px solid var(--line);padding:6px;background:transparent;color:var(--ink);width:min(65%,260px)}.person-head button,.group-row button{border:0;background:none;color:var(--car);cursor:pointer}
+.group-row{display:grid;grid-template-columns:1.5fr .65fr .8fr .9fr .55fr auto;gap:8px;align-items:end;padding:9px 0;border-top:1px dashed var(--line)}.group-row label{font-size:.75rem}.group-row .qty-input{max-width:76px}.group-actions{margin:14px 0}.group-summary{background:var(--soft);padding:16px;margin:14px 0}.group-summary h4{margin:0 0 8px}.group-summary-line{display:flex;justify-content:space-between;gap:12px;padding:4px 0;font-size:.88rem}.group-bottom{display:flex;gap:10px;flex-wrap:wrap}.group-bottom button{flex:1}.group-note{font-size:.76rem;margin-bottom:0}
+@media(max-width:650px){#dgroup{width:100vw;max-width:none;max-height:94vh;margin:auto 0 0;border-radius:14px 14px 0 0}.group-dg{padding:24px 16px}.group-top{align-items:stretch;flex-direction:column}.group-top input{width:100%}.group-row{grid-template-columns:1fr 1fr 1fr;gap:7px}.group-row label:first-child{grid-column:span 3}.group-row button{grid-column:3;text-align:right}.group-bottom{flex-direction:column}}
 </style>
 </head>
 <body>
@@ -210,7 +219,8 @@ section{padding:clamp(64px,8vw,104px) 6vw}h2.t{font-weight:700;letter-spacing:.0
 <div class="toast" id="toast" role="status"></div>
 
 <dialog id="dpromo"><div class="dg"><form method="dialog"><button class="x" aria-label="關閉">✕</button></form><div class="eyebrow" id="pk">NEW</div><h3 id="pt">草莓鮮奶新上市</h3><p id="pb" style="color:var(--mute)">草莓果醬配上牧場鮮奶，限時鮮奶茶系列第二杯 8 折。（示意活動）</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn b s" href="#custom" id="pgo">去客製這杯</a><form method="dialog"><button class="btn o s">先逛逛</button></form></div></div></dialog>
-<dialog id="dcart"><div class="dg"><form method="dialog"><button class="x" aria-label="關閉">✕</button></form><h3>我的點單</h3><div id="cl"></div><div class="tot" style="margin-top:16px"><b id="ct">$0</b><button class="btn" id="send">送出點單（示意）</button></div><p style="font-size:.8rem;color:var(--mute);margin:10px 0 0">這是示範網站，不會真的送出訂單。</p></div></dialog>
+<dialog id="dcart"><div class="dg"><form method="dialog"><button class="x" aria-label="關閉">✕</button></form><h3>我的點單</h3><div id="cl"></div><div class="tot" style="margin-top:16px"><b id="ct">$0</b><button class="btn" id="send">確認示範訂單</button></div><button class="btn o" id="openGroup" style="width:100%;margin-top:12px">切換多人團體訂購</button><p style="font-size:.8rem;color:var(--mute);margin:10px 0 0">這是示範網站，不會真的送出訂單。</p></div></dialog>
+<dialog id="dgroup"><div class="dg group-dg"><form method="dialog"><button class="x" aria-label="關閉">✕</button></form><div class="eyebrow">GROUP ORDER</div><h3>多人團體訂購</h3><p class="group-intro">由一人統一整理同事的飲料，每杯可獨立選擇規格。</p><div class="group-top"><label>訂購者名稱<input id="groupName" placeholder="例如：小美、同事 A"></label><button class="btn o s" id="addPerson" type="button">＋ 新增訂購者</button></div><div id="groupPeople"></div><div class="group-actions"><button class="btn o" id="addGroupItem" type="button">＋ 新增一杯飲料</button></div><div class="group-summary" id="groupSummary"></div><div class="group-bottom"><button class="btn o" id="copyGroup" type="button">複製訂單摘要</button><button class="btn" id="confirmGroup" type="button">確認團體訂單（示意）</button></div><p class="group-note">目前為前端示範功能，訂單不會送至門市，也不會進行付款。</p></div></dialog>
 
 <script>
 var P=[
@@ -268,8 +278,893 @@ function sim(){var p=P[st.i],dr=$('dr');
  $('tot').textContent='$'+(st.size==='M'?p.m:p.l)}
 $('dr').addEventListener('click',function(e){var b=e.target.closest('button[data-k]');if(b){st.i=+b.dataset.k;sim()}});
 ['cs','csu','cic'].forEach(function(id){$(id).addEventListener('change',function(e){var v=e.target.value;if(id==='cs')st.size=['M','L'][v];if(id==='csu')st.su=+v;if(id==='cic')st.ic=+v;sim()})});
-function cartUI(){var t=0;$('cn').textContent=$('cn2').textContent=cart.length;
- $('cl').innerHTML=cart.length?cart.map(function(c,k){t+=c.p;return '<div class="ci"><div>'+c.n+'（'+c.s+'）<small>'+c.su+'・'+c.ic+'</small></div><div>$'+c.p+' <button data-r="'+k+'" aria-label="移除">移除</button></div></div>'}).join(''):'<p style="color:var(--mute)">還沒有點單，去客製一杯吧。</p>';$('ct').textContent='$'+t}
+function saveCart(){try{localStorage.setItem('shanmu-cart-v1',JSON.stringify(cart))}catch(e){}}
+function cartUI(){var t=0,qty=0;$('cn').textContent=$('cn2').textContent=cart.reduce(function(a,c){return a+(c.qty||1)},0);
+ $('cl').innerHTML=cart.length?cart.map(function(c,k){var q=c.qty||1,sub=c.p*q;t+=sub;qty+=q;return '<div class="ci"><div class="ci-main"><b>'+c.n+'（'+c.s+'）</b><small>'+c.su+'・'+c.ic+'</small><div class="qty-control"><button data-q="-1" data-k="'+k+'" aria-label="減少數量">−</button><span>'+q+'</span><button data-q="1" data-k="'+k+'" aria-label="增加數量">＋</button></div></div><div class="ci-price">
+$('add').onclick=function(){var p=P[st.i];cart.push({n:p.n,i:p.i,s:st.size,su:SU[st.su],ic:IC[st.ic],p:st.size==='M'?p.m:p.l,qty:1});cartUI();toast('已加入點單：'+p.n)};
+$('cl').addEventListener('click',function(e){var q=e.target.closest('button[data-q]'),b=e.target.closest('button[data-r]');if(q){var k=+q.dataset.k;cart[k].qty=(cart[k].qty||1)+(+q.dataset.q);if(cart[k].qty<1)cart.splice(k,1);cartUI()}else if(b){cart.splice(+b.dataset.r,1);cartUI()}});
+['cartb','cartb2','opencart'].forEach(function(id){$(id).onclick=function(){cartUI();$('dcart').showModal()}});
+$('send').onclick=function(){if(!cart.length){toast('先加入一杯再送出');return}var total=cart.reduce(function(a,c){return a+c.p*(c.qty||1)},0);$('dcart').close();toast('示範訂單已整理，共 '+cart.reduce(function(a,c){return a+(c.qty||1)},0)+' 杯，
+try{cart=JSON.parse(localStorage.getItem('shanmu-cart-v1')||'[]')}catch(e){cart=[]}
+
+/* Group order: one organizer manages individual drink rows */
+var groupPeople=[{id:1,name:'我',items:[{pid:6,size:'M',su:2,ic:2,qty:1}]}],groupNext=2;
+function groupOptions(arr,val){return arr.map(function(v,i){return '<option value="'+i+'" '+(String(i)===String(val)?'selected':'')+'>'+v+'</option>'}).join('')}
+function groupRender(){
+ var root=$('groupPeople');root.innerHTML=groupPeople.map(function(person,pi){
+ return '<section class="group-person" data-person="'+person.id+'"><div class="person-head"><input aria-label="訂購者名稱" data-person-name="'+person.id+'" value="'+person.name.replace(/"/g,'&quot;')+'" /><button type="button" data-remove-person="'+person.id+'">移除訂購者</button></div>'+
+ person.items.map(function(it,ii){var p=P[it.pid];return '<div class="group-row" data-person="'+person.id+'" data-item="'+ii+'"><label>飲品<select data-field="pid">'+P.map(function(x){return '<option value="'+x.i+'" '+(x.i===it.pid?'selected':'')+'>'+x.n+'</option>'}).join('')+'</select></label><label>容量<select data-field="size">'+groupOptions(['M','L'],it.size==='M'?0:1)+'</select></label><label>甜度<select data-field="su">'+groupOptions(SU,it.su)+'</select></label><label>冰量<select data-field="ic">'+groupOptions(IC,it.ic)+'</select></label><label>數量<input class="qty-input" type="number" min="1" max="30" data-field="qty" value="'+it.qty+'"></label><button type="button" data-remove-item="1">刪除</button></div>'}).join('')+
+ '<button class="btn o s" type="button" data-add-person-item="'+person.id+'">＋ 為 '+person.name+' 加一杯</button></section>'
+ }).join('');
+ groupSummary();
+}
+function groupSummary(){
+ var total=0,cups=0,lines=[],details=[];
+ groupPeople.forEach(function(person){var personTotal=0,personCups=0;person.items.forEach(function(it){var p=P[it.pid],price=it.size==='M'?p.m:p.l,sub=price*it.qty;personTotal+=sub;personCups+=it.qty;total+=sub;cups+=it.qty;details.push(person.name+'｜'+p.n+' '+it.size+'｜'+SU[it.su]+'・'+IC[it.ic]+'｜'+it.qty+' 杯｜
+(function(){var M=[["😄", "開心想慶祝", "草莓鮮奶", "粉嫩的草莓配鮮奶，今天的好心情值得一杯甜的。"], ["😌", "想放鬆一下", "高山烏龍", "花香清爽，慢慢喝，讓肩膀放下來。"], ["😴", "有點疲憊", "黑糖珍珠鮮奶", "黑糖的甜與珍珠的嚼勁，陪你撐過下午。"], ["🥹", "想被療癒", "金萱鮮奶茶", "天然乳香很溫柔，像有人輕輕說一句辛苦了。"], ["🎯", "想專心", "檸檬紅茶", "酸香清爽，讓腦袋重新整理一下。"], ["🍃", "平靜自在", "抹茶鮮奶", "抹茶的安靜香氣，配上柔和的鮮奶。"], ["🌤️", "心情輕盈", "茉莉綠茶", "茉莉花香乾淨清爽，剛好配好天氣。"], ["✨", "想嘗鮮", "百香綠茶", "酸甜百香加綠茶，給今天一點小驚喜。"], ["🎁", "犒賞自己", "芋頭鮮奶", "綿密芋泥配鮮奶，你今天值得這一杯。"], ["🧸", "想懷舊", "珍珠鮮奶茶", "經典的奶茶與珍珠，是熟悉的味道。"]],f=$('qz'),r=$('res');
+ function show(){var d=new FormData(f),k=d.get('m');if(k===null)return;var m=M[+k],hot=d.get('t')==='hot',p=P.filter(function(q){return q.n===m[2]})[0];
+  r.innerHTML='<div class="rg"><div class="rim" style="--im:var(--img-p'+p.i+');--bgc:'+p.g+'"><div class="gl c"><div class="lq"></div><div class="lg"></div><svg class="gs" aria-hidden="true"><use href="#glass"/></svg></div></div><div><div style="color:var(--but);font-size:.85rem;letter-spacing:.15em">'+m[0]+' '+m[1]+'</div><b>'+p.n+(hot?'（熱）':'')+'</b><p>'+m[3]+'</p><a class="btn b s" href="#custom" id="qgo">客製這一杯</a></div></div>';
+  $('qgo').onclick=function(){st.i=p.i;st.ic=hot?4:2;sim()}}
+ f.addEventListener('change',show)})();
+// news + promo window
+function promo(k,n){$('pk').textContent=n[1];$('pt').textContent=n[2];$('pb').textContent=n[3];$('dpromo').showModal()}
+$('newsl').innerHTML=N.map(function(n,k){return '<li><button data-n="'+k+'"><time>'+n[0]+'</time><b>'+n[1]+'</b><span>'+n[2]+'</span><i aria-hidden="true">›</i></button></li>'}).join('');
+$('newsl').addEventListener('click',function(e){var b=e.target.closest('button[data-n]');if(b)promo(0,N[+b.dataset.n])});
+$('pgo').onclick=function(){$('dpromo').close()};
+setTimeout(function(){try{if(sessionStorage.getItem('sp'))return;sessionStorage.setItem('sp','1')}catch(e){}if(scrollY<300)promo(0,N[0])},2500);
+// stores
+(function(){var sel=$('city'),g=$('stg'),cs=['全部縣市'].concat(S.map(function(s){return s[0]}).filter(function(v,i,a){return a.indexOf(v)===i}));
+ sel.innerHTML=cs.map(function(c){return '<option>'+c+'</option>'}).join('');
+ function draw(){g.innerHTML=S.filter(function(s){return sel.value==='全部縣市'||s[0]===sel.value}).map(function(s){return '<div class="st"><h3>'+s[1]+'</h3><p>'+s[2]+'<br>營業時間 '+s[3]+'</p><a class="btn s o" href="#stores">導航（示意）</a></div>'}).join('')}
+ sel.onchange=draw;draw()})();
+</script>
+</body>
+</html>
++sub+'<button class="remove" data-r="'+k+'" aria-label="移除品項">移除</button></div></div>'}).join(''):'<p style="color:var(--mute)">還沒有點單，去客製一杯吧。</p>';$('ct').textContent='
+$('add').onclick=function(){var p=P[st.i];cart.push({n:p.n,s:st.size,su:SU[st.su],ic:IC[st.ic],p:st.size==='M'?p.m:p.l});cartUI();toast('已加入點單：'+p.n)};
+$('cl').addEventListener('click',function(e){var b=e.target.closest('button[data-r]');if(b){cart.splice(+b.dataset.r,1);cartUI()}});
+['cartb','cartb2','opencart'].forEach(function(id){$(id).onclick=function(){cartUI();$('dcart').showModal()}});
+$('send').onclick=function(){if(!cart.length){toast('先加入一杯再送出');return}cart=[];cartUI();$('dcart').close();toast('示範網站：訂單未實際送出')};
+sim();cartUI();
+// quiz (mood)
+(function(){var M=[["😄", "開心想慶祝", "草莓鮮奶", "粉嫩的草莓配鮮奶，今天的好心情值得一杯甜的。"], ["😌", "想放鬆一下", "高山烏龍", "花香清爽，慢慢喝，讓肩膀放下來。"], ["😴", "有點疲憊", "黑糖珍珠鮮奶", "黑糖的甜與珍珠的嚼勁，陪你撐過下午。"], ["🥹", "想被療癒", "金萱鮮奶茶", "天然乳香很溫柔，像有人輕輕說一句辛苦了。"], ["🎯", "想專心", "檸檬紅茶", "酸香清爽，讓腦袋重新整理一下。"], ["🍃", "平靜自在", "抹茶鮮奶", "抹茶的安靜香氣，配上柔和的鮮奶。"], ["🌤️", "心情輕盈", "茉莉綠茶", "茉莉花香乾淨清爽，剛好配好天氣。"], ["✨", "想嘗鮮", "百香綠茶", "酸甜百香加綠茶，給今天一點小驚喜。"], ["🎁", "犒賞自己", "芋頭鮮奶", "綿密芋泥配鮮奶，你今天值得這一杯。"], ["🧸", "想懷舊", "珍珠鮮奶茶", "經典的奶茶與珍珠，是熟悉的味道。"]],f=$('qz'),r=$('res');
+ function show(){var d=new FormData(f),k=d.get('m');if(k===null)return;var m=M[+k],hot=d.get('t')==='hot',p=P.filter(function(q){return q.n===m[2]})[0];
+  r.innerHTML='<div class="rg"><div class="rim" style="--im:var(--img-p'+p.i+');--bgc:'+p.g+'"><div class="gl c"><div class="lq"></div><div class="lg"></div><svg class="gs" aria-hidden="true"><use href="#glass"/></svg></div></div><div><div style="color:var(--but);font-size:.85rem;letter-spacing:.15em">'+m[0]+' '+m[1]+'</div><b>'+p.n+(hot?'（熱）':'')+'</b><p>'+m[3]+'</p><a class="btn b s" href="#custom" id="qgo">客製這一杯</a></div></div>';
+  $('qgo').onclick=function(){st.i=p.i;st.ic=hot?4:2;sim()}}
+ f.addEventListener('change',show)})();
+// news + promo window
+function promo(k,n){$('pk').textContent=n[1];$('pt').textContent=n[2];$('pb').textContent=n[3];$('dpromo').showModal()}
+$('newsl').innerHTML=N.map(function(n,k){return '<li><button data-n="'+k+'"><time>'+n[0]+'</time><b>'+n[1]+'</b><span>'+n[2]+'</span><i aria-hidden="true">›</i></button></li>'}).join('');
+$('newsl').addEventListener('click',function(e){var b=e.target.closest('button[data-n]');if(b)promo(0,N[+b.dataset.n])});
+$('pgo').onclick=function(){$('dpromo').close()};
+setTimeout(function(){try{if(sessionStorage.getItem('sp'))return;sessionStorage.setItem('sp','1')}catch(e){}if(scrollY<300)promo(0,N[0])},2500);
+// stores
+(function(){var sel=$('city'),g=$('stg'),cs=['全部縣市'].concat(S.map(function(s){return s[0]}).filter(function(v,i,a){return a.indexOf(v)===i}));
+ sel.innerHTML=cs.map(function(c){return '<option>'+c+'</option>'}).join('');
+ function draw(){g.innerHTML=S.filter(function(s){return sel.value==='全部縣市'||s[0]===sel.value}).map(function(s){return '<div class="st"><h3>'+s[1]+'</h3><p>'+s[2]+'<br>營業時間 '+s[3]+'</p><a class="btn s o" href="#stores">導航（示意）</a></div>'}).join('')}
+ sel.onchange=draw;draw()})();
+</script>
+</body>
+</html>
++t;saveCart()}
+$('add').onclick=function(){var p=P[st.i];cart.push({n:p.n,s:st.size,su:SU[st.su],ic:IC[st.ic],p:st.size==='M'?p.m:p.l});cartUI();toast('已加入點單：'+p.n)};
+$('cl').addEventListener('click',function(e){var b=e.target.closest('button[data-r]');if(b){cart.splice(+b.dataset.r,1);cartUI()}});
+['cartb','cartb2','opencart'].forEach(function(id){$(id).onclick=function(){cartUI();$('dcart').showModal()}});
+$('send').onclick=function(){if(!cart.length){toast('先加入一杯再送出');return}cart=[];cartUI();$('dcart').close();toast('示範網站：訂單未實際送出')};
+sim();cartUI();
+// quiz (mood)
+(function(){var M=[["😄", "開心想慶祝", "草莓鮮奶", "粉嫩的草莓配鮮奶，今天的好心情值得一杯甜的。"], ["😌", "想放鬆一下", "高山烏龍", "花香清爽，慢慢喝，讓肩膀放下來。"], ["😴", "有點疲憊", "黑糖珍珠鮮奶", "黑糖的甜與珍珠的嚼勁，陪你撐過下午。"], ["🥹", "想被療癒", "金萱鮮奶茶", "天然乳香很溫柔，像有人輕輕說一句辛苦了。"], ["🎯", "想專心", "檸檬紅茶", "酸香清爽，讓腦袋重新整理一下。"], ["🍃", "平靜自在", "抹茶鮮奶", "抹茶的安靜香氣，配上柔和的鮮奶。"], ["🌤️", "心情輕盈", "茉莉綠茶", "茉莉花香乾淨清爽，剛好配好天氣。"], ["✨", "想嘗鮮", "百香綠茶", "酸甜百香加綠茶，給今天一點小驚喜。"], ["🎁", "犒賞自己", "芋頭鮮奶", "綿密芋泥配鮮奶，你今天值得這一杯。"], ["🧸", "想懷舊", "珍珠鮮奶茶", "經典的奶茶與珍珠，是熟悉的味道。"]],f=$('qz'),r=$('res');
+ function show(){var d=new FormData(f),k=d.get('m');if(k===null)return;var m=M[+k],hot=d.get('t')==='hot',p=P.filter(function(q){return q.n===m[2]})[0];
+  r.innerHTML='<div class="rg"><div class="rim" style="--im:var(--img-p'+p.i+');--bgc:'+p.g+'"><div class="gl c"><div class="lq"></div><div class="lg"></div><svg class="gs" aria-hidden="true"><use href="#glass"/></svg></div></div><div><div style="color:var(--but);font-size:.85rem;letter-spacing:.15em">'+m[0]+' '+m[1]+'</div><b>'+p.n+(hot?'（熱）':'')+'</b><p>'+m[3]+'</p><a class="btn b s" href="#custom" id="qgo">客製這一杯</a></div></div>';
+  $('qgo').onclick=function(){st.i=p.i;st.ic=hot?4:2;sim()}}
+ f.addEventListener('change',show)})();
+// news + promo window
+function promo(k,n){$('pk').textContent=n[1];$('pt').textContent=n[2];$('pb').textContent=n[3];$('dpromo').showModal()}
+$('newsl').innerHTML=N.map(function(n,k){return '<li><button data-n="'+k+'"><time>'+n[0]+'</time><b>'+n[1]+'</b><span>'+n[2]+'</span><i aria-hidden="true">›</i></button></li>'}).join('');
+$('newsl').addEventListener('click',function(e){var b=e.target.closest('button[data-n]');if(b)promo(0,N[+b.dataset.n])});
+$('pgo').onclick=function(){$('dpromo').close()};
+setTimeout(function(){try{if(sessionStorage.getItem('sp'))return;sessionStorage.setItem('sp','1')}catch(e){}if(scrollY<300)promo(0,N[0])},2500);
+// stores
+(function(){var sel=$('city'),g=$('stg'),cs=['全部縣市'].concat(S.map(function(s){return s[0]}).filter(function(v,i,a){return a.indexOf(v)===i}));
+ sel.innerHTML=cs.map(function(c){return '<option>'+c+'</option>'}).join('');
+ function draw(){g.innerHTML=S.filter(function(s){return sel.value==='全部縣市'||s[0]===sel.value}).map(function(s){return '<div class="st"><h3>'+s[1]+'</h3><p>'+s[2]+'<br>營業時間 '+s[3]+'</p><a class="btn s o" href="#stores">導航（示意）</a></div>'}).join('')}
+ sel.onchange=draw;draw()})();
+</script>
+</body>
+</html>
++total+'；未實際送出')};
+sim();cartUI();
+// quiz (mood)
+(function(){var M=[["😄", "開心想慶祝", "草莓鮮奶", "粉嫩的草莓配鮮奶，今天的好心情值得一杯甜的。"], ["😌", "想放鬆一下", "高山烏龍", "花香清爽，慢慢喝，讓肩膀放下來。"], ["😴", "有點疲憊", "黑糖珍珠鮮奶", "黑糖的甜與珍珠的嚼勁，陪你撐過下午。"], ["🥹", "想被療癒", "金萱鮮奶茶", "天然乳香很溫柔，像有人輕輕說一句辛苦了。"], ["🎯", "想專心", "檸檬紅茶", "酸香清爽，讓腦袋重新整理一下。"], ["🍃", "平靜自在", "抹茶鮮奶", "抹茶的安靜香氣，配上柔和的鮮奶。"], ["🌤️", "心情輕盈", "茉莉綠茶", "茉莉花香乾淨清爽，剛好配好天氣。"], ["✨", "想嘗鮮", "百香綠茶", "酸甜百香加綠茶，給今天一點小驚喜。"], ["🎁", "犒賞自己", "芋頭鮮奶", "綿密芋泥配鮮奶，你今天值得這一杯。"], ["🧸", "想懷舊", "珍珠鮮奶茶", "經典的奶茶與珍珠，是熟悉的味道。"]],f=$('qz'),r=$('res');
+ function show(){var d=new FormData(f),k=d.get('m');if(k===null)return;var m=M[+k],hot=d.get('t')==='hot',p=P.filter(function(q){return q.n===m[2]})[0];
+  r.innerHTML='<div class="rg"><div class="rim" style="--im:var(--img-p'+p.i+');--bgc:'+p.g+'"><div class="gl c"><div class="lq"></div><div class="lg"></div><svg class="gs" aria-hidden="true"><use href="#glass"/></svg></div></div><div><div style="color:var(--but);font-size:.85rem;letter-spacing:.15em">'+m[0]+' '+m[1]+'</div><b>'+p.n+(hot?'（熱）':'')+'</b><p>'+m[3]+'</p><a class="btn b s" href="#custom" id="qgo">客製這一杯</a></div></div>';
+  $('qgo').onclick=function(){st.i=p.i;st.ic=hot?4:2;sim()}}
+ f.addEventListener('change',show)})();
+// news + promo window
+function promo(k,n){$('pk').textContent=n[1];$('pt').textContent=n[2];$('pb').textContent=n[3];$('dpromo').showModal()}
+$('newsl').innerHTML=N.map(function(n,k){return '<li><button data-n="'+k+'"><time>'+n[0]+'</time><b>'+n[1]+'</b><span>'+n[2]+'</span><i aria-hidden="true">›</i></button></li>'}).join('');
+$('newsl').addEventListener('click',function(e){var b=e.target.closest('button[data-n]');if(b)promo(0,N[+b.dataset.n])});
+$('pgo').onclick=function(){$('dpromo').close()};
+setTimeout(function(){try{if(sessionStorage.getItem('sp'))return;sessionStorage.setItem('sp','1')}catch(e){}if(scrollY<300)promo(0,N[0])},2500);
+// stores
+(function(){var sel=$('city'),g=$('stg'),cs=['全部縣市'].concat(S.map(function(s){return s[0]}).filter(function(v,i,a){return a.indexOf(v)===i}));
+ sel.innerHTML=cs.map(function(c){return '<option>'+c+'</option>'}).join('');
+ function draw(){g.innerHTML=S.filter(function(s){return sel.value==='全部縣市'||s[0]===sel.value}).map(function(s){return '<div class="st"><h3>'+s[1]+'</h3><p>'+s[2]+'<br>營業時間 '+s[3]+'</p><a class="btn s o" href="#stores">導航（示意）</a></div>'}).join('')}
+ sel.onchange=draw;draw()})();
+</script>
+</body>
+</html>
++sub+'<button class="remove" data-r="'+k+'" aria-label="移除品項">移除</button></div></div>'}).join(''):'<p style="color:var(--mute)">還沒有點單，去客製一杯吧。</p>';$('ct').textContent='
+$('add').onclick=function(){var p=P[st.i];cart.push({n:p.n,s:st.size,su:SU[st.su],ic:IC[st.ic],p:st.size==='M'?p.m:p.l});cartUI();toast('已加入點單：'+p.n)};
+$('cl').addEventListener('click',function(e){var b=e.target.closest('button[data-r]');if(b){cart.splice(+b.dataset.r,1);cartUI()}});
+['cartb','cartb2','opencart'].forEach(function(id){$(id).onclick=function(){cartUI();$('dcart').showModal()}});
+$('send').onclick=function(){if(!cart.length){toast('先加入一杯再送出');return}cart=[];cartUI();$('dcart').close();toast('示範網站：訂單未實際送出')};
+sim();cartUI();
+// quiz (mood)
+(function(){var M=[["😄", "開心想慶祝", "草莓鮮奶", "粉嫩的草莓配鮮奶，今天的好心情值得一杯甜的。"], ["😌", "想放鬆一下", "高山烏龍", "花香清爽，慢慢喝，讓肩膀放下來。"], ["😴", "有點疲憊", "黑糖珍珠鮮奶", "黑糖的甜與珍珠的嚼勁，陪你撐過下午。"], ["🥹", "想被療癒", "金萱鮮奶茶", "天然乳香很溫柔，像有人輕輕說一句辛苦了。"], ["🎯", "想專心", "檸檬紅茶", "酸香清爽，讓腦袋重新整理一下。"], ["🍃", "平靜自在", "抹茶鮮奶", "抹茶的安靜香氣，配上柔和的鮮奶。"], ["🌤️", "心情輕盈", "茉莉綠茶", "茉莉花香乾淨清爽，剛好配好天氣。"], ["✨", "想嘗鮮", "百香綠茶", "酸甜百香加綠茶，給今天一點小驚喜。"], ["🎁", "犒賞自己", "芋頭鮮奶", "綿密芋泥配鮮奶，你今天值得這一杯。"], ["🧸", "想懷舊", "珍珠鮮奶茶", "經典的奶茶與珍珠，是熟悉的味道。"]],f=$('qz'),r=$('res');
+ function show(){var d=new FormData(f),k=d.get('m');if(k===null)return;var m=M[+k],hot=d.get('t')==='hot',p=P.filter(function(q){return q.n===m[2]})[0];
+  r.innerHTML='<div class="rg"><div class="rim" style="--im:var(--img-p'+p.i+');--bgc:'+p.g+'"><div class="gl c"><div class="lq"></div><div class="lg"></div><svg class="gs" aria-hidden="true"><use href="#glass"/></svg></div></div><div><div style="color:var(--but);font-size:.85rem;letter-spacing:.15em">'+m[0]+' '+m[1]+'</div><b>'+p.n+(hot?'（熱）':'')+'</b><p>'+m[3]+'</p><a class="btn b s" href="#custom" id="qgo">客製這一杯</a></div></div>';
+  $('qgo').onclick=function(){st.i=p.i;st.ic=hot?4:2;sim()}}
+ f.addEventListener('change',show)})();
+// news + promo window
+function promo(k,n){$('pk').textContent=n[1];$('pt').textContent=n[2];$('pb').textContent=n[3];$('dpromo').showModal()}
+$('newsl').innerHTML=N.map(function(n,k){return '<li><button data-n="'+k+'"><time>'+n[0]+'</time><b>'+n[1]+'</b><span>'+n[2]+'</span><i aria-hidden="true">›</i></button></li>'}).join('');
+$('newsl').addEventListener('click',function(e){var b=e.target.closest('button[data-n]');if(b)promo(0,N[+b.dataset.n])});
+$('pgo').onclick=function(){$('dpromo').close()};
+setTimeout(function(){try{if(sessionStorage.getItem('sp'))return;sessionStorage.setItem('sp','1')}catch(e){}if(scrollY<300)promo(0,N[0])},2500);
+// stores
+(function(){var sel=$('city'),g=$('stg'),cs=['全部縣市'].concat(S.map(function(s){return s[0]}).filter(function(v,i,a){return a.indexOf(v)===i}));
+ sel.innerHTML=cs.map(function(c){return '<option>'+c+'</option>'}).join('');
+ function draw(){g.innerHTML=S.filter(function(s){return sel.value==='全部縣市'||s[0]===sel.value}).map(function(s){return '<div class="st"><h3>'+s[1]+'</h3><p>'+s[2]+'<br>營業時間 '+s[3]+'</p><a class="btn s o" href="#stores">導航（示意）</a></div>'}).join('')}
+ sel.onchange=draw;draw()})();
+</script>
+</body>
+</html>
++t;saveCart()}
+$('add').onclick=function(){var p=P[st.i];cart.push({n:p.n,s:st.size,su:SU[st.su],ic:IC[st.ic],p:st.size==='M'?p.m:p.l});cartUI();toast('已加入點單：'+p.n)};
+$('cl').addEventListener('click',function(e){var b=e.target.closest('button[data-r]');if(b){cart.splice(+b.dataset.r,1);cartUI()}});
+['cartb','cartb2','opencart'].forEach(function(id){$(id).onclick=function(){cartUI();$('dcart').showModal()}});
+$('send').onclick=function(){if(!cart.length){toast('先加入一杯再送出');return}cart=[];cartUI();$('dcart').close();toast('示範網站：訂單未實際送出')};
+sim();cartUI();
+// quiz (mood)
+(function(){var M=[["😄", "開心想慶祝", "草莓鮮奶", "粉嫩的草莓配鮮奶，今天的好心情值得一杯甜的。"], ["😌", "想放鬆一下", "高山烏龍", "花香清爽，慢慢喝，讓肩膀放下來。"], ["😴", "有點疲憊", "黑糖珍珠鮮奶", "黑糖的甜與珍珠的嚼勁，陪你撐過下午。"], ["🥹", "想被療癒", "金萱鮮奶茶", "天然乳香很溫柔，像有人輕輕說一句辛苦了。"], ["🎯", "想專心", "檸檬紅茶", "酸香清爽，讓腦袋重新整理一下。"], ["🍃", "平靜自在", "抹茶鮮奶", "抹茶的安靜香氣，配上柔和的鮮奶。"], ["🌤️", "心情輕盈", "茉莉綠茶", "茉莉花香乾淨清爽，剛好配好天氣。"], ["✨", "想嘗鮮", "百香綠茶", "酸甜百香加綠茶，給今天一點小驚喜。"], ["🎁", "犒賞自己", "芋頭鮮奶", "綿密芋泥配鮮奶，你今天值得這一杯。"], ["🧸", "想懷舊", "珍珠鮮奶茶", "經典的奶茶與珍珠，是熟悉的味道。"]],f=$('qz'),r=$('res');
+ function show(){var d=new FormData(f),k=d.get('m');if(k===null)return;var m=M[+k],hot=d.get('t')==='hot',p=P.filter(function(q){return q.n===m[2]})[0];
+  r.innerHTML='<div class="rg"><div class="rim" style="--im:var(--img-p'+p.i+');--bgc:'+p.g+'"><div class="gl c"><div class="lq"></div><div class="lg"></div><svg class="gs" aria-hidden="true"><use href="#glass"/></svg></div></div><div><div style="color:var(--but);font-size:.85rem;letter-spacing:.15em">'+m[0]+' '+m[1]+'</div><b>'+p.n+(hot?'（熱）':'')+'</b><p>'+m[3]+'</p><a class="btn b s" href="#custom" id="qgo">客製這一杯</a></div></div>';
+  $('qgo').onclick=function(){st.i=p.i;st.ic=hot?4:2;sim()}}
+ f.addEventListener('change',show)})();
+// news + promo window
+function promo(k,n){$('pk').textContent=n[1];$('pt').textContent=n[2];$('pb').textContent=n[3];$('dpromo').showModal()}
+$('newsl').innerHTML=N.map(function(n,k){return '<li><button data-n="'+k+'"><time>'+n[0]+'</time><b>'+n[1]+'</b><span>'+n[2]+'</span><i aria-hidden="true">›</i></button></li>'}).join('');
+$('newsl').addEventListener('click',function(e){var b=e.target.closest('button[data-n]');if(b)promo(0,N[+b.dataset.n])});
+$('pgo').onclick=function(){$('dpromo').close()};
+setTimeout(function(){try{if(sessionStorage.getItem('sp'))return;sessionStorage.setItem('sp','1')}catch(e){}if(scrollY<300)promo(0,N[0])},2500);
+// stores
+(function(){var sel=$('city'),g=$('stg'),cs=['全部縣市'].concat(S.map(function(s){return s[0]}).filter(function(v,i,a){return a.indexOf(v)===i}));
+ sel.innerHTML=cs.map(function(c){return '<option>'+c+'</option>'}).join('');
+ function draw(){g.innerHTML=S.filter(function(s){return sel.value==='全部縣市'||s[0]===sel.value}).map(function(s){return '<div class="st"><h3>'+s[1]+'</h3><p>'+s[2]+'<br>營業時間 '+s[3]+'</p><a class="btn s o" href="#stores">導航（示意）</a></div>'}).join('')}
+ sel.onchange=draw;draw()})();
+</script>
+</body>
+</html>
++sub)});lines.push('<div class="group-summary-line"><span>'+person.name+'（'+personCups+' 杯）</span><b>
+(function(){var M=[["😄", "開心想慶祝", "草莓鮮奶", "粉嫩的草莓配鮮奶，今天的好心情值得一杯甜的。"], ["😌", "想放鬆一下", "高山烏龍", "花香清爽，慢慢喝，讓肩膀放下來。"], ["😴", "有點疲憊", "黑糖珍珠鮮奶", "黑糖的甜與珍珠的嚼勁，陪你撐過下午。"], ["🥹", "想被療癒", "金萱鮮奶茶", "天然乳香很溫柔，像有人輕輕說一句辛苦了。"], ["🎯", "想專心", "檸檬紅茶", "酸香清爽，讓腦袋重新整理一下。"], ["🍃", "平靜自在", "抹茶鮮奶", "抹茶的安靜香氣，配上柔和的鮮奶。"], ["🌤️", "心情輕盈", "茉莉綠茶", "茉莉花香乾淨清爽，剛好配好天氣。"], ["✨", "想嘗鮮", "百香綠茶", "酸甜百香加綠茶，給今天一點小驚喜。"], ["🎁", "犒賞自己", "芋頭鮮奶", "綿密芋泥配鮮奶，你今天值得這一杯。"], ["🧸", "想懷舊", "珍珠鮮奶茶", "經典的奶茶與珍珠，是熟悉的味道。"]],f=$('qz'),r=$('res');
+ function show(){var d=new FormData(f),k=d.get('m');if(k===null)return;var m=M[+k],hot=d.get('t')==='hot',p=P.filter(function(q){return q.n===m[2]})[0];
+  r.innerHTML='<div class="rg"><div class="rim" style="--im:var(--img-p'+p.i+');--bgc:'+p.g+'"><div class="gl c"><div class="lq"></div><div class="lg"></div><svg class="gs" aria-hidden="true"><use href="#glass"/></svg></div></div><div><div style="color:var(--but);font-size:.85rem;letter-spacing:.15em">'+m[0]+' '+m[1]+'</div><b>'+p.n+(hot?'（熱）':'')+'</b><p>'+m[3]+'</p><a class="btn b s" href="#custom" id="qgo">客製這一杯</a></div></div>';
+  $('qgo').onclick=function(){st.i=p.i;st.ic=hot?4:2;sim()}}
+ f.addEventListener('change',show)})();
+// news + promo window
+function promo(k,n){$('pk').textContent=n[1];$('pt').textContent=n[2];$('pb').textContent=n[3];$('dpromo').showModal()}
+$('newsl').innerHTML=N.map(function(n,k){return '<li><button data-n="'+k+'"><time>'+n[0]+'</time><b>'+n[1]+'</b><span>'+n[2]+'</span><i aria-hidden="true">›</i></button></li>'}).join('');
+$('newsl').addEventListener('click',function(e){var b=e.target.closest('button[data-n]');if(b)promo(0,N[+b.dataset.n])});
+$('pgo').onclick=function(){$('dpromo').close()};
+setTimeout(function(){try{if(sessionStorage.getItem('sp'))return;sessionStorage.setItem('sp','1')}catch(e){}if(scrollY<300)promo(0,N[0])},2500);
+// stores
+(function(){var sel=$('city'),g=$('stg'),cs=['全部縣市'].concat(S.map(function(s){return s[0]}).filter(function(v,i,a){return a.indexOf(v)===i}));
+ sel.innerHTML=cs.map(function(c){return '<option>'+c+'</option>'}).join('');
+ function draw(){g.innerHTML=S.filter(function(s){return sel.value==='全部縣市'||s[0]===sel.value}).map(function(s){return '<div class="st"><h3>'+s[1]+'</h3><p>'+s[2]+'<br>營業時間 '+s[3]+'</p><a class="btn s o" href="#stores">導航（示意）</a></div>'}).join('')}
+ sel.onchange=draw;draw()})();
+</script>
+</body>
+</html>
++sub+'<button class="remove" data-r="'+k+'" aria-label="移除品項">移除</button></div></div>'}).join(''):'<p style="color:var(--mute)">還沒有點單，去客製一杯吧。</p>';$('ct').textContent='
+$('add').onclick=function(){var p=P[st.i];cart.push({n:p.n,s:st.size,su:SU[st.su],ic:IC[st.ic],p:st.size==='M'?p.m:p.l});cartUI();toast('已加入點單：'+p.n)};
+$('cl').addEventListener('click',function(e){var b=e.target.closest('button[data-r]');if(b){cart.splice(+b.dataset.r,1);cartUI()}});
+['cartb','cartb2','opencart'].forEach(function(id){$(id).onclick=function(){cartUI();$('dcart').showModal()}});
+$('send').onclick=function(){if(!cart.length){toast('先加入一杯再送出');return}cart=[];cartUI();$('dcart').close();toast('示範網站：訂單未實際送出')};
+sim();cartUI();
+// quiz (mood)
+(function(){var M=[["😄", "開心想慶祝", "草莓鮮奶", "粉嫩的草莓配鮮奶，今天的好心情值得一杯甜的。"], ["😌", "想放鬆一下", "高山烏龍", "花香清爽，慢慢喝，讓肩膀放下來。"], ["😴", "有點疲憊", "黑糖珍珠鮮奶", "黑糖的甜與珍珠的嚼勁，陪你撐過下午。"], ["🥹", "想被療癒", "金萱鮮奶茶", "天然乳香很溫柔，像有人輕輕說一句辛苦了。"], ["🎯", "想專心", "檸檬紅茶", "酸香清爽，讓腦袋重新整理一下。"], ["🍃", "平靜自在", "抹茶鮮奶", "抹茶的安靜香氣，配上柔和的鮮奶。"], ["🌤️", "心情輕盈", "茉莉綠茶", "茉莉花香乾淨清爽，剛好配好天氣。"], ["✨", "想嘗鮮", "百香綠茶", "酸甜百香加綠茶，給今天一點小驚喜。"], ["🎁", "犒賞自己", "芋頭鮮奶", "綿密芋泥配鮮奶，你今天值得這一杯。"], ["🧸", "想懷舊", "珍珠鮮奶茶", "經典的奶茶與珍珠，是熟悉的味道。"]],f=$('qz'),r=$('res');
+ function show(){var d=new FormData(f),k=d.get('m');if(k===null)return;var m=M[+k],hot=d.get('t')==='hot',p=P.filter(function(q){return q.n===m[2]})[0];
+  r.innerHTML='<div class="rg"><div class="rim" style="--im:var(--img-p'+p.i+');--bgc:'+p.g+'"><div class="gl c"><div class="lq"></div><div class="lg"></div><svg class="gs" aria-hidden="true"><use href="#glass"/></svg></div></div><div><div style="color:var(--but);font-size:.85rem;letter-spacing:.15em">'+m[0]+' '+m[1]+'</div><b>'+p.n+(hot?'（熱）':'')+'</b><p>'+m[3]+'</p><a class="btn b s" href="#custom" id="qgo">客製這一杯</a></div></div>';
+  $('qgo').onclick=function(){st.i=p.i;st.ic=hot?4:2;sim()}}
+ f.addEventListener('change',show)})();
+// news + promo window
+function promo(k,n){$('pk').textContent=n[1];$('pt').textContent=n[2];$('pb').textContent=n[3];$('dpromo').showModal()}
+$('newsl').innerHTML=N.map(function(n,k){return '<li><button data-n="'+k+'"><time>'+n[0]+'</time><b>'+n[1]+'</b><span>'+n[2]+'</span><i aria-hidden="true">›</i></button></li>'}).join('');
+$('newsl').addEventListener('click',function(e){var b=e.target.closest('button[data-n]');if(b)promo(0,N[+b.dataset.n])});
+$('pgo').onclick=function(){$('dpromo').close()};
+setTimeout(function(){try{if(sessionStorage.getItem('sp'))return;sessionStorage.setItem('sp','1')}catch(e){}if(scrollY<300)promo(0,N[0])},2500);
+// stores
+(function(){var sel=$('city'),g=$('stg'),cs=['全部縣市'].concat(S.map(function(s){return s[0]}).filter(function(v,i,a){return a.indexOf(v)===i}));
+ sel.innerHTML=cs.map(function(c){return '<option>'+c+'</option>'}).join('');
+ function draw(){g.innerHTML=S.filter(function(s){return sel.value==='全部縣市'||s[0]===sel.value}).map(function(s){return '<div class="st"><h3>'+s[1]+'</h3><p>'+s[2]+'<br>營業時間 '+s[3]+'</p><a class="btn s o" href="#stores">導航（示意）</a></div>'}).join('')}
+ sel.onchange=draw;draw()})();
+</script>
+</body>
+</html>
++t;saveCart()}
+$('add').onclick=function(){var p=P[st.i];cart.push({n:p.n,s:st.size,su:SU[st.su],ic:IC[st.ic],p:st.size==='M'?p.m:p.l});cartUI();toast('已加入點單：'+p.n)};
+$('cl').addEventListener('click',function(e){var b=e.target.closest('button[data-r]');if(b){cart.splice(+b.dataset.r,1);cartUI()}});
+['cartb','cartb2','opencart'].forEach(function(id){$(id).onclick=function(){cartUI();$('dcart').showModal()}});
+$('send').onclick=function(){if(!cart.length){toast('先加入一杯再送出');return}cart=[];cartUI();$('dcart').close();toast('示範網站：訂單未實際送出')};
+sim();cartUI();
+// quiz (mood)
+(function(){var M=[["😄", "開心想慶祝", "草莓鮮奶", "粉嫩的草莓配鮮奶，今天的好心情值得一杯甜的。"], ["😌", "想放鬆一下", "高山烏龍", "花香清爽，慢慢喝，讓肩膀放下來。"], ["😴", "有點疲憊", "黑糖珍珠鮮奶", "黑糖的甜與珍珠的嚼勁，陪你撐過下午。"], ["🥹", "想被療癒", "金萱鮮奶茶", "天然乳香很溫柔，像有人輕輕說一句辛苦了。"], ["🎯", "想專心", "檸檬紅茶", "酸香清爽，讓腦袋重新整理一下。"], ["🍃", "平靜自在", "抹茶鮮奶", "抹茶的安靜香氣，配上柔和的鮮奶。"], ["🌤️", "心情輕盈", "茉莉綠茶", "茉莉花香乾淨清爽，剛好配好天氣。"], ["✨", "想嘗鮮", "百香綠茶", "酸甜百香加綠茶，給今天一點小驚喜。"], ["🎁", "犒賞自己", "芋頭鮮奶", "綿密芋泥配鮮奶，你今天值得這一杯。"], ["🧸", "想懷舊", "珍珠鮮奶茶", "經典的奶茶與珍珠，是熟悉的味道。"]],f=$('qz'),r=$('res');
+ function show(){var d=new FormData(f),k=d.get('m');if(k===null)return;var m=M[+k],hot=d.get('t')==='hot',p=P.filter(function(q){return q.n===m[2]})[0];
+  r.innerHTML='<div class="rg"><div class="rim" style="--im:var(--img-p'+p.i+');--bgc:'+p.g+'"><div class="gl c"><div class="lq"></div><div class="lg"></div><svg class="gs" aria-hidden="true"><use href="#glass"/></svg></div></div><div><div style="color:var(--but);font-size:.85rem;letter-spacing:.15em">'+m[0]+' '+m[1]+'</div><b>'+p.n+(hot?'（熱）':'')+'</b><p>'+m[3]+'</p><a class="btn b s" href="#custom" id="qgo">客製這一杯</a></div></div>';
+  $('qgo').onclick=function(){st.i=p.i;st.ic=hot?4:2;sim()}}
+ f.addEventListener('change',show)})();
+// news + promo window
+function promo(k,n){$('pk').textContent=n[1];$('pt').textContent=n[2];$('pb').textContent=n[3];$('dpromo').showModal()}
+$('newsl').innerHTML=N.map(function(n,k){return '<li><button data-n="'+k+'"><time>'+n[0]+'</time><b>'+n[1]+'</b><span>'+n[2]+'</span><i aria-hidden="true">›</i></button></li>'}).join('');
+$('newsl').addEventListener('click',function(e){var b=e.target.closest('button[data-n]');if(b)promo(0,N[+b.dataset.n])});
+$('pgo').onclick=function(){$('dpromo').close()};
+setTimeout(function(){try{if(sessionStorage.getItem('sp'))return;sessionStorage.setItem('sp','1')}catch(e){}if(scrollY<300)promo(0,N[0])},2500);
+// stores
+(function(){var sel=$('city'),g=$('stg'),cs=['全部縣市'].concat(S.map(function(s){return s[0]}).filter(function(v,i,a){return a.indexOf(v)===i}));
+ sel.innerHTML=cs.map(function(c){return '<option>'+c+'</option>'}).join('');
+ function draw(){g.innerHTML=S.filter(function(s){return sel.value==='全部縣市'||s[0]===sel.value}).map(function(s){return '<div class="st"><h3>'+s[1]+'</h3><p>'+s[2]+'<br>營業時間 '+s[3]+'</p><a class="btn s o" href="#stores">導航（示意）</a></div>'}).join('')}
+ sel.onchange=draw;draw()})();
+</script>
+</body>
+</html>
++total+'；未實際送出')};
+sim();cartUI();
+// quiz (mood)
+(function(){var M=[["😄", "開心想慶祝", "草莓鮮奶", "粉嫩的草莓配鮮奶，今天的好心情值得一杯甜的。"], ["😌", "想放鬆一下", "高山烏龍", "花香清爽，慢慢喝，讓肩膀放下來。"], ["😴", "有點疲憊", "黑糖珍珠鮮奶", "黑糖的甜與珍珠的嚼勁，陪你撐過下午。"], ["🥹", "想被療癒", "金萱鮮奶茶", "天然乳香很溫柔，像有人輕輕說一句辛苦了。"], ["🎯", "想專心", "檸檬紅茶", "酸香清爽，讓腦袋重新整理一下。"], ["🍃", "平靜自在", "抹茶鮮奶", "抹茶的安靜香氣，配上柔和的鮮奶。"], ["🌤️", "心情輕盈", "茉莉綠茶", "茉莉花香乾淨清爽，剛好配好天氣。"], ["✨", "想嘗鮮", "百香綠茶", "酸甜百香加綠茶，給今天一點小驚喜。"], ["🎁", "犒賞自己", "芋頭鮮奶", "綿密芋泥配鮮奶，你今天值得這一杯。"], ["🧸", "想懷舊", "珍珠鮮奶茶", "經典的奶茶與珍珠，是熟悉的味道。"]],f=$('qz'),r=$('res');
+ function show(){var d=new FormData(f),k=d.get('m');if(k===null)return;var m=M[+k],hot=d.get('t')==='hot',p=P.filter(function(q){return q.n===m[2]})[0];
+  r.innerHTML='<div class="rg"><div class="rim" style="--im:var(--img-p'+p.i+');--bgc:'+p.g+'"><div class="gl c"><div class="lq"></div><div class="lg"></div><svg class="gs" aria-hidden="true"><use href="#glass"/></svg></div></div><div><div style="color:var(--but);font-size:.85rem;letter-spacing:.15em">'+m[0]+' '+m[1]+'</div><b>'+p.n+(hot?'（熱）':'')+'</b><p>'+m[3]+'</p><a class="btn b s" href="#custom" id="qgo">客製這一杯</a></div></div>';
+  $('qgo').onclick=function(){st.i=p.i;st.ic=hot?4:2;sim()}}
+ f.addEventListener('change',show)})();
+// news + promo window
+function promo(k,n){$('pk').textContent=n[1];$('pt').textContent=n[2];$('pb').textContent=n[3];$('dpromo').showModal()}
+$('newsl').innerHTML=N.map(function(n,k){return '<li><button data-n="'+k+'"><time>'+n[0]+'</time><b>'+n[1]+'</b><span>'+n[2]+'</span><i aria-hidden="true">›</i></button></li>'}).join('');
+$('newsl').addEventListener('click',function(e){var b=e.target.closest('button[data-n]');if(b)promo(0,N[+b.dataset.n])});
+$('pgo').onclick=function(){$('dpromo').close()};
+setTimeout(function(){try{if(sessionStorage.getItem('sp'))return;sessionStorage.setItem('sp','1')}catch(e){}if(scrollY<300)promo(0,N[0])},2500);
+// stores
+(function(){var sel=$('city'),g=$('stg'),cs=['全部縣市'].concat(S.map(function(s){return s[0]}).filter(function(v,i,a){return a.indexOf(v)===i}));
+ sel.innerHTML=cs.map(function(c){return '<option>'+c+'</option>'}).join('');
+ function draw(){g.innerHTML=S.filter(function(s){return sel.value==='全部縣市'||s[0]===sel.value}).map(function(s){return '<div class="st"><h3>'+s[1]+'</h3><p>'+s[2]+'<br>營業時間 '+s[3]+'</p><a class="btn s o" href="#stores">導航（示意）</a></div>'}).join('')}
+ sel.onchange=draw;draw()})();
+</script>
+</body>
+</html>
++sub+'<button class="remove" data-r="'+k+'" aria-label="移除品項">移除</button></div></div>'}).join(''):'<p style="color:var(--mute)">還沒有點單，去客製一杯吧。</p>';$('ct').textContent='
+$('add').onclick=function(){var p=P[st.i];cart.push({n:p.n,s:st.size,su:SU[st.su],ic:IC[st.ic],p:st.size==='M'?p.m:p.l});cartUI();toast('已加入點單：'+p.n)};
+$('cl').addEventListener('click',function(e){var b=e.target.closest('button[data-r]');if(b){cart.splice(+b.dataset.r,1);cartUI()}});
+['cartb','cartb2','opencart'].forEach(function(id){$(id).onclick=function(){cartUI();$('dcart').showModal()}});
+$('send').onclick=function(){if(!cart.length){toast('先加入一杯再送出');return}cart=[];cartUI();$('dcart').close();toast('示範網站：訂單未實際送出')};
+sim();cartUI();
+// quiz (mood)
+(function(){var M=[["😄", "開心想慶祝", "草莓鮮奶", "粉嫩的草莓配鮮奶，今天的好心情值得一杯甜的。"], ["😌", "想放鬆一下", "高山烏龍", "花香清爽，慢慢喝，讓肩膀放下來。"], ["😴", "有點疲憊", "黑糖珍珠鮮奶", "黑糖的甜與珍珠的嚼勁，陪你撐過下午。"], ["🥹", "想被療癒", "金萱鮮奶茶", "天然乳香很溫柔，像有人輕輕說一句辛苦了。"], ["🎯", "想專心", "檸檬紅茶", "酸香清爽，讓腦袋重新整理一下。"], ["🍃", "平靜自在", "抹茶鮮奶", "抹茶的安靜香氣，配上柔和的鮮奶。"], ["🌤️", "心情輕盈", "茉莉綠茶", "茉莉花香乾淨清爽，剛好配好天氣。"], ["✨", "想嘗鮮", "百香綠茶", "酸甜百香加綠茶，給今天一點小驚喜。"], ["🎁", "犒賞自己", "芋頭鮮奶", "綿密芋泥配鮮奶，你今天值得這一杯。"], ["🧸", "想懷舊", "珍珠鮮奶茶", "經典的奶茶與珍珠，是熟悉的味道。"]],f=$('qz'),r=$('res');
+ function show(){var d=new FormData(f),k=d.get('m');if(k===null)return;var m=M[+k],hot=d.get('t')==='hot',p=P.filter(function(q){return q.n===m[2]})[0];
+  r.innerHTML='<div class="rg"><div class="rim" style="--im:var(--img-p'+p.i+');--bgc:'+p.g+'"><div class="gl c"><div class="lq"></div><div class="lg"></div><svg class="gs" aria-hidden="true"><use href="#glass"/></svg></div></div><div><div style="color:var(--but);font-size:.85rem;letter-spacing:.15em">'+m[0]+' '+m[1]+'</div><b>'+p.n+(hot?'（熱）':'')+'</b><p>'+m[3]+'</p><a class="btn b s" href="#custom" id="qgo">客製這一杯</a></div></div>';
+  $('qgo').onclick=function(){st.i=p.i;st.ic=hot?4:2;sim()}}
+ f.addEventListener('change',show)})();
+// news + promo window
+function promo(k,n){$('pk').textContent=n[1];$('pt').textContent=n[2];$('pb').textContent=n[3];$('dpromo').showModal()}
+$('newsl').innerHTML=N.map(function(n,k){return '<li><button data-n="'+k+'"><time>'+n[0]+'</time><b>'+n[1]+'</b><span>'+n[2]+'</span><i aria-hidden="true">›</i></button></li>'}).join('');
+$('newsl').addEventListener('click',function(e){var b=e.target.closest('button[data-n]');if(b)promo(0,N[+b.dataset.n])});
+$('pgo').onclick=function(){$('dpromo').close()};
+setTimeout(function(){try{if(sessionStorage.getItem('sp'))return;sessionStorage.setItem('sp','1')}catch(e){}if(scrollY<300)promo(0,N[0])},2500);
+// stores
+(function(){var sel=$('city'),g=$('stg'),cs=['全部縣市'].concat(S.map(function(s){return s[0]}).filter(function(v,i,a){return a.indexOf(v)===i}));
+ sel.innerHTML=cs.map(function(c){return '<option>'+c+'</option>'}).join('');
+ function draw(){g.innerHTML=S.filter(function(s){return sel.value==='全部縣市'||s[0]===sel.value}).map(function(s){return '<div class="st"><h3>'+s[1]+'</h3><p>'+s[2]+'<br>營業時間 '+s[3]+'</p><a class="btn s o" href="#stores">導航（示意）</a></div>'}).join('')}
+ sel.onchange=draw;draw()})();
+</script>
+</body>
+</html>
++t;saveCart()}
+$('add').onclick=function(){var p=P[st.i];cart.push({n:p.n,s:st.size,su:SU[st.su],ic:IC[st.ic],p:st.size==='M'?p.m:p.l});cartUI();toast('已加入點單：'+p.n)};
+$('cl').addEventListener('click',function(e){var b=e.target.closest('button[data-r]');if(b){cart.splice(+b.dataset.r,1);cartUI()}});
+['cartb','cartb2','opencart'].forEach(function(id){$(id).onclick=function(){cartUI();$('dcart').showModal()}});
+$('send').onclick=function(){if(!cart.length){toast('先加入一杯再送出');return}cart=[];cartUI();$('dcart').close();toast('示範網站：訂單未實際送出')};
+sim();cartUI();
+// quiz (mood)
+(function(){var M=[["😄", "開心想慶祝", "草莓鮮奶", "粉嫩的草莓配鮮奶，今天的好心情值得一杯甜的。"], ["😌", "想放鬆一下", "高山烏龍", "花香清爽，慢慢喝，讓肩膀放下來。"], ["😴", "有點疲憊", "黑糖珍珠鮮奶", "黑糖的甜與珍珠的嚼勁，陪你撐過下午。"], ["🥹", "想被療癒", "金萱鮮奶茶", "天然乳香很溫柔，像有人輕輕說一句辛苦了。"], ["🎯", "想專心", "檸檬紅茶", "酸香清爽，讓腦袋重新整理一下。"], ["🍃", "平靜自在", "抹茶鮮奶", "抹茶的安靜香氣，配上柔和的鮮奶。"], ["🌤️", "心情輕盈", "茉莉綠茶", "茉莉花香乾淨清爽，剛好配好天氣。"], ["✨", "想嘗鮮", "百香綠茶", "酸甜百香加綠茶，給今天一點小驚喜。"], ["🎁", "犒賞自己", "芋頭鮮奶", "綿密芋泥配鮮奶，你今天值得這一杯。"], ["🧸", "想懷舊", "珍珠鮮奶茶", "經典的奶茶與珍珠，是熟悉的味道。"]],f=$('qz'),r=$('res');
+ function show(){var d=new FormData(f),k=d.get('m');if(k===null)return;var m=M[+k],hot=d.get('t')==='hot',p=P.filter(function(q){return q.n===m[2]})[0];
+  r.innerHTML='<div class="rg"><div class="rim" style="--im:var(--img-p'+p.i+');--bgc:'+p.g+'"><div class="gl c"><div class="lq"></div><div class="lg"></div><svg class="gs" aria-hidden="true"><use href="#glass"/></svg></div></div><div><div style="color:var(--but);font-size:.85rem;letter-spacing:.15em">'+m[0]+' '+m[1]+'</div><b>'+p.n+(hot?'（熱）':'')+'</b><p>'+m[3]+'</p><a class="btn b s" href="#custom" id="qgo">客製這一杯</a></div></div>';
+  $('qgo').onclick=function(){st.i=p.i;st.ic=hot?4:2;sim()}}
+ f.addEventListener('change',show)})();
+// news + promo window
+function promo(k,n){$('pk').textContent=n[1];$('pt').textContent=n[2];$('pb').textContent=n[3];$('dpromo').showModal()}
+$('newsl').innerHTML=N.map(function(n,k){return '<li><button data-n="'+k+'"><time>'+n[0]+'</time><b>'+n[1]+'</b><span>'+n[2]+'</span><i aria-hidden="true">›</i></button></li>'}).join('');
+$('newsl').addEventListener('click',function(e){var b=e.target.closest('button[data-n]');if(b)promo(0,N[+b.dataset.n])});
+$('pgo').onclick=function(){$('dpromo').close()};
+setTimeout(function(){try{if(sessionStorage.getItem('sp'))return;sessionStorage.setItem('sp','1')}catch(e){}if(scrollY<300)promo(0,N[0])},2500);
+// stores
+(function(){var sel=$('city'),g=$('stg'),cs=['全部縣市'].concat(S.map(function(s){return s[0]}).filter(function(v,i,a){return a.indexOf(v)===i}));
+ sel.innerHTML=cs.map(function(c){return '<option>'+c+'</option>'}).join('');
+ function draw(){g.innerHTML=S.filter(function(s){return sel.value==='全部縣市'||s[0]===sel.value}).map(function(s){return '<div class="st"><h3>'+s[1]+'</h3><p>'+s[2]+'<br>營業時間 '+s[3]+'</p><a class="btn s o" href="#stores">導航（示意）</a></div>'}).join('')}
+ sel.onchange=draw;draw()})();
+</script>
+</body>
+</html>
++personTotal+'</b></div>')});
+ $('groupSummary').innerHTML='<h4>團體訂單總覽</h4>'+lines.join('')+'<div class="group-summary-line" style="border-top:1px solid var(--line);margin-top:8px;padding-top:10px"><b>總計 '+cups+' 杯</b><b>
+(function(){var M=[["😄", "開心想慶祝", "草莓鮮奶", "粉嫩的草莓配鮮奶，今天的好心情值得一杯甜的。"], ["😌", "想放鬆一下", "高山烏龍", "花香清爽，慢慢喝，讓肩膀放下來。"], ["😴", "有點疲憊", "黑糖珍珠鮮奶", "黑糖的甜與珍珠的嚼勁，陪你撐過下午。"], ["🥹", "想被療癒", "金萱鮮奶茶", "天然乳香很溫柔，像有人輕輕說一句辛苦了。"], ["🎯", "想專心", "檸檬紅茶", "酸香清爽，讓腦袋重新整理一下。"], ["🍃", "平靜自在", "抹茶鮮奶", "抹茶的安靜香氣，配上柔和的鮮奶。"], ["🌤️", "心情輕盈", "茉莉綠茶", "茉莉花香乾淨清爽，剛好配好天氣。"], ["✨", "想嘗鮮", "百香綠茶", "酸甜百香加綠茶，給今天一點小驚喜。"], ["🎁", "犒賞自己", "芋頭鮮奶", "綿密芋泥配鮮奶，你今天值得這一杯。"], ["🧸", "想懷舊", "珍珠鮮奶茶", "經典的奶茶與珍珠，是熟悉的味道。"]],f=$('qz'),r=$('res');
+ function show(){var d=new FormData(f),k=d.get('m');if(k===null)return;var m=M[+k],hot=d.get('t')==='hot',p=P.filter(function(q){return q.n===m[2]})[0];
+  r.innerHTML='<div class="rg"><div class="rim" style="--im:var(--img-p'+p.i+');--bgc:'+p.g+'"><div class="gl c"><div class="lq"></div><div class="lg"></div><svg class="gs" aria-hidden="true"><use href="#glass"/></svg></div></div><div><div style="color:var(--but);font-size:.85rem;letter-spacing:.15em">'+m[0]+' '+m[1]+'</div><b>'+p.n+(hot?'（熱）':'')+'</b><p>'+m[3]+'</p><a class="btn b s" href="#custom" id="qgo">客製這一杯</a></div></div>';
+  $('qgo').onclick=function(){st.i=p.i;st.ic=hot?4:2;sim()}}
+ f.addEventListener('change',show)})();
+// news + promo window
+function promo(k,n){$('pk').textContent=n[1];$('pt').textContent=n[2];$('pb').textContent=n[3];$('dpromo').showModal()}
+$('newsl').innerHTML=N.map(function(n,k){return '<li><button data-n="'+k+'"><time>'+n[0]+'</time><b>'+n[1]+'</b><span>'+n[2]+'</span><i aria-hidden="true">›</i></button></li>'}).join('');
+$('newsl').addEventListener('click',function(e){var b=e.target.closest('button[data-n]');if(b)promo(0,N[+b.dataset.n])});
+$('pgo').onclick=function(){$('dpromo').close()};
+setTimeout(function(){try{if(sessionStorage.getItem('sp'))return;sessionStorage.setItem('sp','1')}catch(e){}if(scrollY<300)promo(0,N[0])},2500);
+// stores
+(function(){var sel=$('city'),g=$('stg'),cs=['全部縣市'].concat(S.map(function(s){return s[0]}).filter(function(v,i,a){return a.indexOf(v)===i}));
+ sel.innerHTML=cs.map(function(c){return '<option>'+c+'</option>'}).join('');
+ function draw(){g.innerHTML=S.filter(function(s){return sel.value==='全部縣市'||s[0]===sel.value}).map(function(s){return '<div class="st"><h3>'+s[1]+'</h3><p>'+s[2]+'<br>營業時間 '+s[3]+'</p><a class="btn s o" href="#stores">導航（示意）</a></div>'}).join('')}
+ sel.onchange=draw;draw()})();
+</script>
+</body>
+</html>
++sub+'<button class="remove" data-r="'+k+'" aria-label="移除品項">移除</button></div></div>'}).join(''):'<p style="color:var(--mute)">還沒有點單，去客製一杯吧。</p>';$('ct').textContent='
+$('add').onclick=function(){var p=P[st.i];cart.push({n:p.n,s:st.size,su:SU[st.su],ic:IC[st.ic],p:st.size==='M'?p.m:p.l});cartUI();toast('已加入點單：'+p.n)};
+$('cl').addEventListener('click',function(e){var b=e.target.closest('button[data-r]');if(b){cart.splice(+b.dataset.r,1);cartUI()}});
+['cartb','cartb2','opencart'].forEach(function(id){$(id).onclick=function(){cartUI();$('dcart').showModal()}});
+$('send').onclick=function(){if(!cart.length){toast('先加入一杯再送出');return}cart=[];cartUI();$('dcart').close();toast('示範網站：訂單未實際送出')};
+sim();cartUI();
+// quiz (mood)
+(function(){var M=[["😄", "開心想慶祝", "草莓鮮奶", "粉嫩的草莓配鮮奶，今天的好心情值得一杯甜的。"], ["😌", "想放鬆一下", "高山烏龍", "花香清爽，慢慢喝，讓肩膀放下來。"], ["😴", "有點疲憊", "黑糖珍珠鮮奶", "黑糖的甜與珍珠的嚼勁，陪你撐過下午。"], ["🥹", "想被療癒", "金萱鮮奶茶", "天然乳香很溫柔，像有人輕輕說一句辛苦了。"], ["🎯", "想專心", "檸檬紅茶", "酸香清爽，讓腦袋重新整理一下。"], ["🍃", "平靜自在", "抹茶鮮奶", "抹茶的安靜香氣，配上柔和的鮮奶。"], ["🌤️", "心情輕盈", "茉莉綠茶", "茉莉花香乾淨清爽，剛好配好天氣。"], ["✨", "想嘗鮮", "百香綠茶", "酸甜百香加綠茶，給今天一點小驚喜。"], ["🎁", "犒賞自己", "芋頭鮮奶", "綿密芋泥配鮮奶，你今天值得這一杯。"], ["🧸", "想懷舊", "珍珠鮮奶茶", "經典的奶茶與珍珠，是熟悉的味道。"]],f=$('qz'),r=$('res');
+ function show(){var d=new FormData(f),k=d.get('m');if(k===null)return;var m=M[+k],hot=d.get('t')==='hot',p=P.filter(function(q){return q.n===m[2]})[0];
+  r.innerHTML='<div class="rg"><div class="rim" style="--im:var(--img-p'+p.i+');--bgc:'+p.g+'"><div class="gl c"><div class="lq"></div><div class="lg"></div><svg class="gs" aria-hidden="true"><use href="#glass"/></svg></div></div><div><div style="color:var(--but);font-size:.85rem;letter-spacing:.15em">'+m[0]+' '+m[1]+'</div><b>'+p.n+(hot?'（熱）':'')+'</b><p>'+m[3]+'</p><a class="btn b s" href="#custom" id="qgo">客製這一杯</a></div></div>';
+  $('qgo').onclick=function(){st.i=p.i;st.ic=hot?4:2;sim()}}
+ f.addEventListener('change',show)})();
+// news + promo window
+function promo(k,n){$('pk').textContent=n[1];$('pt').textContent=n[2];$('pb').textContent=n[3];$('dpromo').showModal()}
+$('newsl').innerHTML=N.map(function(n,k){return '<li><button data-n="'+k+'"><time>'+n[0]+'</time><b>'+n[1]+'</b><span>'+n[2]+'</span><i aria-hidden="true">›</i></button></li>'}).join('');
+$('newsl').addEventListener('click',function(e){var b=e.target.closest('button[data-n]');if(b)promo(0,N[+b.dataset.n])});
+$('pgo').onclick=function(){$('dpromo').close()};
+setTimeout(function(){try{if(sessionStorage.getItem('sp'))return;sessionStorage.setItem('sp','1')}catch(e){}if(scrollY<300)promo(0,N[0])},2500);
+// stores
+(function(){var sel=$('city'),g=$('stg'),cs=['全部縣市'].concat(S.map(function(s){return s[0]}).filter(function(v,i,a){return a.indexOf(v)===i}));
+ sel.innerHTML=cs.map(function(c){return '<option>'+c+'</option>'}).join('');
+ function draw(){g.innerHTML=S.filter(function(s){return sel.value==='全部縣市'||s[0]===sel.value}).map(function(s){return '<div class="st"><h3>'+s[1]+'</h3><p>'+s[2]+'<br>營業時間 '+s[3]+'</p><a class="btn s o" href="#stores">導航（示意）</a></div>'}).join('')}
+ sel.onchange=draw;draw()})();
+</script>
+</body>
+</html>
++t;saveCart()}
+$('add').onclick=function(){var p=P[st.i];cart.push({n:p.n,s:st.size,su:SU[st.su],ic:IC[st.ic],p:st.size==='M'?p.m:p.l});cartUI();toast('已加入點單：'+p.n)};
+$('cl').addEventListener('click',function(e){var b=e.target.closest('button[data-r]');if(b){cart.splice(+b.dataset.r,1);cartUI()}});
+['cartb','cartb2','opencart'].forEach(function(id){$(id).onclick=function(){cartUI();$('dcart').showModal()}});
+$('send').onclick=function(){if(!cart.length){toast('先加入一杯再送出');return}cart=[];cartUI();$('dcart').close();toast('示範網站：訂單未實際送出')};
+sim();cartUI();
+// quiz (mood)
+(function(){var M=[["😄", "開心想慶祝", "草莓鮮奶", "粉嫩的草莓配鮮奶，今天的好心情值得一杯甜的。"], ["😌", "想放鬆一下", "高山烏龍", "花香清爽，慢慢喝，讓肩膀放下來。"], ["😴", "有點疲憊", "黑糖珍珠鮮奶", "黑糖的甜與珍珠的嚼勁，陪你撐過下午。"], ["🥹", "想被療癒", "金萱鮮奶茶", "天然乳香很溫柔，像有人輕輕說一句辛苦了。"], ["🎯", "想專心", "檸檬紅茶", "酸香清爽，讓腦袋重新整理一下。"], ["🍃", "平靜自在", "抹茶鮮奶", "抹茶的安靜香氣，配上柔和的鮮奶。"], ["🌤️", "心情輕盈", "茉莉綠茶", "茉莉花香乾淨清爽，剛好配好天氣。"], ["✨", "想嘗鮮", "百香綠茶", "酸甜百香加綠茶，給今天一點小驚喜。"], ["🎁", "犒賞自己", "芋頭鮮奶", "綿密芋泥配鮮奶，你今天值得這一杯。"], ["🧸", "想懷舊", "珍珠鮮奶茶", "經典的奶茶與珍珠，是熟悉的味道。"]],f=$('qz'),r=$('res');
+ function show(){var d=new FormData(f),k=d.get('m');if(k===null)return;var m=M[+k],hot=d.get('t')==='hot',p=P.filter(function(q){return q.n===m[2]})[0];
+  r.innerHTML='<div class="rg"><div class="rim" style="--im:var(--img-p'+p.i+');--bgc:'+p.g+'"><div class="gl c"><div class="lq"></div><div class="lg"></div><svg class="gs" aria-hidden="true"><use href="#glass"/></svg></div></div><div><div style="color:var(--but);font-size:.85rem;letter-spacing:.15em">'+m[0]+' '+m[1]+'</div><b>'+p.n+(hot?'（熱）':'')+'</b><p>'+m[3]+'</p><a class="btn b s" href="#custom" id="qgo">客製這一杯</a></div></div>';
+  $('qgo').onclick=function(){st.i=p.i;st.ic=hot?4:2;sim()}}
+ f.addEventListener('change',show)})();
+// news + promo window
+function promo(k,n){$('pk').textContent=n[1];$('pt').textContent=n[2];$('pb').textContent=n[3];$('dpromo').showModal()}
+$('newsl').innerHTML=N.map(function(n,k){return '<li><button data-n="'+k+'"><time>'+n[0]+'</time><b>'+n[1]+'</b><span>'+n[2]+'</span><i aria-hidden="true">›</i></button></li>'}).join('');
+$('newsl').addEventListener('click',function(e){var b=e.target.closest('button[data-n]');if(b)promo(0,N[+b.dataset.n])});
+$('pgo').onclick=function(){$('dpromo').close()};
+setTimeout(function(){try{if(sessionStorage.getItem('sp'))return;sessionStorage.setItem('sp','1')}catch(e){}if(scrollY<300)promo(0,N[0])},2500);
+// stores
+(function(){var sel=$('city'),g=$('stg'),cs=['全部縣市'].concat(S.map(function(s){return s[0]}).filter(function(v,i,a){return a.indexOf(v)===i}));
+ sel.innerHTML=cs.map(function(c){return '<option>'+c+'</option>'}).join('');
+ function draw(){g.innerHTML=S.filter(function(s){return sel.value==='全部縣市'||s[0]===sel.value}).map(function(s){return '<div class="st"><h3>'+s[1]+'</h3><p>'+s[2]+'<br>營業時間 '+s[3]+'</p><a class="btn s o" href="#stores">導航（示意）</a></div>'}).join('')}
+ sel.onchange=draw;draw()})();
+</script>
+</body>
+</html>
++total+'；未實際送出')};
+sim();cartUI();
+// quiz (mood)
+(function(){var M=[["😄", "開心想慶祝", "草莓鮮奶", "粉嫩的草莓配鮮奶，今天的好心情值得一杯甜的。"], ["😌", "想放鬆一下", "高山烏龍", "花香清爽，慢慢喝，讓肩膀放下來。"], ["😴", "有點疲憊", "黑糖珍珠鮮奶", "黑糖的甜與珍珠的嚼勁，陪你撐過下午。"], ["🥹", "想被療癒", "金萱鮮奶茶", "天然乳香很溫柔，像有人輕輕說一句辛苦了。"], ["🎯", "想專心", "檸檬紅茶", "酸香清爽，讓腦袋重新整理一下。"], ["🍃", "平靜自在", "抹茶鮮奶", "抹茶的安靜香氣，配上柔和的鮮奶。"], ["🌤️", "心情輕盈", "茉莉綠茶", "茉莉花香乾淨清爽，剛好配好天氣。"], ["✨", "想嘗鮮", "百香綠茶", "酸甜百香加綠茶，給今天一點小驚喜。"], ["🎁", "犒賞自己", "芋頭鮮奶", "綿密芋泥配鮮奶，你今天值得這一杯。"], ["🧸", "想懷舊", "珍珠鮮奶茶", "經典的奶茶與珍珠，是熟悉的味道。"]],f=$('qz'),r=$('res');
+ function show(){var d=new FormData(f),k=d.get('m');if(k===null)return;var m=M[+k],hot=d.get('t')==='hot',p=P.filter(function(q){return q.n===m[2]})[0];
+  r.innerHTML='<div class="rg"><div class="rim" style="--im:var(--img-p'+p.i+');--bgc:'+p.g+'"><div class="gl c"><div class="lq"></div><div class="lg"></div><svg class="gs" aria-hidden="true"><use href="#glass"/></svg></div></div><div><div style="color:var(--but);font-size:.85rem;letter-spacing:.15em">'+m[0]+' '+m[1]+'</div><b>'+p.n+(hot?'（熱）':'')+'</b><p>'+m[3]+'</p><a class="btn b s" href="#custom" id="qgo">客製這一杯</a></div></div>';
+  $('qgo').onclick=function(){st.i=p.i;st.ic=hot?4:2;sim()}}
+ f.addEventListener('change',show)})();
+// news + promo window
+function promo(k,n){$('pk').textContent=n[1];$('pt').textContent=n[2];$('pb').textContent=n[3];$('dpromo').showModal()}
+$('newsl').innerHTML=N.map(function(n,k){return '<li><button data-n="'+k+'"><time>'+n[0]+'</time><b>'+n[1]+'</b><span>'+n[2]+'</span><i aria-hidden="true">›</i></button></li>'}).join('');
+$('newsl').addEventListener('click',function(e){var b=e.target.closest('button[data-n]');if(b)promo(0,N[+b.dataset.n])});
+$('pgo').onclick=function(){$('dpromo').close()};
+setTimeout(function(){try{if(sessionStorage.getItem('sp'))return;sessionStorage.setItem('sp','1')}catch(e){}if(scrollY<300)promo(0,N[0])},2500);
+// stores
+(function(){var sel=$('city'),g=$('stg'),cs=['全部縣市'].concat(S.map(function(s){return s[0]}).filter(function(v,i,a){return a.indexOf(v)===i}));
+ sel.innerHTML=cs.map(function(c){return '<option>'+c+'</option>'}).join('');
+ function draw(){g.innerHTML=S.filter(function(s){return sel.value==='全部縣市'||s[0]===sel.value}).map(function(s){return '<div class="st"><h3>'+s[1]+'</h3><p>'+s[2]+'<br>營業時間 '+s[3]+'</p><a class="btn s o" href="#stores">導航（示意）</a></div>'}).join('')}
+ sel.onchange=draw;draw()})();
+</script>
+</body>
+</html>
++sub+'<button class="remove" data-r="'+k+'" aria-label="移除品項">移除</button></div></div>'}).join(''):'<p style="color:var(--mute)">還沒有點單，去客製一杯吧。</p>';$('ct').textContent='
+$('add').onclick=function(){var p=P[st.i];cart.push({n:p.n,s:st.size,su:SU[st.su],ic:IC[st.ic],p:st.size==='M'?p.m:p.l});cartUI();toast('已加入點單：'+p.n)};
+$('cl').addEventListener('click',function(e){var b=e.target.closest('button[data-r]');if(b){cart.splice(+b.dataset.r,1);cartUI()}});
+['cartb','cartb2','opencart'].forEach(function(id){$(id).onclick=function(){cartUI();$('dcart').showModal()}});
+$('send').onclick=function(){if(!cart.length){toast('先加入一杯再送出');return}cart=[];cartUI();$('dcart').close();toast('示範網站：訂單未實際送出')};
+sim();cartUI();
+// quiz (mood)
+(function(){var M=[["😄", "開心想慶祝", "草莓鮮奶", "粉嫩的草莓配鮮奶，今天的好心情值得一杯甜的。"], ["😌", "想放鬆一下", "高山烏龍", "花香清爽，慢慢喝，讓肩膀放下來。"], ["😴", "有點疲憊", "黑糖珍珠鮮奶", "黑糖的甜與珍珠的嚼勁，陪你撐過下午。"], ["🥹", "想被療癒", "金萱鮮奶茶", "天然乳香很溫柔，像有人輕輕說一句辛苦了。"], ["🎯", "想專心", "檸檬紅茶", "酸香清爽，讓腦袋重新整理一下。"], ["🍃", "平靜自在", "抹茶鮮奶", "抹茶的安靜香氣，配上柔和的鮮奶。"], ["🌤️", "心情輕盈", "茉莉綠茶", "茉莉花香乾淨清爽，剛好配好天氣。"], ["✨", "想嘗鮮", "百香綠茶", "酸甜百香加綠茶，給今天一點小驚喜。"], ["🎁", "犒賞自己", "芋頭鮮奶", "綿密芋泥配鮮奶，你今天值得這一杯。"], ["🧸", "想懷舊", "珍珠鮮奶茶", "經典的奶茶與珍珠，是熟悉的味道。"]],f=$('qz'),r=$('res');
+ function show(){var d=new FormData(f),k=d.get('m');if(k===null)return;var m=M[+k],hot=d.get('t')==='hot',p=P.filter(function(q){return q.n===m[2]})[0];
+  r.innerHTML='<div class="rg"><div class="rim" style="--im:var(--img-p'+p.i+');--bgc:'+p.g+'"><div class="gl c"><div class="lq"></div><div class="lg"></div><svg class="gs" aria-hidden="true"><use href="#glass"/></svg></div></div><div><div style="color:var(--but);font-size:.85rem;letter-spacing:.15em">'+m[0]+' '+m[1]+'</div><b>'+p.n+(hot?'（熱）':'')+'</b><p>'+m[3]+'</p><a class="btn b s" href="#custom" id="qgo">客製這一杯</a></div></div>';
+  $('qgo').onclick=function(){st.i=p.i;st.ic=hot?4:2;sim()}}
+ f.addEventListener('change',show)})();
+// news + promo window
+function promo(k,n){$('pk').textContent=n[1];$('pt').textContent=n[2];$('pb').textContent=n[3];$('dpromo').showModal()}
+$('newsl').innerHTML=N.map(function(n,k){return '<li><button data-n="'+k+'"><time>'+n[0]+'</time><b>'+n[1]+'</b><span>'+n[2]+'</span><i aria-hidden="true">›</i></button></li>'}).join('');
+$('newsl').addEventListener('click',function(e){var b=e.target.closest('button[data-n]');if(b)promo(0,N[+b.dataset.n])});
+$('pgo').onclick=function(){$('dpromo').close()};
+setTimeout(function(){try{if(sessionStorage.getItem('sp'))return;sessionStorage.setItem('sp','1')}catch(e){}if(scrollY<300)promo(0,N[0])},2500);
+// stores
+(function(){var sel=$('city'),g=$('stg'),cs=['全部縣市'].concat(S.map(function(s){return s[0]}).filter(function(v,i,a){return a.indexOf(v)===i}));
+ sel.innerHTML=cs.map(function(c){return '<option>'+c+'</option>'}).join('');
+ function draw(){g.innerHTML=S.filter(function(s){return sel.value==='全部縣市'||s[0]===sel.value}).map(function(s){return '<div class="st"><h3>'+s[1]+'</h3><p>'+s[2]+'<br>營業時間 '+s[3]+'</p><a class="btn s o" href="#stores">導航（示意）</a></div>'}).join('')}
+ sel.onchange=draw;draw()})();
+</script>
+</body>
+</html>
++t;saveCart()}
+$('add').onclick=function(){var p=P[st.i];cart.push({n:p.n,s:st.size,su:SU[st.su],ic:IC[st.ic],p:st.size==='M'?p.m:p.l});cartUI();toast('已加入點單：'+p.n)};
+$('cl').addEventListener('click',function(e){var b=e.target.closest('button[data-r]');if(b){cart.splice(+b.dataset.r,1);cartUI()}});
+['cartb','cartb2','opencart'].forEach(function(id){$(id).onclick=function(){cartUI();$('dcart').showModal()}});
+$('send').onclick=function(){if(!cart.length){toast('先加入一杯再送出');return}cart=[];cartUI();$('dcart').close();toast('示範網站：訂單未實際送出')};
+sim();cartUI();
+// quiz (mood)
+(function(){var M=[["😄", "開心想慶祝", "草莓鮮奶", "粉嫩的草莓配鮮奶，今天的好心情值得一杯甜的。"], ["😌", "想放鬆一下", "高山烏龍", "花香清爽，慢慢喝，讓肩膀放下來。"], ["😴", "有點疲憊", "黑糖珍珠鮮奶", "黑糖的甜與珍珠的嚼勁，陪你撐過下午。"], ["🥹", "想被療癒", "金萱鮮奶茶", "天然乳香很溫柔，像有人輕輕說一句辛苦了。"], ["🎯", "想專心", "檸檬紅茶", "酸香清爽，讓腦袋重新整理一下。"], ["🍃", "平靜自在", "抹茶鮮奶", "抹茶的安靜香氣，配上柔和的鮮奶。"], ["🌤️", "心情輕盈", "茉莉綠茶", "茉莉花香乾淨清爽，剛好配好天氣。"], ["✨", "想嘗鮮", "百香綠茶", "酸甜百香加綠茶，給今天一點小驚喜。"], ["🎁", "犒賞自己", "芋頭鮮奶", "綿密芋泥配鮮奶，你今天值得這一杯。"], ["🧸", "想懷舊", "珍珠鮮奶茶", "經典的奶茶與珍珠，是熟悉的味道。"]],f=$('qz'),r=$('res');
+ function show(){var d=new FormData(f),k=d.get('m');if(k===null)return;var m=M[+k],hot=d.get('t')==='hot',p=P.filter(function(q){return q.n===m[2]})[0];
+  r.innerHTML='<div class="rg"><div class="rim" style="--im:var(--img-p'+p.i+');--bgc:'+p.g+'"><div class="gl c"><div class="lq"></div><div class="lg"></div><svg class="gs" aria-hidden="true"><use href="#glass"/></svg></div></div><div><div style="color:var(--but);font-size:.85rem;letter-spacing:.15em">'+m[0]+' '+m[1]+'</div><b>'+p.n+(hot?'（熱）':'')+'</b><p>'+m[3]+'</p><a class="btn b s" href="#custom" id="qgo">客製這一杯</a></div></div>';
+  $('qgo').onclick=function(){st.i=p.i;st.ic=hot?4:2;sim()}}
+ f.addEventListener('change',show)})();
+// news + promo window
+function promo(k,n){$('pk').textContent=n[1];$('pt').textContent=n[2];$('pb').textContent=n[3];$('dpromo').showModal()}
+$('newsl').innerHTML=N.map(function(n,k){return '<li><button data-n="'+k+'"><time>'+n[0]+'</time><b>'+n[1]+'</b><span>'+n[2]+'</span><i aria-hidden="true">›</i></button></li>'}).join('');
+$('newsl').addEventListener('click',function(e){var b=e.target.closest('button[data-n]');if(b)promo(0,N[+b.dataset.n])});
+$('pgo').onclick=function(){$('dpromo').close()};
+setTimeout(function(){try{if(sessionStorage.getItem('sp'))return;sessionStorage.setItem('sp','1')}catch(e){}if(scrollY<300)promo(0,N[0])},2500);
+// stores
+(function(){var sel=$('city'),g=$('stg'),cs=['全部縣市'].concat(S.map(function(s){return s[0]}).filter(function(v,i,a){return a.indexOf(v)===i}));
+ sel.innerHTML=cs.map(function(c){return '<option>'+c+'</option>'}).join('');
+ function draw(){g.innerHTML=S.filter(function(s){return sel.value==='全部縣市'||s[0]===sel.value}).map(function(s){return '<div class="st"><h3>'+s[1]+'</h3><p>'+s[2]+'<br>營業時間 '+s[3]+'</p><a class="btn s o" href="#stores">導航（示意）</a></div>'}).join('')}
+ sel.onchange=draw;draw()})();
+</script>
+</body>
+</html>
++total+'</b></div>';
+ return {total:total,cups:cups,details:details};
+}
+$('addPerson').onclick=function(){groupPeople.push({id:groupNext++,name:'訂購者 '+(groupPeople.length+1),items:[]});groupRender()};
+$('addGroupItem').onclick=function(){if(!groupPeople.length){groupPeople.push({id:groupNext++,name:'我',items:[]})}groupPeople[0].items.push({pid:0,size:'M',su:2,ic:2,qty:1});groupRender()};
+$('groupPeople').addEventListener('click',function(e){var ap=e.target.closest('[data-add-person-item]'),rp=e.target.closest('[data-remove-person]'),ri=e.target.closest('[data-remove-item]');if(ap){var p=groupPeople.find(function(x){return x.id===+ap.dataset.addPersonItem});p.items.push({pid:6,size:'M',su:2,ic:2,qty:1});groupRender()}else if(rp){groupPeople=groupPeople.filter(function(x){return x.id!==+rp.dataset.removePerson});groupRender()}else if(ri){var row=ri.closest('.group-row'),p=groupPeople.find(function(x){return x.id===+row.dataset.person});p.items.splice(+row.dataset.item,1);groupRender()}});
+$('groupPeople').addEventListener('change',function(e){var row=e.target.closest('.group-row');if(!row)return;var p=groupPeople.find(function(x){return x.id===+row.dataset.person}),it=p.items[+row.dataset.item],field=e.target.dataset.field;if(!field)return;var v=e.target.value;if(field==='pid'||field==='qty')v=+v;if(field==='size')v=['M','L'][+v];if(field==='su')v=+v;if(field==='ic')v=+v;it[field]=v;if(field==='pid'){}groupSummary()});
+$('groupPeople').addEventListener('input',function(e){if(e.target.dataset.personName){var p=groupPeople.find(function(x){return x.id===+e.target.dataset.personName});p.name=e.target.value||'未命名';groupSummary()}else if(e.target.dataset.field==='qty'){var row=e.target.closest('.group-row'),p=groupPeople.find(function(x){return x.id===+row.dataset.person}),it=p.items[+row.dataset.item];it.qty=Math.max(1,Math.min(30,parseInt(e.target.value,10)||1));groupSummary()}});
+$('openGroup').onclick=function(){$('dcart').close();groupRender();$('dgroup').showModal()};
+$('copyGroup').onclick=function(){var s=groupSummary(),msg='山牧茶事｜團體訂單（示意）\n'+s.details.join('\n')+'\n總計：'+s.cups+' 杯／
+(function(){var M=[["😄", "開心想慶祝", "草莓鮮奶", "粉嫩的草莓配鮮奶，今天的好心情值得一杯甜的。"], ["😌", "想放鬆一下", "高山烏龍", "花香清爽，慢慢喝，讓肩膀放下來。"], ["😴", "有點疲憊", "黑糖珍珠鮮奶", "黑糖的甜與珍珠的嚼勁，陪你撐過下午。"], ["🥹", "想被療癒", "金萱鮮奶茶", "天然乳香很溫柔，像有人輕輕說一句辛苦了。"], ["🎯", "想專心", "檸檬紅茶", "酸香清爽，讓腦袋重新整理一下。"], ["🍃", "平靜自在", "抹茶鮮奶", "抹茶的安靜香氣，配上柔和的鮮奶。"], ["🌤️", "心情輕盈", "茉莉綠茶", "茉莉花香乾淨清爽，剛好配好天氣。"], ["✨", "想嘗鮮", "百香綠茶", "酸甜百香加綠茶，給今天一點小驚喜。"], ["🎁", "犒賞自己", "芋頭鮮奶", "綿密芋泥配鮮奶，你今天值得這一杯。"], ["🧸", "想懷舊", "珍珠鮮奶茶", "經典的奶茶與珍珠，是熟悉的味道。"]],f=$('qz'),r=$('res');
+ function show(){var d=new FormData(f),k=d.get('m');if(k===null)return;var m=M[+k],hot=d.get('t')==='hot',p=P.filter(function(q){return q.n===m[2]})[0];
+  r.innerHTML='<div class="rg"><div class="rim" style="--im:var(--img-p'+p.i+');--bgc:'+p.g+'"><div class="gl c"><div class="lq"></div><div class="lg"></div><svg class="gs" aria-hidden="true"><use href="#glass"/></svg></div></div><div><div style="color:var(--but);font-size:.85rem;letter-spacing:.15em">'+m[0]+' '+m[1]+'</div><b>'+p.n+(hot?'（熱）':'')+'</b><p>'+m[3]+'</p><a class="btn b s" href="#custom" id="qgo">客製這一杯</a></div></div>';
+  $('qgo').onclick=function(){st.i=p.i;st.ic=hot?4:2;sim()}}
+ f.addEventListener('change',show)})();
+// news + promo window
+function promo(k,n){$('pk').textContent=n[1];$('pt').textContent=n[2];$('pb').textContent=n[3];$('dpromo').showModal()}
+$('newsl').innerHTML=N.map(function(n,k){return '<li><button data-n="'+k+'"><time>'+n[0]+'</time><b>'+n[1]+'</b><span>'+n[2]+'</span><i aria-hidden="true">›</i></button></li>'}).join('');
+$('newsl').addEventListener('click',function(e){var b=e.target.closest('button[data-n]');if(b)promo(0,N[+b.dataset.n])});
+$('pgo').onclick=function(){$('dpromo').close()};
+setTimeout(function(){try{if(sessionStorage.getItem('sp'))return;sessionStorage.setItem('sp','1')}catch(e){}if(scrollY<300)promo(0,N[0])},2500);
+// stores
+(function(){var sel=$('city'),g=$('stg'),cs=['全部縣市'].concat(S.map(function(s){return s[0]}).filter(function(v,i,a){return a.indexOf(v)===i}));
+ sel.innerHTML=cs.map(function(c){return '<option>'+c+'</option>'}).join('');
+ function draw(){g.innerHTML=S.filter(function(s){return sel.value==='全部縣市'||s[0]===sel.value}).map(function(s){return '<div class="st"><h3>'+s[1]+'</h3><p>'+s[2]+'<br>營業時間 '+s[3]+'</p><a class="btn s o" href="#stores">導航（示意）</a></div>'}).join('')}
+ sel.onchange=draw;draw()})();
+</script>
+</body>
+</html>
++sub+'<button class="remove" data-r="'+k+'" aria-label="移除品項">移除</button></div></div>'}).join(''):'<p style="color:var(--mute)">還沒有點單，去客製一杯吧。</p>';$('ct').textContent='
+$('add').onclick=function(){var p=P[st.i];cart.push({n:p.n,s:st.size,su:SU[st.su],ic:IC[st.ic],p:st.size==='M'?p.m:p.l});cartUI();toast('已加入點單：'+p.n)};
+$('cl').addEventListener('click',function(e){var b=e.target.closest('button[data-r]');if(b){cart.splice(+b.dataset.r,1);cartUI()}});
+['cartb','cartb2','opencart'].forEach(function(id){$(id).onclick=function(){cartUI();$('dcart').showModal()}});
+$('send').onclick=function(){if(!cart.length){toast('先加入一杯再送出');return}cart=[];cartUI();$('dcart').close();toast('示範網站：訂單未實際送出')};
+sim();cartUI();
+// quiz (mood)
+(function(){var M=[["😄", "開心想慶祝", "草莓鮮奶", "粉嫩的草莓配鮮奶，今天的好心情值得一杯甜的。"], ["😌", "想放鬆一下", "高山烏龍", "花香清爽，慢慢喝，讓肩膀放下來。"], ["😴", "有點疲憊", "黑糖珍珠鮮奶", "黑糖的甜與珍珠的嚼勁，陪你撐過下午。"], ["🥹", "想被療癒", "金萱鮮奶茶", "天然乳香很溫柔，像有人輕輕說一句辛苦了。"], ["🎯", "想專心", "檸檬紅茶", "酸香清爽，讓腦袋重新整理一下。"], ["🍃", "平靜自在", "抹茶鮮奶", "抹茶的安靜香氣，配上柔和的鮮奶。"], ["🌤️", "心情輕盈", "茉莉綠茶", "茉莉花香乾淨清爽，剛好配好天氣。"], ["✨", "想嘗鮮", "百香綠茶", "酸甜百香加綠茶，給今天一點小驚喜。"], ["🎁", "犒賞自己", "芋頭鮮奶", "綿密芋泥配鮮奶，你今天值得這一杯。"], ["🧸", "想懷舊", "珍珠鮮奶茶", "經典的奶茶與珍珠，是熟悉的味道。"]],f=$('qz'),r=$('res');
+ function show(){var d=new FormData(f),k=d.get('m');if(k===null)return;var m=M[+k],hot=d.get('t')==='hot',p=P.filter(function(q){return q.n===m[2]})[0];
+  r.innerHTML='<div class="rg"><div class="rim" style="--im:var(--img-p'+p.i+');--bgc:'+p.g+'"><div class="gl c"><div class="lq"></div><div class="lg"></div><svg class="gs" aria-hidden="true"><use href="#glass"/></svg></div></div><div><div style="color:var(--but);font-size:.85rem;letter-spacing:.15em">'+m[0]+' '+m[1]+'</div><b>'+p.n+(hot?'（熱）':'')+'</b><p>'+m[3]+'</p><a class="btn b s" href="#custom" id="qgo">客製這一杯</a></div></div>';
+  $('qgo').onclick=function(){st.i=p.i;st.ic=hot?4:2;sim()}}
+ f.addEventListener('change',show)})();
+// news + promo window
+function promo(k,n){$('pk').textContent=n[1];$('pt').textContent=n[2];$('pb').textContent=n[3];$('dpromo').showModal()}
+$('newsl').innerHTML=N.map(function(n,k){return '<li><button data-n="'+k+'"><time>'+n[0]+'</time><b>'+n[1]+'</b><span>'+n[2]+'</span><i aria-hidden="true">›</i></button></li>'}).join('');
+$('newsl').addEventListener('click',function(e){var b=e.target.closest('button[data-n]');if(b)promo(0,N[+b.dataset.n])});
+$('pgo').onclick=function(){$('dpromo').close()};
+setTimeout(function(){try{if(sessionStorage.getItem('sp'))return;sessionStorage.setItem('sp','1')}catch(e){}if(scrollY<300)promo(0,N[0])},2500);
+// stores
+(function(){var sel=$('city'),g=$('stg'),cs=['全部縣市'].concat(S.map(function(s){return s[0]}).filter(function(v,i,a){return a.indexOf(v)===i}));
+ sel.innerHTML=cs.map(function(c){return '<option>'+c+'</option>'}).join('');
+ function draw(){g.innerHTML=S.filter(function(s){return sel.value==='全部縣市'||s[0]===sel.value}).map(function(s){return '<div class="st"><h3>'+s[1]+'</h3><p>'+s[2]+'<br>營業時間 '+s[3]+'</p><a class="btn s o" href="#stores">導航（示意）</a></div>'}).join('')}
+ sel.onchange=draw;draw()})();
+</script>
+</body>
+</html>
++t;saveCart()}
+$('add').onclick=function(){var p=P[st.i];cart.push({n:p.n,s:st.size,su:SU[st.su],ic:IC[st.ic],p:st.size==='M'?p.m:p.l});cartUI();toast('已加入點單：'+p.n)};
+$('cl').addEventListener('click',function(e){var b=e.target.closest('button[data-r]');if(b){cart.splice(+b.dataset.r,1);cartUI()}});
+['cartb','cartb2','opencart'].forEach(function(id){$(id).onclick=function(){cartUI();$('dcart').showModal()}});
+$('send').onclick=function(){if(!cart.length){toast('先加入一杯再送出');return}cart=[];cartUI();$('dcart').close();toast('示範網站：訂單未實際送出')};
+sim();cartUI();
+// quiz (mood)
+(function(){var M=[["😄", "開心想慶祝", "草莓鮮奶", "粉嫩的草莓配鮮奶，今天的好心情值得一杯甜的。"], ["😌", "想放鬆一下", "高山烏龍", "花香清爽，慢慢喝，讓肩膀放下來。"], ["😴", "有點疲憊", "黑糖珍珠鮮奶", "黑糖的甜與珍珠的嚼勁，陪你撐過下午。"], ["🥹", "想被療癒", "金萱鮮奶茶", "天然乳香很溫柔，像有人輕輕說一句辛苦了。"], ["🎯", "想專心", "檸檬紅茶", "酸香清爽，讓腦袋重新整理一下。"], ["🍃", "平靜自在", "抹茶鮮奶", "抹茶的安靜香氣，配上柔和的鮮奶。"], ["🌤️", "心情輕盈", "茉莉綠茶", "茉莉花香乾淨清爽，剛好配好天氣。"], ["✨", "想嘗鮮", "百香綠茶", "酸甜百香加綠茶，給今天一點小驚喜。"], ["🎁", "犒賞自己", "芋頭鮮奶", "綿密芋泥配鮮奶，你今天值得這一杯。"], ["🧸", "想懷舊", "珍珠鮮奶茶", "經典的奶茶與珍珠，是熟悉的味道。"]],f=$('qz'),r=$('res');
+ function show(){var d=new FormData(f),k=d.get('m');if(k===null)return;var m=M[+k],hot=d.get('t')==='hot',p=P.filter(function(q){return q.n===m[2]})[0];
+  r.innerHTML='<div class="rg"><div class="rim" style="--im:var(--img-p'+p.i+');--bgc:'+p.g+'"><div class="gl c"><div class="lq"></div><div class="lg"></div><svg class="gs" aria-hidden="true"><use href="#glass"/></svg></div></div><div><div style="color:var(--but);font-size:.85rem;letter-spacing:.15em">'+m[0]+' '+m[1]+'</div><b>'+p.n+(hot?'（熱）':'')+'</b><p>'+m[3]+'</p><a class="btn b s" href="#custom" id="qgo">客製這一杯</a></div></div>';
+  $('qgo').onclick=function(){st.i=p.i;st.ic=hot?4:2;sim()}}
+ f.addEventListener('change',show)})();
+// news + promo window
+function promo(k,n){$('pk').textContent=n[1];$('pt').textContent=n[2];$('pb').textContent=n[3];$('dpromo').showModal()}
+$('newsl').innerHTML=N.map(function(n,k){return '<li><button data-n="'+k+'"><time>'+n[0]+'</time><b>'+n[1]+'</b><span>'+n[2]+'</span><i aria-hidden="true">›</i></button></li>'}).join('');
+$('newsl').addEventListener('click',function(e){var b=e.target.closest('button[data-n]');if(b)promo(0,N[+b.dataset.n])});
+$('pgo').onclick=function(){$('dpromo').close()};
+setTimeout(function(){try{if(sessionStorage.getItem('sp'))return;sessionStorage.setItem('sp','1')}catch(e){}if(scrollY<300)promo(0,N[0])},2500);
+// stores
+(function(){var sel=$('city'),g=$('stg'),cs=['全部縣市'].concat(S.map(function(s){return s[0]}).filter(function(v,i,a){return a.indexOf(v)===i}));
+ sel.innerHTML=cs.map(function(c){return '<option>'+c+'</option>'}).join('');
+ function draw(){g.innerHTML=S.filter(function(s){return sel.value==='全部縣市'||s[0]===sel.value}).map(function(s){return '<div class="st"><h3>'+s[1]+'</h3><p>'+s[2]+'<br>營業時間 '+s[3]+'</p><a class="btn s o" href="#stores">導航（示意）</a></div>'}).join('')}
+ sel.onchange=draw;draw()})();
+</script>
+</body>
+</html>
++total+'；未實際送出')};
+sim();cartUI();
+// quiz (mood)
+(function(){var M=[["😄", "開心想慶祝", "草莓鮮奶", "粉嫩的草莓配鮮奶，今天的好心情值得一杯甜的。"], ["😌", "想放鬆一下", "高山烏龍", "花香清爽，慢慢喝，讓肩膀放下來。"], ["😴", "有點疲憊", "黑糖珍珠鮮奶", "黑糖的甜與珍珠的嚼勁，陪你撐過下午。"], ["🥹", "想被療癒", "金萱鮮奶茶", "天然乳香很溫柔，像有人輕輕說一句辛苦了。"], ["🎯", "想專心", "檸檬紅茶", "酸香清爽，讓腦袋重新整理一下。"], ["🍃", "平靜自在", "抹茶鮮奶", "抹茶的安靜香氣，配上柔和的鮮奶。"], ["🌤️", "心情輕盈", "茉莉綠茶", "茉莉花香乾淨清爽，剛好配好天氣。"], ["✨", "想嘗鮮", "百香綠茶", "酸甜百香加綠茶，給今天一點小驚喜。"], ["🎁", "犒賞自己", "芋頭鮮奶", "綿密芋泥配鮮奶，你今天值得這一杯。"], ["🧸", "想懷舊", "珍珠鮮奶茶", "經典的奶茶與珍珠，是熟悉的味道。"]],f=$('qz'),r=$('res');
+ function show(){var d=new FormData(f),k=d.get('m');if(k===null)return;var m=M[+k],hot=d.get('t')==='hot',p=P.filter(function(q){return q.n===m[2]})[0];
+  r.innerHTML='<div class="rg"><div class="rim" style="--im:var(--img-p'+p.i+');--bgc:'+p.g+'"><div class="gl c"><div class="lq"></div><div class="lg"></div><svg class="gs" aria-hidden="true"><use href="#glass"/></svg></div></div><div><div style="color:var(--but);font-size:.85rem;letter-spacing:.15em">'+m[0]+' '+m[1]+'</div><b>'+p.n+(hot?'（熱）':'')+'</b><p>'+m[3]+'</p><a class="btn b s" href="#custom" id="qgo">客製這一杯</a></div></div>';
+  $('qgo').onclick=function(){st.i=p.i;st.ic=hot?4:2;sim()}}
+ f.addEventListener('change',show)})();
+// news + promo window
+function promo(k,n){$('pk').textContent=n[1];$('pt').textContent=n[2];$('pb').textContent=n[3];$('dpromo').showModal()}
+$('newsl').innerHTML=N.map(function(n,k){return '<li><button data-n="'+k+'"><time>'+n[0]+'</time><b>'+n[1]+'</b><span>'+n[2]+'</span><i aria-hidden="true">›</i></button></li>'}).join('');
+$('newsl').addEventListener('click',function(e){var b=e.target.closest('button[data-n]');if(b)promo(0,N[+b.dataset.n])});
+$('pgo').onclick=function(){$('dpromo').close()};
+setTimeout(function(){try{if(sessionStorage.getItem('sp'))return;sessionStorage.setItem('sp','1')}catch(e){}if(scrollY<300)promo(0,N[0])},2500);
+// stores
+(function(){var sel=$('city'),g=$('stg'),cs=['全部縣市'].concat(S.map(function(s){return s[0]}).filter(function(v,i,a){return a.indexOf(v)===i}));
+ sel.innerHTML=cs.map(function(c){return '<option>'+c+'</option>'}).join('');
+ function draw(){g.innerHTML=S.filter(function(s){return sel.value==='全部縣市'||s[0]===sel.value}).map(function(s){return '<div class="st"><h3>'+s[1]+'</h3><p>'+s[2]+'<br>營業時間 '+s[3]+'</p><a class="btn s o" href="#stores">導航（示意）</a></div>'}).join('')}
+ sel.onchange=draw;draw()})();
+</script>
+</body>
+</html>
++sub+'<button class="remove" data-r="'+k+'" aria-label="移除品項">移除</button></div></div>'}).join(''):'<p style="color:var(--mute)">還沒有點單，去客製一杯吧。</p>';$('ct').textContent='
+$('add').onclick=function(){var p=P[st.i];cart.push({n:p.n,s:st.size,su:SU[st.su],ic:IC[st.ic],p:st.size==='M'?p.m:p.l});cartUI();toast('已加入點單：'+p.n)};
+$('cl').addEventListener('click',function(e){var b=e.target.closest('button[data-r]');if(b){cart.splice(+b.dataset.r,1);cartUI()}});
+['cartb','cartb2','opencart'].forEach(function(id){$(id).onclick=function(){cartUI();$('dcart').showModal()}});
+$('send').onclick=function(){if(!cart.length){toast('先加入一杯再送出');return}cart=[];cartUI();$('dcart').close();toast('示範網站：訂單未實際送出')};
+sim();cartUI();
+// quiz (mood)
+(function(){var M=[["😄", "開心想慶祝", "草莓鮮奶", "粉嫩的草莓配鮮奶，今天的好心情值得一杯甜的。"], ["😌", "想放鬆一下", "高山烏龍", "花香清爽，慢慢喝，讓肩膀放下來。"], ["😴", "有點疲憊", "黑糖珍珠鮮奶", "黑糖的甜與珍珠的嚼勁，陪你撐過下午。"], ["🥹", "想被療癒", "金萱鮮奶茶", "天然乳香很溫柔，像有人輕輕說一句辛苦了。"], ["🎯", "想專心", "檸檬紅茶", "酸香清爽，讓腦袋重新整理一下。"], ["🍃", "平靜自在", "抹茶鮮奶", "抹茶的安靜香氣，配上柔和的鮮奶。"], ["🌤️", "心情輕盈", "茉莉綠茶", "茉莉花香乾淨清爽，剛好配好天氣。"], ["✨", "想嘗鮮", "百香綠茶", "酸甜百香加綠茶，給今天一點小驚喜。"], ["🎁", "犒賞自己", "芋頭鮮奶", "綿密芋泥配鮮奶，你今天值得這一杯。"], ["🧸", "想懷舊", "珍珠鮮奶茶", "經典的奶茶與珍珠，是熟悉的味道。"]],f=$('qz'),r=$('res');
+ function show(){var d=new FormData(f),k=d.get('m');if(k===null)return;var m=M[+k],hot=d.get('t')==='hot',p=P.filter(function(q){return q.n===m[2]})[0];
+  r.innerHTML='<div class="rg"><div class="rim" style="--im:var(--img-p'+p.i+');--bgc:'+p.g+'"><div class="gl c"><div class="lq"></div><div class="lg"></div><svg class="gs" aria-hidden="true"><use href="#glass"/></svg></div></div><div><div style="color:var(--but);font-size:.85rem;letter-spacing:.15em">'+m[0]+' '+m[1]+'</div><b>'+p.n+(hot?'（熱）':'')+'</b><p>'+m[3]+'</p><a class="btn b s" href="#custom" id="qgo">客製這一杯</a></div></div>';
+  $('qgo').onclick=function(){st.i=p.i;st.ic=hot?4:2;sim()}}
+ f.addEventListener('change',show)})();
+// news + promo window
+function promo(k,n){$('pk').textContent=n[1];$('pt').textContent=n[2];$('pb').textContent=n[3];$('dpromo').showModal()}
+$('newsl').innerHTML=N.map(function(n,k){return '<li><button data-n="'+k+'"><time>'+n[0]+'</time><b>'+n[1]+'</b><span>'+n[2]+'</span><i aria-hidden="true">›</i></button></li>'}).join('');
+$('newsl').addEventListener('click',function(e){var b=e.target.closest('button[data-n]');if(b)promo(0,N[+b.dataset.n])});
+$('pgo').onclick=function(){$('dpromo').close()};
+setTimeout(function(){try{if(sessionStorage.getItem('sp'))return;sessionStorage.setItem('sp','1')}catch(e){}if(scrollY<300)promo(0,N[0])},2500);
+// stores
+(function(){var sel=$('city'),g=$('stg'),cs=['全部縣市'].concat(S.map(function(s){return s[0]}).filter(function(v,i,a){return a.indexOf(v)===i}));
+ sel.innerHTML=cs.map(function(c){return '<option>'+c+'</option>'}).join('');
+ function draw(){g.innerHTML=S.filter(function(s){return sel.value==='全部縣市'||s[0]===sel.value}).map(function(s){return '<div class="st"><h3>'+s[1]+'</h3><p>'+s[2]+'<br>營業時間 '+s[3]+'</p><a class="btn s o" href="#stores">導航（示意）</a></div>'}).join('')}
+ sel.onchange=draw;draw()})();
+</script>
+</body>
+</html>
++t;saveCart()}
+$('add').onclick=function(){var p=P[st.i];cart.push({n:p.n,s:st.size,su:SU[st.su],ic:IC[st.ic],p:st.size==='M'?p.m:p.l});cartUI();toast('已加入點單：'+p.n)};
+$('cl').addEventListener('click',function(e){var b=e.target.closest('button[data-r]');if(b){cart.splice(+b.dataset.r,1);cartUI()}});
+['cartb','cartb2','opencart'].forEach(function(id){$(id).onclick=function(){cartUI();$('dcart').showModal()}});
+$('send').onclick=function(){if(!cart.length){toast('先加入一杯再送出');return}cart=[];cartUI();$('dcart').close();toast('示範網站：訂單未實際送出')};
+sim();cartUI();
+// quiz (mood)
+(function(){var M=[["😄", "開心想慶祝", "草莓鮮奶", "粉嫩的草莓配鮮奶，今天的好心情值得一杯甜的。"], ["😌", "想放鬆一下", "高山烏龍", "花香清爽，慢慢喝，讓肩膀放下來。"], ["😴", "有點疲憊", "黑糖珍珠鮮奶", "黑糖的甜與珍珠的嚼勁，陪你撐過下午。"], ["🥹", "想被療癒", "金萱鮮奶茶", "天然乳香很溫柔，像有人輕輕說一句辛苦了。"], ["🎯", "想專心", "檸檬紅茶", "酸香清爽，讓腦袋重新整理一下。"], ["🍃", "平靜自在", "抹茶鮮奶", "抹茶的安靜香氣，配上柔和的鮮奶。"], ["🌤️", "心情輕盈", "茉莉綠茶", "茉莉花香乾淨清爽，剛好配好天氣。"], ["✨", "想嘗鮮", "百香綠茶", "酸甜百香加綠茶，給今天一點小驚喜。"], ["🎁", "犒賞自己", "芋頭鮮奶", "綿密芋泥配鮮奶，你今天值得這一杯。"], ["🧸", "想懷舊", "珍珠鮮奶茶", "經典的奶茶與珍珠，是熟悉的味道。"]],f=$('qz'),r=$('res');
+ function show(){var d=new FormData(f),k=d.get('m');if(k===null)return;var m=M[+k],hot=d.get('t')==='hot',p=P.filter(function(q){return q.n===m[2]})[0];
+  r.innerHTML='<div class="rg"><div class="rim" style="--im:var(--img-p'+p.i+');--bgc:'+p.g+'"><div class="gl c"><div class="lq"></div><div class="lg"></div><svg class="gs" aria-hidden="true"><use href="#glass"/></svg></div></div><div><div style="color:var(--but);font-size:.85rem;letter-spacing:.15em">'+m[0]+' '+m[1]+'</div><b>'+p.n+(hot?'（熱）':'')+'</b><p>'+m[3]+'</p><a class="btn b s" href="#custom" id="qgo">客製這一杯</a></div></div>';
+  $('qgo').onclick=function(){st.i=p.i;st.ic=hot?4:2;sim()}}
+ f.addEventListener('change',show)})();
+// news + promo window
+function promo(k,n){$('pk').textContent=n[1];$('pt').textContent=n[2];$('pb').textContent=n[3];$('dpromo').showModal()}
+$('newsl').innerHTML=N.map(function(n,k){return '<li><button data-n="'+k+'"><time>'+n[0]+'</time><b>'+n[1]+'</b><span>'+n[2]+'</span><i aria-hidden="true">›</i></button></li>'}).join('');
+$('newsl').addEventListener('click',function(e){var b=e.target.closest('button[data-n]');if(b)promo(0,N[+b.dataset.n])});
+$('pgo').onclick=function(){$('dpromo').close()};
+setTimeout(function(){try{if(sessionStorage.getItem('sp'))return;sessionStorage.setItem('sp','1')}catch(e){}if(scrollY<300)promo(0,N[0])},2500);
+// stores
+(function(){var sel=$('city'),g=$('stg'),cs=['全部縣市'].concat(S.map(function(s){return s[0]}).filter(function(v,i,a){return a.indexOf(v)===i}));
+ sel.innerHTML=cs.map(function(c){return '<option>'+c+'</option>'}).join('');
+ function draw(){g.innerHTML=S.filter(function(s){return sel.value==='全部縣市'||s[0]===sel.value}).map(function(s){return '<div class="st"><h3>'+s[1]+'</h3><p>'+s[2]+'<br>營業時間 '+s[3]+'</p><a class="btn s o" href="#stores">導航（示意）</a></div>'}).join('')}
+ sel.onchange=draw;draw()})();
+</script>
+</body>
+</html>
++s.total; if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(msg).then(function(){toast('已複製團體訂單摘要')}).catch(function(){toast('複製失敗，請稍後再試')})}else{var t=document.createElement('textarea');t.value=msg;document.body.appendChild(t);t.select();try{document.execCommand('copy');toast('已複製團體訂單摘要')}catch(e){toast('複製失敗')}t.remove()}};
+$('confirmGroup').onclick=function(){var s=groupSummary();if(!s.cups){toast('請至少新增一杯飲料');return}toast('團體訂單已整理：'+s.cups+' 杯，
+(function(){var M=[["😄", "開心想慶祝", "草莓鮮奶", "粉嫩的草莓配鮮奶，今天的好心情值得一杯甜的。"], ["😌", "想放鬆一下", "高山烏龍", "花香清爽，慢慢喝，讓肩膀放下來。"], ["😴", "有點疲憊", "黑糖珍珠鮮奶", "黑糖的甜與珍珠的嚼勁，陪你撐過下午。"], ["🥹", "想被療癒", "金萱鮮奶茶", "天然乳香很溫柔，像有人輕輕說一句辛苦了。"], ["🎯", "想專心", "檸檬紅茶", "酸香清爽，讓腦袋重新整理一下。"], ["🍃", "平靜自在", "抹茶鮮奶", "抹茶的安靜香氣，配上柔和的鮮奶。"], ["🌤️", "心情輕盈", "茉莉綠茶", "茉莉花香乾淨清爽，剛好配好天氣。"], ["✨", "想嘗鮮", "百香綠茶", "酸甜百香加綠茶，給今天一點小驚喜。"], ["🎁", "犒賞自己", "芋頭鮮奶", "綿密芋泥配鮮奶，你今天值得這一杯。"], ["🧸", "想懷舊", "珍珠鮮奶茶", "經典的奶茶與珍珠，是熟悉的味道。"]],f=$('qz'),r=$('res');
+ function show(){var d=new FormData(f),k=d.get('m');if(k===null)return;var m=M[+k],hot=d.get('t')==='hot',p=P.filter(function(q){return q.n===m[2]})[0];
+  r.innerHTML='<div class="rg"><div class="rim" style="--im:var(--img-p'+p.i+');--bgc:'+p.g+'"><div class="gl c"><div class="lq"></div><div class="lg"></div><svg class="gs" aria-hidden="true"><use href="#glass"/></svg></div></div><div><div style="color:var(--but);font-size:.85rem;letter-spacing:.15em">'+m[0]+' '+m[1]+'</div><b>'+p.n+(hot?'（熱）':'')+'</b><p>'+m[3]+'</p><a class="btn b s" href="#custom" id="qgo">客製這一杯</a></div></div>';
+  $('qgo').onclick=function(){st.i=p.i;st.ic=hot?4:2;sim()}}
+ f.addEventListener('change',show)})();
+// news + promo window
+function promo(k,n){$('pk').textContent=n[1];$('pt').textContent=n[2];$('pb').textContent=n[3];$('dpromo').showModal()}
+$('newsl').innerHTML=N.map(function(n,k){return '<li><button data-n="'+k+'"><time>'+n[0]+'</time><b>'+n[1]+'</b><span>'+n[2]+'</span><i aria-hidden="true">›</i></button></li>'}).join('');
+$('newsl').addEventListener('click',function(e){var b=e.target.closest('button[data-n]');if(b)promo(0,N[+b.dataset.n])});
+$('pgo').onclick=function(){$('dpromo').close()};
+setTimeout(function(){try{if(sessionStorage.getItem('sp'))return;sessionStorage.setItem('sp','1')}catch(e){}if(scrollY<300)promo(0,N[0])},2500);
+// stores
+(function(){var sel=$('city'),g=$('stg'),cs=['全部縣市'].concat(S.map(function(s){return s[0]}).filter(function(v,i,a){return a.indexOf(v)===i}));
+ sel.innerHTML=cs.map(function(c){return '<option>'+c+'</option>'}).join('');
+ function draw(){g.innerHTML=S.filter(function(s){return sel.value==='全部縣市'||s[0]===sel.value}).map(function(s){return '<div class="st"><h3>'+s[1]+'</h3><p>'+s[2]+'<br>營業時間 '+s[3]+'</p><a class="btn s o" href="#stores">導航（示意）</a></div>'}).join('')}
+ sel.onchange=draw;draw()})();
+</script>
+</body>
+</html>
++sub+'<button class="remove" data-r="'+k+'" aria-label="移除品項">移除</button></div></div>'}).join(''):'<p style="color:var(--mute)">還沒有點單，去客製一杯吧。</p>';$('ct').textContent='
+$('add').onclick=function(){var p=P[st.i];cart.push({n:p.n,s:st.size,su:SU[st.su],ic:IC[st.ic],p:st.size==='M'?p.m:p.l});cartUI();toast('已加入點單：'+p.n)};
+$('cl').addEventListener('click',function(e){var b=e.target.closest('button[data-r]');if(b){cart.splice(+b.dataset.r,1);cartUI()}});
+['cartb','cartb2','opencart'].forEach(function(id){$(id).onclick=function(){cartUI();$('dcart').showModal()}});
+$('send').onclick=function(){if(!cart.length){toast('先加入一杯再送出');return}cart=[];cartUI();$('dcart').close();toast('示範網站：訂單未實際送出')};
+sim();cartUI();
+// quiz (mood)
+(function(){var M=[["😄", "開心想慶祝", "草莓鮮奶", "粉嫩的草莓配鮮奶，今天的好心情值得一杯甜的。"], ["😌", "想放鬆一下", "高山烏龍", "花香清爽，慢慢喝，讓肩膀放下來。"], ["😴", "有點疲憊", "黑糖珍珠鮮奶", "黑糖的甜與珍珠的嚼勁，陪你撐過下午。"], ["🥹", "想被療癒", "金萱鮮奶茶", "天然乳香很溫柔，像有人輕輕說一句辛苦了。"], ["🎯", "想專心", "檸檬紅茶", "酸香清爽，讓腦袋重新整理一下。"], ["🍃", "平靜自在", "抹茶鮮奶", "抹茶的安靜香氣，配上柔和的鮮奶。"], ["🌤️", "心情輕盈", "茉莉綠茶", "茉莉花香乾淨清爽，剛好配好天氣。"], ["✨", "想嘗鮮", "百香綠茶", "酸甜百香加綠茶，給今天一點小驚喜。"], ["🎁", "犒賞自己", "芋頭鮮奶", "綿密芋泥配鮮奶，你今天值得這一杯。"], ["🧸", "想懷舊", "珍珠鮮奶茶", "經典的奶茶與珍珠，是熟悉的味道。"]],f=$('qz'),r=$('res');
+ function show(){var d=new FormData(f),k=d.get('m');if(k===null)return;var m=M[+k],hot=d.get('t')==='hot',p=P.filter(function(q){return q.n===m[2]})[0];
+  r.innerHTML='<div class="rg"><div class="rim" style="--im:var(--img-p'+p.i+');--bgc:'+p.g+'"><div class="gl c"><div class="lq"></div><div class="lg"></div><svg class="gs" aria-hidden="true"><use href="#glass"/></svg></div></div><div><div style="color:var(--but);font-size:.85rem;letter-spacing:.15em">'+m[0]+' '+m[1]+'</div><b>'+p.n+(hot?'（熱）':'')+'</b><p>'+m[3]+'</p><a class="btn b s" href="#custom" id="qgo">客製這一杯</a></div></div>';
+  $('qgo').onclick=function(){st.i=p.i;st.ic=hot?4:2;sim()}}
+ f.addEventListener('change',show)})();
+// news + promo window
+function promo(k,n){$('pk').textContent=n[1];$('pt').textContent=n[2];$('pb').textContent=n[3];$('dpromo').showModal()}
+$('newsl').innerHTML=N.map(function(n,k){return '<li><button data-n="'+k+'"><time>'+n[0]+'</time><b>'+n[1]+'</b><span>'+n[2]+'</span><i aria-hidden="true">›</i></button></li>'}).join('');
+$('newsl').addEventListener('click',function(e){var b=e.target.closest('button[data-n]');if(b)promo(0,N[+b.dataset.n])});
+$('pgo').onclick=function(){$('dpromo').close()};
+setTimeout(function(){try{if(sessionStorage.getItem('sp'))return;sessionStorage.setItem('sp','1')}catch(e){}if(scrollY<300)promo(0,N[0])},2500);
+// stores
+(function(){var sel=$('city'),g=$('stg'),cs=['全部縣市'].concat(S.map(function(s){return s[0]}).filter(function(v,i,a){return a.indexOf(v)===i}));
+ sel.innerHTML=cs.map(function(c){return '<option>'+c+'</option>'}).join('');
+ function draw(){g.innerHTML=S.filter(function(s){return sel.value==='全部縣市'||s[0]===sel.value}).map(function(s){return '<div class="st"><h3>'+s[1]+'</h3><p>'+s[2]+'<br>營業時間 '+s[3]+'</p><a class="btn s o" href="#stores">導航（示意）</a></div>'}).join('')}
+ sel.onchange=draw;draw()})();
+</script>
+</body>
+</html>
++t;saveCart()}
+$('add').onclick=function(){var p=P[st.i];cart.push({n:p.n,s:st.size,su:SU[st.su],ic:IC[st.ic],p:st.size==='M'?p.m:p.l});cartUI();toast('已加入點單：'+p.n)};
+$('cl').addEventListener('click',function(e){var b=e.target.closest('button[data-r]');if(b){cart.splice(+b.dataset.r,1);cartUI()}});
+['cartb','cartb2','opencart'].forEach(function(id){$(id).onclick=function(){cartUI();$('dcart').showModal()}});
+$('send').onclick=function(){if(!cart.length){toast('先加入一杯再送出');return}cart=[];cartUI();$('dcart').close();toast('示範網站：訂單未實際送出')};
+sim();cartUI();
+// quiz (mood)
+(function(){var M=[["😄", "開心想慶祝", "草莓鮮奶", "粉嫩的草莓配鮮奶，今天的好心情值得一杯甜的。"], ["😌", "想放鬆一下", "高山烏龍", "花香清爽，慢慢喝，讓肩膀放下來。"], ["😴", "有點疲憊", "黑糖珍珠鮮奶", "黑糖的甜與珍珠的嚼勁，陪你撐過下午。"], ["🥹", "想被療癒", "金萱鮮奶茶", "天然乳香很溫柔，像有人輕輕說一句辛苦了。"], ["🎯", "想專心", "檸檬紅茶", "酸香清爽，讓腦袋重新整理一下。"], ["🍃", "平靜自在", "抹茶鮮奶", "抹茶的安靜香氣，配上柔和的鮮奶。"], ["🌤️", "心情輕盈", "茉莉綠茶", "茉莉花香乾淨清爽，剛好配好天氣。"], ["✨", "想嘗鮮", "百香綠茶", "酸甜百香加綠茶，給今天一點小驚喜。"], ["🎁", "犒賞自己", "芋頭鮮奶", "綿密芋泥配鮮奶，你今天值得這一杯。"], ["🧸", "想懷舊", "珍珠鮮奶茶", "經典的奶茶與珍珠，是熟悉的味道。"]],f=$('qz'),r=$('res');
+ function show(){var d=new FormData(f),k=d.get('m');if(k===null)return;var m=M[+k],hot=d.get('t')==='hot',p=P.filter(function(q){return q.n===m[2]})[0];
+  r.innerHTML='<div class="rg"><div class="rim" style="--im:var(--img-p'+p.i+');--bgc:'+p.g+'"><div class="gl c"><div class="lq"></div><div class="lg"></div><svg class="gs" aria-hidden="true"><use href="#glass"/></svg></div></div><div><div style="color:var(--but);font-size:.85rem;letter-spacing:.15em">'+m[0]+' '+m[1]+'</div><b>'+p.n+(hot?'（熱）':'')+'</b><p>'+m[3]+'</p><a class="btn b s" href="#custom" id="qgo">客製這一杯</a></div></div>';
+  $('qgo').onclick=function(){st.i=p.i;st.ic=hot?4:2;sim()}}
+ f.addEventListener('change',show)})();
+// news + promo window
+function promo(k,n){$('pk').textContent=n[1];$('pt').textContent=n[2];$('pb').textContent=n[3];$('dpromo').showModal()}
+$('newsl').innerHTML=N.map(function(n,k){return '<li><button data-n="'+k+'"><time>'+n[0]+'</time><b>'+n[1]+'</b><span>'+n[2]+'</span><i aria-hidden="true">›</i></button></li>'}).join('');
+$('newsl').addEventListener('click',function(e){var b=e.target.closest('button[data-n]');if(b)promo(0,N[+b.dataset.n])});
+$('pgo').onclick=function(){$('dpromo').close()};
+setTimeout(function(){try{if(sessionStorage.getItem('sp'))return;sessionStorage.setItem('sp','1')}catch(e){}if(scrollY<300)promo(0,N[0])},2500);
+// stores
+(function(){var sel=$('city'),g=$('stg'),cs=['全部縣市'].concat(S.map(function(s){return s[0]}).filter(function(v,i,a){return a.indexOf(v)===i}));
+ sel.innerHTML=cs.map(function(c){return '<option>'+c+'</option>'}).join('');
+ function draw(){g.innerHTML=S.filter(function(s){return sel.value==='全部縣市'||s[0]===sel.value}).map(function(s){return '<div class="st"><h3>'+s[1]+'</h3><p>'+s[2]+'<br>營業時間 '+s[3]+'</p><a class="btn s o" href="#stores">導航（示意）</a></div>'}).join('')}
+ sel.onchange=draw;draw()})();
+</script>
+</body>
+</html>
++total+'；未實際送出')};
+sim();cartUI();
+// quiz (mood)
+(function(){var M=[["😄", "開心想慶祝", "草莓鮮奶", "粉嫩的草莓配鮮奶，今天的好心情值得一杯甜的。"], ["😌", "想放鬆一下", "高山烏龍", "花香清爽，慢慢喝，讓肩膀放下來。"], ["😴", "有點疲憊", "黑糖珍珠鮮奶", "黑糖的甜與珍珠的嚼勁，陪你撐過下午。"], ["🥹", "想被療癒", "金萱鮮奶茶", "天然乳香很溫柔，像有人輕輕說一句辛苦了。"], ["🎯", "想專心", "檸檬紅茶", "酸香清爽，讓腦袋重新整理一下。"], ["🍃", "平靜自在", "抹茶鮮奶", "抹茶的安靜香氣，配上柔和的鮮奶。"], ["🌤️", "心情輕盈", "茉莉綠茶", "茉莉花香乾淨清爽，剛好配好天氣。"], ["✨", "想嘗鮮", "百香綠茶", "酸甜百香加綠茶，給今天一點小驚喜。"], ["🎁", "犒賞自己", "芋頭鮮奶", "綿密芋泥配鮮奶，你今天值得這一杯。"], ["🧸", "想懷舊", "珍珠鮮奶茶", "經典的奶茶與珍珠，是熟悉的味道。"]],f=$('qz'),r=$('res');
+ function show(){var d=new FormData(f),k=d.get('m');if(k===null)return;var m=M[+k],hot=d.get('t')==='hot',p=P.filter(function(q){return q.n===m[2]})[0];
+  r.innerHTML='<div class="rg"><div class="rim" style="--im:var(--img-p'+p.i+');--bgc:'+p.g+'"><div class="gl c"><div class="lq"></div><div class="lg"></div><svg class="gs" aria-hidden="true"><use href="#glass"/></svg></div></div><div><div style="color:var(--but);font-size:.85rem;letter-spacing:.15em">'+m[0]+' '+m[1]+'</div><b>'+p.n+(hot?'（熱）':'')+'</b><p>'+m[3]+'</p><a class="btn b s" href="#custom" id="qgo">客製這一杯</a></div></div>';
+  $('qgo').onclick=function(){st.i=p.i;st.ic=hot?4:2;sim()}}
+ f.addEventListener('change',show)})();
+// news + promo window
+function promo(k,n){$('pk').textContent=n[1];$('pt').textContent=n[2];$('pb').textContent=n[3];$('dpromo').showModal()}
+$('newsl').innerHTML=N.map(function(n,k){return '<li><button data-n="'+k+'"><time>'+n[0]+'</time><b>'+n[1]+'</b><span>'+n[2]+'</span><i aria-hidden="true">›</i></button></li>'}).join('');
+$('newsl').addEventListener('click',function(e){var b=e.target.closest('button[data-n]');if(b)promo(0,N[+b.dataset.n])});
+$('pgo').onclick=function(){$('dpromo').close()};
+setTimeout(function(){try{if(sessionStorage.getItem('sp'))return;sessionStorage.setItem('sp','1')}catch(e){}if(scrollY<300)promo(0,N[0])},2500);
+// stores
+(function(){var sel=$('city'),g=$('stg'),cs=['全部縣市'].concat(S.map(function(s){return s[0]}).filter(function(v,i,a){return a.indexOf(v)===i}));
+ sel.innerHTML=cs.map(function(c){return '<option>'+c+'</option>'}).join('');
+ function draw(){g.innerHTML=S.filter(function(s){return sel.value==='全部縣市'||s[0]===sel.value}).map(function(s){return '<div class="st"><h3>'+s[1]+'</h3><p>'+s[2]+'<br>營業時間 '+s[3]+'</p><a class="btn s o" href="#stores">導航（示意）</a></div>'}).join('')}
+ sel.onchange=draw;draw()})();
+</script>
+</body>
+</html>
++sub+'<button class="remove" data-r="'+k+'" aria-label="移除品項">移除</button></div></div>'}).join(''):'<p style="color:var(--mute)">還沒有點單，去客製一杯吧。</p>';$('ct').textContent='
+$('add').onclick=function(){var p=P[st.i];cart.push({n:p.n,s:st.size,su:SU[st.su],ic:IC[st.ic],p:st.size==='M'?p.m:p.l});cartUI();toast('已加入點單：'+p.n)};
+$('cl').addEventListener('click',function(e){var b=e.target.closest('button[data-r]');if(b){cart.splice(+b.dataset.r,1);cartUI()}});
+['cartb','cartb2','opencart'].forEach(function(id){$(id).onclick=function(){cartUI();$('dcart').showModal()}});
+$('send').onclick=function(){if(!cart.length){toast('先加入一杯再送出');return}cart=[];cartUI();$('dcart').close();toast('示範網站：訂單未實際送出')};
+sim();cartUI();
+// quiz (mood)
+(function(){var M=[["😄", "開心想慶祝", "草莓鮮奶", "粉嫩的草莓配鮮奶，今天的好心情值得一杯甜的。"], ["😌", "想放鬆一下", "高山烏龍", "花香清爽，慢慢喝，讓肩膀放下來。"], ["😴", "有點疲憊", "黑糖珍珠鮮奶", "黑糖的甜與珍珠的嚼勁，陪你撐過下午。"], ["🥹", "想被療癒", "金萱鮮奶茶", "天然乳香很溫柔，像有人輕輕說一句辛苦了。"], ["🎯", "想專心", "檸檬紅茶", "酸香清爽，讓腦袋重新整理一下。"], ["🍃", "平靜自在", "抹茶鮮奶", "抹茶的安靜香氣，配上柔和的鮮奶。"], ["🌤️", "心情輕盈", "茉莉綠茶", "茉莉花香乾淨清爽，剛好配好天氣。"], ["✨", "想嘗鮮", "百香綠茶", "酸甜百香加綠茶，給今天一點小驚喜。"], ["🎁", "犒賞自己", "芋頭鮮奶", "綿密芋泥配鮮奶，你今天值得這一杯。"], ["🧸", "想懷舊", "珍珠鮮奶茶", "經典的奶茶與珍珠，是熟悉的味道。"]],f=$('qz'),r=$('res');
+ function show(){var d=new FormData(f),k=d.get('m');if(k===null)return;var m=M[+k],hot=d.get('t')==='hot',p=P.filter(function(q){return q.n===m[2]})[0];
+  r.innerHTML='<div class="rg"><div class="rim" style="--im:var(--img-p'+p.i+');--bgc:'+p.g+'"><div class="gl c"><div class="lq"></div><div class="lg"></div><svg class="gs" aria-hidden="true"><use href="#glass"/></svg></div></div><div><div style="color:var(--but);font-size:.85rem;letter-spacing:.15em">'+m[0]+' '+m[1]+'</div><b>'+p.n+(hot?'（熱）':'')+'</b><p>'+m[3]+'</p><a class="btn b s" href="#custom" id="qgo">客製這一杯</a></div></div>';
+  $('qgo').onclick=function(){st.i=p.i;st.ic=hot?4:2;sim()}}
+ f.addEventListener('change',show)})();
+// news + promo window
+function promo(k,n){$('pk').textContent=n[1];$('pt').textContent=n[2];$('pb').textContent=n[3];$('dpromo').showModal()}
+$('newsl').innerHTML=N.map(function(n,k){return '<li><button data-n="'+k+'"><time>'+n[0]+'</time><b>'+n[1]+'</b><span>'+n[2]+'</span><i aria-hidden="true">›</i></button></li>'}).join('');
+$('newsl').addEventListener('click',function(e){var b=e.target.closest('button[data-n]');if(b)promo(0,N[+b.dataset.n])});
+$('pgo').onclick=function(){$('dpromo').close()};
+setTimeout(function(){try{if(sessionStorage.getItem('sp'))return;sessionStorage.setItem('sp','1')}catch(e){}if(scrollY<300)promo(0,N[0])},2500);
+// stores
+(function(){var sel=$('city'),g=$('stg'),cs=['全部縣市'].concat(S.map(function(s){return s[0]}).filter(function(v,i,a){return a.indexOf(v)===i}));
+ sel.innerHTML=cs.map(function(c){return '<option>'+c+'</option>'}).join('');
+ function draw(){g.innerHTML=S.filter(function(s){return sel.value==='全部縣市'||s[0]===sel.value}).map(function(s){return '<div class="st"><h3>'+s[1]+'</h3><p>'+s[2]+'<br>營業時間 '+s[3]+'</p><a class="btn s o" href="#stores">導航（示意）</a></div>'}).join('')}
+ sel.onchange=draw;draw()})();
+</script>
+</body>
+</html>
++t;saveCart()}
+$('add').onclick=function(){var p=P[st.i];cart.push({n:p.n,s:st.size,su:SU[st.su],ic:IC[st.ic],p:st.size==='M'?p.m:p.l});cartUI();toast('已加入點單：'+p.n)};
+$('cl').addEventListener('click',function(e){var b=e.target.closest('button[data-r]');if(b){cart.splice(+b.dataset.r,1);cartUI()}});
+['cartb','cartb2','opencart'].forEach(function(id){$(id).onclick=function(){cartUI();$('dcart').showModal()}});
+$('send').onclick=function(){if(!cart.length){toast('先加入一杯再送出');return}cart=[];cartUI();$('dcart').close();toast('示範網站：訂單未實際送出')};
+sim();cartUI();
+// quiz (mood)
+(function(){var M=[["😄", "開心想慶祝", "草莓鮮奶", "粉嫩的草莓配鮮奶，今天的好心情值得一杯甜的。"], ["😌", "想放鬆一下", "高山烏龍", "花香清爽，慢慢喝，讓肩膀放下來。"], ["😴", "有點疲憊", "黑糖珍珠鮮奶", "黑糖的甜與珍珠的嚼勁，陪你撐過下午。"], ["🥹", "想被療癒", "金萱鮮奶茶", "天然乳香很溫柔，像有人輕輕說一句辛苦了。"], ["🎯", "想專心", "檸檬紅茶", "酸香清爽，讓腦袋重新整理一下。"], ["🍃", "平靜自在", "抹茶鮮奶", "抹茶的安靜香氣，配上柔和的鮮奶。"], ["🌤️", "心情輕盈", "茉莉綠茶", "茉莉花香乾淨清爽，剛好配好天氣。"], ["✨", "想嘗鮮", "百香綠茶", "酸甜百香加綠茶，給今天一點小驚喜。"], ["🎁", "犒賞自己", "芋頭鮮奶", "綿密芋泥配鮮奶，你今天值得這一杯。"], ["🧸", "想懷舊", "珍珠鮮奶茶", "經典的奶茶與珍珠，是熟悉的味道。"]],f=$('qz'),r=$('res');
+ function show(){var d=new FormData(f),k=d.get('m');if(k===null)return;var m=M[+k],hot=d.get('t')==='hot',p=P.filter(function(q){return q.n===m[2]})[0];
+  r.innerHTML='<div class="rg"><div class="rim" style="--im:var(--img-p'+p.i+');--bgc:'+p.g+'"><div class="gl c"><div class="lq"></div><div class="lg"></div><svg class="gs" aria-hidden="true"><use href="#glass"/></svg></div></div><div><div style="color:var(--but);font-size:.85rem;letter-spacing:.15em">'+m[0]+' '+m[1]+'</div><b>'+p.n+(hot?'（熱）':'')+'</b><p>'+m[3]+'</p><a class="btn b s" href="#custom" id="qgo">客製這一杯</a></div></div>';
+  $('qgo').onclick=function(){st.i=p.i;st.ic=hot?4:2;sim()}}
+ f.addEventListener('change',show)})();
+// news + promo window
+function promo(k,n){$('pk').textContent=n[1];$('pt').textContent=n[2];$('pb').textContent=n[3];$('dpromo').showModal()}
+$('newsl').innerHTML=N.map(function(n,k){return '<li><button data-n="'+k+'"><time>'+n[0]+'</time><b>'+n[1]+'</b><span>'+n[2]+'</span><i aria-hidden="true">›</i></button></li>'}).join('');
+$('newsl').addEventListener('click',function(e){var b=e.target.closest('button[data-n]');if(b)promo(0,N[+b.dataset.n])});
+$('pgo').onclick=function(){$('dpromo').close()};
+setTimeout(function(){try{if(sessionStorage.getItem('sp'))return;sessionStorage.setItem('sp','1')}catch(e){}if(scrollY<300)promo(0,N[0])},2500);
+// stores
+(function(){var sel=$('city'),g=$('stg'),cs=['全部縣市'].concat(S.map(function(s){return s[0]}).filter(function(v,i,a){return a.indexOf(v)===i}));
+ sel.innerHTML=cs.map(function(c){return '<option>'+c+'</option>'}).join('');
+ function draw(){g.innerHTML=S.filter(function(s){return sel.value==='全部縣市'||s[0]===sel.value}).map(function(s){return '<div class="st"><h3>'+s[1]+'</h3><p>'+s[2]+'<br>營業時間 '+s[3]+'</p><a class="btn s o" href="#stores">導航（示意）</a></div>'}).join('')}
+ sel.onchange=draw;draw()})();
+</script>
+</body>
+</html>
++s.total+'；未實際送出');$('dgroup').close()};
+
+sim();cartUI();groupRender();
+// quiz (mood)
+(function(){var M=[["😄", "開心想慶祝", "草莓鮮奶", "粉嫩的草莓配鮮奶，今天的好心情值得一杯甜的。"], ["😌", "想放鬆一下", "高山烏龍", "花香清爽，慢慢喝，讓肩膀放下來。"], ["😴", "有點疲憊", "黑糖珍珠鮮奶", "黑糖的甜與珍珠的嚼勁，陪你撐過下午。"], ["🥹", "想被療癒", "金萱鮮奶茶", "天然乳香很溫柔，像有人輕輕說一句辛苦了。"], ["🎯", "想專心", "檸檬紅茶", "酸香清爽，讓腦袋重新整理一下。"], ["🍃", "平靜自在", "抹茶鮮奶", "抹茶的安靜香氣，配上柔和的鮮奶。"], ["🌤️", "心情輕盈", "茉莉綠茶", "茉莉花香乾淨清爽，剛好配好天氣。"], ["✨", "想嘗鮮", "百香綠茶", "酸甜百香加綠茶，給今天一點小驚喜。"], ["🎁", "犒賞自己", "芋頭鮮奶", "綿密芋泥配鮮奶，你今天值得這一杯。"], ["🧸", "想懷舊", "珍珠鮮奶茶", "經典的奶茶與珍珠，是熟悉的味道。"]],f=$('qz'),r=$('res');
+ function show(){var d=new FormData(f),k=d.get('m');if(k===null)return;var m=M[+k],hot=d.get('t')==='hot',p=P.filter(function(q){return q.n===m[2]})[0];
+  r.innerHTML='<div class="rg"><div class="rim" style="--im:var(--img-p'+p.i+');--bgc:'+p.g+'"><div class="gl c"><div class="lq"></div><div class="lg"></div><svg class="gs" aria-hidden="true"><use href="#glass"/></svg></div></div><div><div style="color:var(--but);font-size:.85rem;letter-spacing:.15em">'+m[0]+' '+m[1]+'</div><b>'+p.n+(hot?'（熱）':'')+'</b><p>'+m[3]+'</p><a class="btn b s" href="#custom" id="qgo">客製這一杯</a></div></div>';
+  $('qgo').onclick=function(){st.i=p.i;st.ic=hot?4:2;sim()}}
+ f.addEventListener('change',show)})();
+// news + promo window
+function promo(k,n){$('pk').textContent=n[1];$('pt').textContent=n[2];$('pb').textContent=n[3];$('dpromo').showModal()}
+$('newsl').innerHTML=N.map(function(n,k){return '<li><button data-n="'+k+'"><time>'+n[0]+'</time><b>'+n[1]+'</b><span>'+n[2]+'</span><i aria-hidden="true">›</i></button></li>'}).join('');
+$('newsl').addEventListener('click',function(e){var b=e.target.closest('button[data-n]');if(b)promo(0,N[+b.dataset.n])});
+$('pgo').onclick=function(){$('dpromo').close()};
+setTimeout(function(){try{if(sessionStorage.getItem('sp'))return;sessionStorage.setItem('sp','1')}catch(e){}if(scrollY<300)promo(0,N[0])},2500);
+// stores
+(function(){var sel=$('city'),g=$('stg'),cs=['全部縣市'].concat(S.map(function(s){return s[0]}).filter(function(v,i,a){return a.indexOf(v)===i}));
+ sel.innerHTML=cs.map(function(c){return '<option>'+c+'</option>'}).join('');
+ function draw(){g.innerHTML=S.filter(function(s){return sel.value==='全部縣市'||s[0]===sel.value}).map(function(s){return '<div class="st"><h3>'+s[1]+'</h3><p>'+s[2]+'<br>營業時間 '+s[3]+'</p><a class="btn s o" href="#stores">導航（示意）</a></div>'}).join('')}
+ sel.onchange=draw;draw()})();
+</script>
+</body>
+</html>
++sub+'<button class="remove" data-r="'+k+'" aria-label="移除品項">移除</button></div></div>'}).join(''):'<p style="color:var(--mute)">還沒有點單，去客製一杯吧。</p>';$('ct').textContent='
+$('add').onclick=function(){var p=P[st.i];cart.push({n:p.n,s:st.size,su:SU[st.su],ic:IC[st.ic],p:st.size==='M'?p.m:p.l});cartUI();toast('已加入點單：'+p.n)};
+$('cl').addEventListener('click',function(e){var b=e.target.closest('button[data-r]');if(b){cart.splice(+b.dataset.r,1);cartUI()}});
+['cartb','cartb2','opencart'].forEach(function(id){$(id).onclick=function(){cartUI();$('dcart').showModal()}});
+$('send').onclick=function(){if(!cart.length){toast('先加入一杯再送出');return}cart=[];cartUI();$('dcart').close();toast('示範網站：訂單未實際送出')};
+sim();cartUI();
+// quiz (mood)
+(function(){var M=[["😄", "開心想慶祝", "草莓鮮奶", "粉嫩的草莓配鮮奶，今天的好心情值得一杯甜的。"], ["😌", "想放鬆一下", "高山烏龍", "花香清爽，慢慢喝，讓肩膀放下來。"], ["😴", "有點疲憊", "黑糖珍珠鮮奶", "黑糖的甜與珍珠的嚼勁，陪你撐過下午。"], ["🥹", "想被療癒", "金萱鮮奶茶", "天然乳香很溫柔，像有人輕輕說一句辛苦了。"], ["🎯", "想專心", "檸檬紅茶", "酸香清爽，讓腦袋重新整理一下。"], ["🍃", "平靜自在", "抹茶鮮奶", "抹茶的安靜香氣，配上柔和的鮮奶。"], ["🌤️", "心情輕盈", "茉莉綠茶", "茉莉花香乾淨清爽，剛好配好天氣。"], ["✨", "想嘗鮮", "百香綠茶", "酸甜百香加綠茶，給今天一點小驚喜。"], ["🎁", "犒賞自己", "芋頭鮮奶", "綿密芋泥配鮮奶，你今天值得這一杯。"], ["🧸", "想懷舊", "珍珠鮮奶茶", "經典的奶茶與珍珠，是熟悉的味道。"]],f=$('qz'),r=$('res');
+ function show(){var d=new FormData(f),k=d.get('m');if(k===null)return;var m=M[+k],hot=d.get('t')==='hot',p=P.filter(function(q){return q.n===m[2]})[0];
+  r.innerHTML='<div class="rg"><div class="rim" style="--im:var(--img-p'+p.i+');--bgc:'+p.g+'"><div class="gl c"><div class="lq"></div><div class="lg"></div><svg class="gs" aria-hidden="true"><use href="#glass"/></svg></div></div><div><div style="color:var(--but);font-size:.85rem;letter-spacing:.15em">'+m[0]+' '+m[1]+'</div><b>'+p.n+(hot?'（熱）':'')+'</b><p>'+m[3]+'</p><a class="btn b s" href="#custom" id="qgo">客製這一杯</a></div></div>';
+  $('qgo').onclick=function(){st.i=p.i;st.ic=hot?4:2;sim()}}
+ f.addEventListener('change',show)})();
+// news + promo window
+function promo(k,n){$('pk').textContent=n[1];$('pt').textContent=n[2];$('pb').textContent=n[3];$('dpromo').showModal()}
+$('newsl').innerHTML=N.map(function(n,k){return '<li><button data-n="'+k+'"><time>'+n[0]+'</time><b>'+n[1]+'</b><span>'+n[2]+'</span><i aria-hidden="true">›</i></button></li>'}).join('');
+$('newsl').addEventListener('click',function(e){var b=e.target.closest('button[data-n]');if(b)promo(0,N[+b.dataset.n])});
+$('pgo').onclick=function(){$('dpromo').close()};
+setTimeout(function(){try{if(sessionStorage.getItem('sp'))return;sessionStorage.setItem('sp','1')}catch(e){}if(scrollY<300)promo(0,N[0])},2500);
+// stores
+(function(){var sel=$('city'),g=$('stg'),cs=['全部縣市'].concat(S.map(function(s){return s[0]}).filter(function(v,i,a){return a.indexOf(v)===i}));
+ sel.innerHTML=cs.map(function(c){return '<option>'+c+'</option>'}).join('');
+ function draw(){g.innerHTML=S.filter(function(s){return sel.value==='全部縣市'||s[0]===sel.value}).map(function(s){return '<div class="st"><h3>'+s[1]+'</h3><p>'+s[2]+'<br>營業時間 '+s[3]+'</p><a class="btn s o" href="#stores">導航（示意）</a></div>'}).join('')}
+ sel.onchange=draw;draw()})();
+</script>
+</body>
+</html>
++t;saveCart()}
+$('add').onclick=function(){var p=P[st.i];cart.push({n:p.n,s:st.size,su:SU[st.su],ic:IC[st.ic],p:st.size==='M'?p.m:p.l});cartUI();toast('已加入點單：'+p.n)};
+$('cl').addEventListener('click',function(e){var b=e.target.closest('button[data-r]');if(b){cart.splice(+b.dataset.r,1);cartUI()}});
+['cartb','cartb2','opencart'].forEach(function(id){$(id).onclick=function(){cartUI();$('dcart').showModal()}});
+$('send').onclick=function(){if(!cart.length){toast('先加入一杯再送出');return}cart=[];cartUI();$('dcart').close();toast('示範網站：訂單未實際送出')};
+sim();cartUI();
+// quiz (mood)
+(function(){var M=[["😄", "開心想慶祝", "草莓鮮奶", "粉嫩的草莓配鮮奶，今天的好心情值得一杯甜的。"], ["😌", "想放鬆一下", "高山烏龍", "花香清爽，慢慢喝，讓肩膀放下來。"], ["😴", "有點疲憊", "黑糖珍珠鮮奶", "黑糖的甜與珍珠的嚼勁，陪你撐過下午。"], ["🥹", "想被療癒", "金萱鮮奶茶", "天然乳香很溫柔，像有人輕輕說一句辛苦了。"], ["🎯", "想專心", "檸檬紅茶", "酸香清爽，讓腦袋重新整理一下。"], ["🍃", "平靜自在", "抹茶鮮奶", "抹茶的安靜香氣，配上柔和的鮮奶。"], ["🌤️", "心情輕盈", "茉莉綠茶", "茉莉花香乾淨清爽，剛好配好天氣。"], ["✨", "想嘗鮮", "百香綠茶", "酸甜百香加綠茶，給今天一點小驚喜。"], ["🎁", "犒賞自己", "芋頭鮮奶", "綿密芋泥配鮮奶，你今天值得這一杯。"], ["🧸", "想懷舊", "珍珠鮮奶茶", "經典的奶茶與珍珠，是熟悉的味道。"]],f=$('qz'),r=$('res');
+ function show(){var d=new FormData(f),k=d.get('m');if(k===null)return;var m=M[+k],hot=d.get('t')==='hot',p=P.filter(function(q){return q.n===m[2]})[0];
+  r.innerHTML='<div class="rg"><div class="rim" style="--im:var(--img-p'+p.i+');--bgc:'+p.g+'"><div class="gl c"><div class="lq"></div><div class="lg"></div><svg class="gs" aria-hidden="true"><use href="#glass"/></svg></div></div><div><div style="color:var(--but);font-size:.85rem;letter-spacing:.15em">'+m[0]+' '+m[1]+'</div><b>'+p.n+(hot?'（熱）':'')+'</b><p>'+m[3]+'</p><a class="btn b s" href="#custom" id="qgo">客製這一杯</a></div></div>';
+  $('qgo').onclick=function(){st.i=p.i;st.ic=hot?4:2;sim()}}
+ f.addEventListener('change',show)})();
+// news + promo window
+function promo(k,n){$('pk').textContent=n[1];$('pt').textContent=n[2];$('pb').textContent=n[3];$('dpromo').showModal()}
+$('newsl').innerHTML=N.map(function(n,k){return '<li><button data-n="'+k+'"><time>'+n[0]+'</time><b>'+n[1]+'</b><span>'+n[2]+'</span><i aria-hidden="true">›</i></button></li>'}).join('');
+$('newsl').addEventListener('click',function(e){var b=e.target.closest('button[data-n]');if(b)promo(0,N[+b.dataset.n])});
+$('pgo').onclick=function(){$('dpromo').close()};
+setTimeout(function(){try{if(sessionStorage.getItem('sp'))return;sessionStorage.setItem('sp','1')}catch(e){}if(scrollY<300)promo(0,N[0])},2500);
+// stores
+(function(){var sel=$('city'),g=$('stg'),cs=['全部縣市'].concat(S.map(function(s){return s[0]}).filter(function(v,i,a){return a.indexOf(v)===i}));
+ sel.innerHTML=cs.map(function(c){return '<option>'+c+'</option>'}).join('');
+ function draw(){g.innerHTML=S.filter(function(s){return sel.value==='全部縣市'||s[0]===sel.value}).map(function(s){return '<div class="st"><h3>'+s[1]+'</h3><p>'+s[2]+'<br>營業時間 '+s[3]+'</p><a class="btn s o" href="#stores">導航（示意）</a></div>'}).join('')}
+ sel.onchange=draw;draw()})();
+</script>
+</body>
+</html>
++total+'；未實際送出')};
+sim();cartUI();
+// quiz (mood)
+(function(){var M=[["😄", "開心想慶祝", "草莓鮮奶", "粉嫩的草莓配鮮奶，今天的好心情值得一杯甜的。"], ["😌", "想放鬆一下", "高山烏龍", "花香清爽，慢慢喝，讓肩膀放下來。"], ["😴", "有點疲憊", "黑糖珍珠鮮奶", "黑糖的甜與珍珠的嚼勁，陪你撐過下午。"], ["🥹", "想被療癒", "金萱鮮奶茶", "天然乳香很溫柔，像有人輕輕說一句辛苦了。"], ["🎯", "想專心", "檸檬紅茶", "酸香清爽，讓腦袋重新整理一下。"], ["🍃", "平靜自在", "抹茶鮮奶", "抹茶的安靜香氣，配上柔和的鮮奶。"], ["🌤️", "心情輕盈", "茉莉綠茶", "茉莉花香乾淨清爽，剛好配好天氣。"], ["✨", "想嘗鮮", "百香綠茶", "酸甜百香加綠茶，給今天一點小驚喜。"], ["🎁", "犒賞自己", "芋頭鮮奶", "綿密芋泥配鮮奶，你今天值得這一杯。"], ["🧸", "想懷舊", "珍珠鮮奶茶", "經典的奶茶與珍珠，是熟悉的味道。"]],f=$('qz'),r=$('res');
+ function show(){var d=new FormData(f),k=d.get('m');if(k===null)return;var m=M[+k],hot=d.get('t')==='hot',p=P.filter(function(q){return q.n===m[2]})[0];
+  r.innerHTML='<div class="rg"><div class="rim" style="--im:var(--img-p'+p.i+');--bgc:'+p.g+'"><div class="gl c"><div class="lq"></div><div class="lg"></div><svg class="gs" aria-hidden="true"><use href="#glass"/></svg></div></div><div><div style="color:var(--but);font-size:.85rem;letter-spacing:.15em">'+m[0]+' '+m[1]+'</div><b>'+p.n+(hot?'（熱）':'')+'</b><p>'+m[3]+'</p><a class="btn b s" href="#custom" id="qgo">客製這一杯</a></div></div>';
+  $('qgo').onclick=function(){st.i=p.i;st.ic=hot?4:2;sim()}}
+ f.addEventListener('change',show)})();
+// news + promo window
+function promo(k,n){$('pk').textContent=n[1];$('pt').textContent=n[2];$('pb').textContent=n[3];$('dpromo').showModal()}
+$('newsl').innerHTML=N.map(function(n,k){return '<li><button data-n="'+k+'"><time>'+n[0]+'</time><b>'+n[1]+'</b><span>'+n[2]+'</span><i aria-hidden="true">›</i></button></li>'}).join('');
+$('newsl').addEventListener('click',function(e){var b=e.target.closest('button[data-n]');if(b)promo(0,N[+b.dataset.n])});
+$('pgo').onclick=function(){$('dpromo').close()};
+setTimeout(function(){try{if(sessionStorage.getItem('sp'))return;sessionStorage.setItem('sp','1')}catch(e){}if(scrollY<300)promo(0,N[0])},2500);
+// stores
+(function(){var sel=$('city'),g=$('stg'),cs=['全部縣市'].concat(S.map(function(s){return s[0]}).filter(function(v,i,a){return a.indexOf(v)===i}));
+ sel.innerHTML=cs.map(function(c){return '<option>'+c+'</option>'}).join('');
+ function draw(){g.innerHTML=S.filter(function(s){return sel.value==='全部縣市'||s[0]===sel.value}).map(function(s){return '<div class="st"><h3>'+s[1]+'</h3><p>'+s[2]+'<br>營業時間 '+s[3]+'</p><a class="btn s o" href="#stores">導航（示意）</a></div>'}).join('')}
+ sel.onchange=draw;draw()})();
+</script>
+</body>
+</html>
++sub+'<button class="remove" data-r="'+k+'" aria-label="移除品項">移除</button></div></div>'}).join(''):'<p style="color:var(--mute)">還沒有點單，去客製一杯吧。</p>';$('ct').textContent='
+$('add').onclick=function(){var p=P[st.i];cart.push({n:p.n,s:st.size,su:SU[st.su],ic:IC[st.ic],p:st.size==='M'?p.m:p.l});cartUI();toast('已加入點單：'+p.n)};
+$('cl').addEventListener('click',function(e){var b=e.target.closest('button[data-r]');if(b){cart.splice(+b.dataset.r,1);cartUI()}});
+['cartb','cartb2','opencart'].forEach(function(id){$(id).onclick=function(){cartUI();$('dcart').showModal()}});
+$('send').onclick=function(){if(!cart.length){toast('先加入一杯再送出');return}cart=[];cartUI();$('dcart').close();toast('示範網站：訂單未實際送出')};
+sim();cartUI();
+// quiz (mood)
+(function(){var M=[["😄", "開心想慶祝", "草莓鮮奶", "粉嫩的草莓配鮮奶，今天的好心情值得一杯甜的。"], ["😌", "想放鬆一下", "高山烏龍", "花香清爽，慢慢喝，讓肩膀放下來。"], ["😴", "有點疲憊", "黑糖珍珠鮮奶", "黑糖的甜與珍珠的嚼勁，陪你撐過下午。"], ["🥹", "想被療癒", "金萱鮮奶茶", "天然乳香很溫柔，像有人輕輕說一句辛苦了。"], ["🎯", "想專心", "檸檬紅茶", "酸香清爽，讓腦袋重新整理一下。"], ["🍃", "平靜自在", "抹茶鮮奶", "抹茶的安靜香氣，配上柔和的鮮奶。"], ["🌤️", "心情輕盈", "茉莉綠茶", "茉莉花香乾淨清爽，剛好配好天氣。"], ["✨", "想嘗鮮", "百香綠茶", "酸甜百香加綠茶，給今天一點小驚喜。"], ["🎁", "犒賞自己", "芋頭鮮奶", "綿密芋泥配鮮奶，你今天值得這一杯。"], ["🧸", "想懷舊", "珍珠鮮奶茶", "經典的奶茶與珍珠，是熟悉的味道。"]],f=$('qz'),r=$('res');
+ function show(){var d=new FormData(f),k=d.get('m');if(k===null)return;var m=M[+k],hot=d.get('t')==='hot',p=P.filter(function(q){return q.n===m[2]})[0];
+  r.innerHTML='<div class="rg"><div class="rim" style="--im:var(--img-p'+p.i+');--bgc:'+p.g+'"><div class="gl c"><div class="lq"></div><div class="lg"></div><svg class="gs" aria-hidden="true"><use href="#glass"/></svg></div></div><div><div style="color:var(--but);font-size:.85rem;letter-spacing:.15em">'+m[0]+' '+m[1]+'</div><b>'+p.n+(hot?'（熱）':'')+'</b><p>'+m[3]+'</p><a class="btn b s" href="#custom" id="qgo">客製這一杯</a></div></div>';
+  $('qgo').onclick=function(){st.i=p.i;st.ic=hot?4:2;sim()}}
+ f.addEventListener('change',show)})();
+// news + promo window
+function promo(k,n){$('pk').textContent=n[1];$('pt').textContent=n[2];$('pb').textContent=n[3];$('dpromo').showModal()}
+$('newsl').innerHTML=N.map(function(n,k){return '<li><button data-n="'+k+'"><time>'+n[0]+'</time><b>'+n[1]+'</b><span>'+n[2]+'</span><i aria-hidden="true">›</i></button></li>'}).join('');
+$('newsl').addEventListener('click',function(e){var b=e.target.closest('button[data-n]');if(b)promo(0,N[+b.dataset.n])});
+$('pgo').onclick=function(){$('dpromo').close()};
+setTimeout(function(){try{if(sessionStorage.getItem('sp'))return;sessionStorage.setItem('sp','1')}catch(e){}if(scrollY<300)promo(0,N[0])},2500);
+// stores
+(function(){var sel=$('city'),g=$('stg'),cs=['全部縣市'].concat(S.map(function(s){return s[0]}).filter(function(v,i,a){return a.indexOf(v)===i}));
+ sel.innerHTML=cs.map(function(c){return '<option>'+c+'</option>'}).join('');
+ function draw(){g.innerHTML=S.filter(function(s){return sel.value==='全部縣市'||s[0]===sel.value}).map(function(s){return '<div class="st"><h3>'+s[1]+'</h3><p>'+s[2]+'<br>營業時間 '+s[3]+'</p><a class="btn s o" href="#stores">導航（示意）</a></div>'}).join('')}
+ sel.onchange=draw;draw()})();
+</script>
+</body>
+</html>
++t;saveCart()}
 $('add').onclick=function(){var p=P[st.i];cart.push({n:p.n,s:st.size,su:SU[st.su],ic:IC[st.ic],p:st.size==='M'?p.m:p.l});cartUI();toast('已加入點單：'+p.n)};
 $('cl').addEventListener('click',function(e){var b=e.target.closest('button[data-r]');if(b){cart.splice(+b.dataset.r,1);cartUI()}});
 ['cartb','cartb2','opencart'].forEach(function(id){$(id).onclick=function(){cartUI();$('dcart').showModal()}});

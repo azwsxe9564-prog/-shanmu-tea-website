@@ -947,43 +947,7 @@ $('newsl').innerHTML=N.map(function(n,k){return '<li><button data-n="'+k+'"><tim
 (function(){var sel=$('city'),g=$('stg'),cs=['全部縣市'].concat(S.map(function(x){return x[0]}).filter(function(x,i,a){return a.indexOf(x)===i}));sel.innerHTML=cs.map(function(x){return '<option>'+x+'</option>'}).join('');function draw(){g.innerHTML=S.filter(function(x){return sel.value==='全部縣市'||x[0]===sel.value}).map(function(x){return '<div class="st"><h3>'+x[1]+'</h3><p>'+x[2]+'<br>營業時間 '+x[3]+'</p><span class="btn s o" aria-disabled="true">地圖尚未串接</span></div>'}).join('')}sel.onchange=draw;draw()})();
 sim();cartUI();</script>
 
-<script>
-/* Keep identical drink configurations together and make cart feedback consistent. */
-(function(){
- function addCartLine(item){
-   var same=cart.find(function(x){return x.i===item.i&&x.s===item.s&&x.su===item.su&&x.ic===item.ic});
-   if(same){
-     if(same.qty>=30){toast('單一品項最多 30 杯');return}
-     same.qty=Math.min(30,(Number(same.qty)||1)+(Number(item.qty)||1));
-   }else{
-     cart.push({i:item.i,n:item.n,s:item.s,su:item.su,ic:item.ic,p:item.p,qty:Math.min(30,Math.max(1,Number(item.qty)||1))});
-   }
-   cartUI();saveCart();
-   var count=cart.reduce(function(n,x){return n+(Number(x.qty)||1)},0);
-   toast('已加入點單，目前共 '+count+' 杯');
- }
- document.addEventListener('click',function(e){
-   var quick=e.target.closest('[data-quick]');
-   if(!quick)return;
-   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
-   var p=P[Number(quick.dataset.quick)];
-   if(!p)return;
-   addCartLine({i:p.i,n:p.n,s:'M',su:'半糖',ic:'少冰',p:p.m,qty:1});
- },true);
- $('add').onclick=function(){
-   var p=P[st.i];
-   addCartLine({i:p.i,n:p.n,s:st.size,su:SU[st.su],ic:IC[st.ic],p:st.size==='M'?p.m:p.l,qty:1});
- };
- function updateCartHeading(){
-   var count=cart.reduce(function(n,x){return n+(Number(x.qty)||1)},0);
-   var title=$('cart-title');
-   if(title)title.textContent='我的點單（'+count+' 杯）';
- }
- var oldCartUI=cartUI;
- cartUI=function(){oldCartUI();updateCartHeading()};
- updateCartHeading();
-})();
-</script>
+
 
 
 <style id="menu-layout-refinement">
@@ -1195,43 +1159,7 @@ $('newsl').innerHTML=N.map(function(n,k){return '<li><button data-n="'+k+'"><tim
 (function(){var sel=$('city'),g=$('stg'),cs=['全部縣市'].concat(S.map(function(x){return x[0]}).filter(function(x,i,a){return a.indexOf(x)===i}));sel.innerHTML=cs.map(function(x){return '<option>'+x+'</option>'}).join('');function draw(){g.innerHTML=S.filter(function(x){return sel.value==='全部縣市'||x[0]===sel.value}).map(function(x){return '<div class="st"><h3>'+x[1]+'</h3><p>'+x[2]+'<br>營業時間 '+x[3]+'</p><span class="btn s o" aria-disabled="true">地圖尚未串接</span></div>'}).join('')}sel.onchange=draw;draw()})();
 sim();cartUI();</script>
 
-<script>
-/* Keep identical drink configurations together and make cart feedback consistent. */
-(function(){
- function addCartLine(item){
-   var same=cart.find(function(x){return x.i===item.i&&x.s===item.s&&x.su===item.su&&x.ic===item.ic});
-   if(same){
-     if(same.qty>=30){toast('單一品項最多 30 杯');return}
-     same.qty=Math.min(30,(Number(same.qty)||1)+(Number(item.qty)||1));
-   }else{
-     cart.push({i:item.i,n:item.n,s:item.s,su:item.su,ic:item.ic,p:item.p,qty:Math.min(30,Math.max(1,Number(item.qty)||1))});
-   }
-   cartUI();saveCart();
-   var count=cart.reduce(function(n,x){return n+(Number(x.qty)||1)},0);
-   toast('已加入點單，目前共 '+count+' 杯');
- }
- document.addEventListener('click',function(e){
-   var quick=e.target.closest('[data-quick]');
-   if(!quick)return;
-   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
-   var p=P[Number(quick.dataset.quick)];
-   if(!p)return;
-   addCartLine({i:p.i,n:p.n,s:'M',su:'半糖',ic:'少冰',p:p.m,qty:1});
- },true);
- $('add').onclick=function(){
-   var p=P[st.i];
-   addCartLine({i:p.i,n:p.n,s:st.size,su:SU[st.su],ic:IC[st.ic],p:st.size==='M'?p.m:p.l,qty:1});
- };
- function updateCartHeading(){
-   var count=cart.reduce(function(n,x){return n+(Number(x.qty)||1)},0);
-   var title=$('cart-title');
-   if(title)title.textContent='我的點單（'+count+' 杯）';
- }
- var oldCartUI=cartUI;
- cartUI=function(){oldCartUI();updateCartHeading()};
- updateCartHeading();
-})();
-</script>
+
 
 
 <style id="menu-layout-refinement">
@@ -1441,43 +1369,7 @@ $('newsl').innerHTML=N.map(function(n,k){return '<li><button data-n="'+k+'"><tim
 (function(){var sel=$('city'),g=$('stg'),cs=['全部縣市'].concat(S.map(function(x){return x[0]}).filter(function(x,i,a){return a.indexOf(x)===i}));sel.innerHTML=cs.map(function(x){return '<option>'+x+'</option>'}).join('');function draw(){g.innerHTML=S.filter(function(x){return sel.value==='全部縣市'||x[0]===sel.value}).map(function(x){return '<div class="st"><h3>'+x[1]+'</h3><p>'+x[2]+'<br>營業時間 '+x[3]+'</p><span class="btn s o" aria-disabled="true">地圖尚未串接</span></div>'}).join('')}sel.onchange=draw;draw()})();
 sim();cartUI();</script>
 
-<script>
-/* Keep identical drink configurations together and make cart feedback consistent. */
-(function(){
- function addCartLine(item){
-   var same=cart.find(function(x){return x.i===item.i&&x.s===item.s&&x.su===item.su&&x.ic===item.ic});
-   if(same){
-     if(same.qty>=30){toast('單一品項最多 30 杯');return}
-     same.qty=Math.min(30,(Number(same.qty)||1)+(Number(item.qty)||1));
-   }else{
-     cart.push({i:item.i,n:item.n,s:item.s,su:item.su,ic:item.ic,p:item.p,qty:Math.min(30,Math.max(1,Number(item.qty)||1))});
-   }
-   cartUI();saveCart();
-   var count=cart.reduce(function(n,x){return n+(Number(x.qty)||1)},0);
-   toast('已加入點單，目前共 '+count+' 杯');
- }
- document.addEventListener('click',function(e){
-   var quick=e.target.closest('[data-quick]');
-   if(!quick)return;
-   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
-   var p=P[Number(quick.dataset.quick)];
-   if(!p)return;
-   addCartLine({i:p.i,n:p.n,s:'M',su:'半糖',ic:'少冰',p:p.m,qty:1});
- },true);
- $('add').onclick=function(){
-   var p=P[st.i];
-   addCartLine({i:p.i,n:p.n,s:st.size,su:SU[st.su],ic:IC[st.ic],p:st.size==='M'?p.m:p.l,qty:1});
- };
- function updateCartHeading(){
-   var count=cart.reduce(function(n,x){return n+(Number(x.qty)||1)},0);
-   var title=$('cart-title');
-   if(title)title.textContent='我的點單（'+count+' 杯）';
- }
- var oldCartUI=cartUI;
- cartUI=function(){oldCartUI();updateCartHeading()};
- updateCartHeading();
-})();
-</script>
+
 
 
 <style id="menu-layout-refinement">
@@ -1693,43 +1585,7 @@ $('newsl').innerHTML=N.map(function(n,k){return '<li><button data-n="'+k+'"><tim
 (function(){var sel=$('city'),g=$('stg'),cs=['全部縣市'].concat(S.map(function(x){return x[0]}).filter(function(x,i,a){return a.indexOf(x)===i}));sel.innerHTML=cs.map(function(x){return '<option>'+x+'</option>'}).join('');function draw(){g.innerHTML=S.filter(function(x){return sel.value==='全部縣市'||x[0]===sel.value}).map(function(x){return '<div class="st"><h3>'+x[1]+'</h3><p>'+x[2]+'<br>營業時間 '+x[3]+'</p><span class="btn s o" aria-disabled="true">地圖尚未串接</span></div>'}).join('')}sel.onchange=draw;draw()})();
 sim();cartUI();</script>
 
-<script>
-/* Keep identical drink configurations together and make cart feedback consistent. */
-(function(){
- function addCartLine(item){
-   var same=cart.find(function(x){return x.i===item.i&&x.s===item.s&&x.su===item.su&&x.ic===item.ic});
-   if(same){
-     if(same.qty>=30){toast('單一品項最多 30 杯');return}
-     same.qty=Math.min(30,(Number(same.qty)||1)+(Number(item.qty)||1));
-   }else{
-     cart.push({i:item.i,n:item.n,s:item.s,su:item.su,ic:item.ic,p:item.p,qty:Math.min(30,Math.max(1,Number(item.qty)||1))});
-   }
-   cartUI();saveCart();
-   var count=cart.reduce(function(n,x){return n+(Number(x.qty)||1)},0);
-   toast('已加入點單，目前共 '+count+' 杯');
- }
- document.addEventListener('click',function(e){
-   var quick=e.target.closest('[data-quick]');
-   if(!quick)return;
-   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
-   var p=P[Number(quick.dataset.quick)];
-   if(!p)return;
-   addCartLine({i:p.i,n:p.n,s:'M',su:'半糖',ic:'少冰',p:p.m,qty:1});
- },true);
- $('add').onclick=function(){
-   var p=P[st.i];
-   addCartLine({i:p.i,n:p.n,s:st.size,su:SU[st.su],ic:IC[st.ic],p:st.size==='M'?p.m:p.l,qty:1});
- };
- function updateCartHeading(){
-   var count=cart.reduce(function(n,x){return n+(Number(x.qty)||1)},0);
-   var title=$('cart-title');
-   if(title)title.textContent='我的點單（'+count+' 杯）';
- }
- var oldCartUI=cartUI;
- cartUI=function(){oldCartUI();updateCartHeading()};
- updateCartHeading();
-})();
-</script>
+
 
 
 <style id="menu-layout-refinement">
@@ -1940,43 +1796,7 @@ $('newsl').innerHTML=N.map(function(n,k){return '<li><button data-n="'+k+'"><tim
 (function(){var sel=$('city'),g=$('stg'),cs=['全部縣市'].concat(S.map(function(x){return x[0]}).filter(function(x,i,a){return a.indexOf(x)===i}));sel.innerHTML=cs.map(function(x){return '<option>'+x+'</option>'}).join('');function draw(){g.innerHTML=S.filter(function(x){return sel.value==='全部縣市'||x[0]===sel.value}).map(function(x){return '<div class="st"><h3>'+x[1]+'</h3><p>'+x[2]+'<br>營業時間 '+x[3]+'</p><span class="btn s o" aria-disabled="true">地圖尚未串接</span></div>'}).join('')}sel.onchange=draw;draw()})();
 sim();cartUI();</script>
 
-<script>
-/* Keep identical drink configurations together and make cart feedback consistent. */
-(function(){
- function addCartLine(item){
-   var same=cart.find(function(x){return x.i===item.i&&x.s===item.s&&x.su===item.su&&x.ic===item.ic});
-   if(same){
-     if(same.qty>=30){toast('單一品項最多 30 杯');return}
-     same.qty=Math.min(30,(Number(same.qty)||1)+(Number(item.qty)||1));
-   }else{
-     cart.push({i:item.i,n:item.n,s:item.s,su:item.su,ic:item.ic,p:item.p,qty:Math.min(30,Math.max(1,Number(item.qty)||1))});
-   }
-   cartUI();saveCart();
-   var count=cart.reduce(function(n,x){return n+(Number(x.qty)||1)},0);
-   toast('已加入點單，目前共 '+count+' 杯');
- }
- document.addEventListener('click',function(e){
-   var quick=e.target.closest('[data-quick]');
-   if(!quick)return;
-   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
-   var p=P[Number(quick.dataset.quick)];
-   if(!p)return;
-   addCartLine({i:p.i,n:p.n,s:'M',su:'半糖',ic:'少冰',p:p.m,qty:1});
- },true);
- $('add').onclick=function(){
-   var p=P[st.i];
-   addCartLine({i:p.i,n:p.n,s:st.size,su:SU[st.su],ic:IC[st.ic],p:st.size==='M'?p.m:p.l,qty:1});
- };
- function updateCartHeading(){
-   var count=cart.reduce(function(n,x){return n+(Number(x.qty)||1)},0);
-   var title=$('cart-title');
-   if(title)title.textContent='我的點單（'+count+' 杯）';
- }
- var oldCartUI=cartUI;
- cartUI=function(){oldCartUI();updateCartHeading()};
- updateCartHeading();
-})();
-</script>
+
 
 
 <style id="menu-layout-refinement">
@@ -2188,43 +2008,7 @@ $('newsl').innerHTML=N.map(function(n,k){return '<li><button data-n="'+k+'"><tim
 (function(){var sel=$('city'),g=$('stg'),cs=['全部縣市'].concat(S.map(function(x){return x[0]}).filter(function(x,i,a){return a.indexOf(x)===i}));sel.innerHTML=cs.map(function(x){return '<option>'+x+'</option>'}).join('');function draw(){g.innerHTML=S.filter(function(x){return sel.value==='全部縣市'||x[0]===sel.value}).map(function(x){return '<div class="st"><h3>'+x[1]+'</h3><p>'+x[2]+'<br>營業時間 '+x[3]+'</p><span class="btn s o" aria-disabled="true">地圖尚未串接</span></div>'}).join('')}sel.onchange=draw;draw()})();
 sim();cartUI();</script>
 
-<script>
-/* Keep identical drink configurations together and make cart feedback consistent. */
-(function(){
- function addCartLine(item){
-   var same=cart.find(function(x){return x.i===item.i&&x.s===item.s&&x.su===item.su&&x.ic===item.ic});
-   if(same){
-     if(same.qty>=30){toast('單一品項最多 30 杯');return}
-     same.qty=Math.min(30,(Number(same.qty)||1)+(Number(item.qty)||1));
-   }else{
-     cart.push({i:item.i,n:item.n,s:item.s,su:item.su,ic:item.ic,p:item.p,qty:Math.min(30,Math.max(1,Number(item.qty)||1))});
-   }
-   cartUI();saveCart();
-   var count=cart.reduce(function(n,x){return n+(Number(x.qty)||1)},0);
-   toast('已加入點單，目前共 '+count+' 杯');
- }
- document.addEventListener('click',function(e){
-   var quick=e.target.closest('[data-quick]');
-   if(!quick)return;
-   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
-   var p=P[Number(quick.dataset.quick)];
-   if(!p)return;
-   addCartLine({i:p.i,n:p.n,s:'M',su:'半糖',ic:'少冰',p:p.m,qty:1});
- },true);
- $('add').onclick=function(){
-   var p=P[st.i];
-   addCartLine({i:p.i,n:p.n,s:st.size,su:SU[st.su],ic:IC[st.ic],p:st.size==='M'?p.m:p.l,qty:1});
- };
- function updateCartHeading(){
-   var count=cart.reduce(function(n,x){return n+(Number(x.qty)||1)},0);
-   var title=$('cart-title');
-   if(title)title.textContent='我的點單（'+count+' 杯）';
- }
- var oldCartUI=cartUI;
- cartUI=function(){oldCartUI();updateCartHeading()};
- updateCartHeading();
-})();
-</script>
+
 
 
 <style id="menu-layout-refinement">
@@ -2434,43 +2218,7 @@ $('newsl').innerHTML=N.map(function(n,k){return '<li><button data-n="'+k+'"><tim
 (function(){var sel=$('city'),g=$('stg'),cs=['全部縣市'].concat(S.map(function(x){return x[0]}).filter(function(x,i,a){return a.indexOf(x)===i}));sel.innerHTML=cs.map(function(x){return '<option>'+x+'</option>'}).join('');function draw(){g.innerHTML=S.filter(function(x){return sel.value==='全部縣市'||x[0]===sel.value}).map(function(x){return '<div class="st"><h3>'+x[1]+'</h3><p>'+x[2]+'<br>營業時間 '+x[3]+'</p><span class="btn s o" aria-disabled="true">地圖尚未串接</span></div>'}).join('')}sel.onchange=draw;draw()})();
 sim();cartUI();</script>
 
-<script>
-/* Keep identical drink configurations together and make cart feedback consistent. */
-(function(){
- function addCartLine(item){
-   var same=cart.find(function(x){return x.i===item.i&&x.s===item.s&&x.su===item.su&&x.ic===item.ic});
-   if(same){
-     if(same.qty>=30){toast('單一品項最多 30 杯');return}
-     same.qty=Math.min(30,(Number(same.qty)||1)+(Number(item.qty)||1));
-   }else{
-     cart.push({i:item.i,n:item.n,s:item.s,su:item.su,ic:item.ic,p:item.p,qty:Math.min(30,Math.max(1,Number(item.qty)||1))});
-   }
-   cartUI();saveCart();
-   var count=cart.reduce(function(n,x){return n+(Number(x.qty)||1)},0);
-   toast('已加入點單，目前共 '+count+' 杯');
- }
- document.addEventListener('click',function(e){
-   var quick=e.target.closest('[data-quick]');
-   if(!quick)return;
-   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
-   var p=P[Number(quick.dataset.quick)];
-   if(!p)return;
-   addCartLine({i:p.i,n:p.n,s:'M',su:'半糖',ic:'少冰',p:p.m,qty:1});
- },true);
- $('add').onclick=function(){
-   var p=P[st.i];
-   addCartLine({i:p.i,n:p.n,s:st.size,su:SU[st.su],ic:IC[st.ic],p:st.size==='M'?p.m:p.l,qty:1});
- };
- function updateCartHeading(){
-   var count=cart.reduce(function(n,x){return n+(Number(x.qty)||1)},0);
-   var title=$('cart-title');
-   if(title)title.textContent='我的點單（'+count+' 杯）';
- }
- var oldCartUI=cartUI;
- cartUI=function(){oldCartUI();updateCartHeading()};
- updateCartHeading();
-})();
-</script>
+
 
 
 <style id="menu-layout-refinement">
@@ -2686,43 +2434,7 @@ $('newsl').innerHTML=N.map(function(n,k){return '<li><button data-n="'+k+'"><tim
 (function(){var sel=$('city'),g=$('stg'),cs=['全部縣市'].concat(S.map(function(x){return x[0]}).filter(function(x,i,a){return a.indexOf(x)===i}));sel.innerHTML=cs.map(function(x){return '<option>'+x+'</option>'}).join('');function draw(){g.innerHTML=S.filter(function(x){return sel.value==='全部縣市'||x[0]===sel.value}).map(function(x){return '<div class="st"><h3>'+x[1]+'</h3><p>'+x[2]+'<br>營業時間 '+x[3]+'</p><span class="btn s o" aria-disabled="true">地圖尚未串接</span></div>'}).join('')}sel.onchange=draw;draw()})();
 sim();cartUI();</script>
 
-<script>
-/* Keep identical drink configurations together and make cart feedback consistent. */
-(function(){
- function addCartLine(item){
-   var same=cart.find(function(x){return x.i===item.i&&x.s===item.s&&x.su===item.su&&x.ic===item.ic});
-   if(same){
-     if(same.qty>=30){toast('單一品項最多 30 杯');return}
-     same.qty=Math.min(30,(Number(same.qty)||1)+(Number(item.qty)||1));
-   }else{
-     cart.push({i:item.i,n:item.n,s:item.s,su:item.su,ic:item.ic,p:item.p,qty:Math.min(30,Math.max(1,Number(item.qty)||1))});
-   }
-   cartUI();saveCart();
-   var count=cart.reduce(function(n,x){return n+(Number(x.qty)||1)},0);
-   toast('已加入點單，目前共 '+count+' 杯');
- }
- document.addEventListener('click',function(e){
-   var quick=e.target.closest('[data-quick]');
-   if(!quick)return;
-   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
-   var p=P[Number(quick.dataset.quick)];
-   if(!p)return;
-   addCartLine({i:p.i,n:p.n,s:'M',su:'半糖',ic:'少冰',p:p.m,qty:1});
- },true);
- $('add').onclick=function(){
-   var p=P[st.i];
-   addCartLine({i:p.i,n:p.n,s:st.size,su:SU[st.su],ic:IC[st.ic],p:st.size==='M'?p.m:p.l,qty:1});
- };
- function updateCartHeading(){
-   var count=cart.reduce(function(n,x){return n+(Number(x.qty)||1)},0);
-   var title=$('cart-title');
-   if(title)title.textContent='我的點單（'+count+' 杯）';
- }
- var oldCartUI=cartUI;
- cartUI=function(){oldCartUI();updateCartHeading()};
- updateCartHeading();
-})();
-</script>
+
 
 
 <style id="menu-layout-refinement">
@@ -2933,43 +2645,7 @@ $('newsl').innerHTML=N.map(function(n,k){return '<li><button data-n="'+k+'"><tim
 (function(){var sel=$('city'),g=$('stg'),cs=['全部縣市'].concat(S.map(function(x){return x[0]}).filter(function(x,i,a){return a.indexOf(x)===i}));sel.innerHTML=cs.map(function(x){return '<option>'+x+'</option>'}).join('');function draw(){g.innerHTML=S.filter(function(x){return sel.value==='全部縣市'||x[0]===sel.value}).map(function(x){return '<div class="st"><h3>'+x[1]+'</h3><p>'+x[2]+'<br>營業時間 '+x[3]+'</p><span class="btn s o" aria-disabled="true">地圖尚未串接</span></div>'}).join('')}sel.onchange=draw;draw()})();
 sim();cartUI();</script>
 
-<script>
-/* Keep identical drink configurations together and make cart feedback consistent. */
-(function(){
- function addCartLine(item){
-   var same=cart.find(function(x){return x.i===item.i&&x.s===item.s&&x.su===item.su&&x.ic===item.ic});
-   if(same){
-     if(same.qty>=30){toast('單一品項最多 30 杯');return}
-     same.qty=Math.min(30,(Number(same.qty)||1)+(Number(item.qty)||1));
-   }else{
-     cart.push({i:item.i,n:item.n,s:item.s,su:item.su,ic:item.ic,p:item.p,qty:Math.min(30,Math.max(1,Number(item.qty)||1))});
-   }
-   cartUI();saveCart();
-   var count=cart.reduce(function(n,x){return n+(Number(x.qty)||1)},0);
-   toast('已加入點單，目前共 '+count+' 杯');
- }
- document.addEventListener('click',function(e){
-   var quick=e.target.closest('[data-quick]');
-   if(!quick)return;
-   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
-   var p=P[Number(quick.dataset.quick)];
-   if(!p)return;
-   addCartLine({i:p.i,n:p.n,s:'M',su:'半糖',ic:'少冰',p:p.m,qty:1});
- },true);
- $('add').onclick=function(){
-   var p=P[st.i];
-   addCartLine({i:p.i,n:p.n,s:st.size,su:SU[st.su],ic:IC[st.ic],p:st.size==='M'?p.m:p.l,qty:1});
- };
- function updateCartHeading(){
-   var count=cart.reduce(function(n,x){return n+(Number(x.qty)||1)},0);
-   var title=$('cart-title');
-   if(title)title.textContent='我的點單（'+count+' 杯）';
- }
- var oldCartUI=cartUI;
- cartUI=function(){oldCartUI();updateCartHeading()};
- updateCartHeading();
-})();
-</script>
+
 
 
 <style id="menu-layout-refinement">
@@ -3181,43 +2857,7 @@ $('newsl').innerHTML=N.map(function(n,k){return '<li><button data-n="'+k+'"><tim
 (function(){var sel=$('city'),g=$('stg'),cs=['全部縣市'].concat(S.map(function(x){return x[0]}).filter(function(x,i,a){return a.indexOf(x)===i}));sel.innerHTML=cs.map(function(x){return '<option>'+x+'</option>'}).join('');function draw(){g.innerHTML=S.filter(function(x){return sel.value==='全部縣市'||x[0]===sel.value}).map(function(x){return '<div class="st"><h3>'+x[1]+'</h3><p>'+x[2]+'<br>營業時間 '+x[3]+'</p><span class="btn s o" aria-disabled="true">地圖尚未串接</span></div>'}).join('')}sel.onchange=draw;draw()})();
 sim();cartUI();</script>
 
-<script>
-/* Keep identical drink configurations together and make cart feedback consistent. */
-(function(){
- function addCartLine(item){
-   var same=cart.find(function(x){return x.i===item.i&&x.s===item.s&&x.su===item.su&&x.ic===item.ic});
-   if(same){
-     if(same.qty>=30){toast('單一品項最多 30 杯');return}
-     same.qty=Math.min(30,(Number(same.qty)||1)+(Number(item.qty)||1));
-   }else{
-     cart.push({i:item.i,n:item.n,s:item.s,su:item.su,ic:item.ic,p:item.p,qty:Math.min(30,Math.max(1,Number(item.qty)||1))});
-   }
-   cartUI();saveCart();
-   var count=cart.reduce(function(n,x){return n+(Number(x.qty)||1)},0);
-   toast('已加入點單，目前共 '+count+' 杯');
- }
- document.addEventListener('click',function(e){
-   var quick=e.target.closest('[data-quick]');
-   if(!quick)return;
-   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
-   var p=P[Number(quick.dataset.quick)];
-   if(!p)return;
-   addCartLine({i:p.i,n:p.n,s:'M',su:'半糖',ic:'少冰',p:p.m,qty:1});
- },true);
- $('add').onclick=function(){
-   var p=P[st.i];
-   addCartLine({i:p.i,n:p.n,s:st.size,su:SU[st.su],ic:IC[st.ic],p:st.size==='M'?p.m:p.l,qty:1});
- };
- function updateCartHeading(){
-   var count=cart.reduce(function(n,x){return n+(Number(x.qty)||1)},0);
-   var title=$('cart-title');
-   if(title)title.textContent='我的點單（'+count+' 杯）';
- }
- var oldCartUI=cartUI;
- cartUI=function(){oldCartUI();updateCartHeading()};
- updateCartHeading();
-})();
-</script>
+
 
 
 <style id="menu-layout-refinement">
@@ -3427,43 +3067,7 @@ $('newsl').innerHTML=N.map(function(n,k){return '<li><button data-n="'+k+'"><tim
 (function(){var sel=$('city'),g=$('stg'),cs=['全部縣市'].concat(S.map(function(x){return x[0]}).filter(function(x,i,a){return a.indexOf(x)===i}));sel.innerHTML=cs.map(function(x){return '<option>'+x+'</option>'}).join('');function draw(){g.innerHTML=S.filter(function(x){return sel.value==='全部縣市'||x[0]===sel.value}).map(function(x){return '<div class="st"><h3>'+x[1]+'</h3><p>'+x[2]+'<br>營業時間 '+x[3]+'</p><span class="btn s o" aria-disabled="true">地圖尚未串接</span></div>'}).join('')}sel.onchange=draw;draw()})();
 sim();cartUI();</script>
 
-<script>
-/* Keep identical drink configurations together and make cart feedback consistent. */
-(function(){
- function addCartLine(item){
-   var same=cart.find(function(x){return x.i===item.i&&x.s===item.s&&x.su===item.su&&x.ic===item.ic});
-   if(same){
-     if(same.qty>=30){toast('單一品項最多 30 杯');return}
-     same.qty=Math.min(30,(Number(same.qty)||1)+(Number(item.qty)||1));
-   }else{
-     cart.push({i:item.i,n:item.n,s:item.s,su:item.su,ic:item.ic,p:item.p,qty:Math.min(30,Math.max(1,Number(item.qty)||1))});
-   }
-   cartUI();saveCart();
-   var count=cart.reduce(function(n,x){return n+(Number(x.qty)||1)},0);
-   toast('已加入點單，目前共 '+count+' 杯');
- }
- document.addEventListener('click',function(e){
-   var quick=e.target.closest('[data-quick]');
-   if(!quick)return;
-   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
-   var p=P[Number(quick.dataset.quick)];
-   if(!p)return;
-   addCartLine({i:p.i,n:p.n,s:'M',su:'半糖',ic:'少冰',p:p.m,qty:1});
- },true);
- $('add').onclick=function(){
-   var p=P[st.i];
-   addCartLine({i:p.i,n:p.n,s:st.size,su:SU[st.su],ic:IC[st.ic],p:st.size==='M'?p.m:p.l,qty:1});
- };
- function updateCartHeading(){
-   var count=cart.reduce(function(n,x){return n+(Number(x.qty)||1)},0);
-   var title=$('cart-title');
-   if(title)title.textContent='我的點單（'+count+' 杯）';
- }
- var oldCartUI=cartUI;
- cartUI=function(){oldCartUI();updateCartHeading()};
- updateCartHeading();
-})();
-</script>
+
 
 
 <style id="menu-layout-refinement">
@@ -3679,43 +3283,7 @@ $('newsl').innerHTML=N.map(function(n,k){return '<li><button data-n="'+k+'"><tim
 (function(){var sel=$('city'),g=$('stg'),cs=['全部縣市'].concat(S.map(function(x){return x[0]}).filter(function(x,i,a){return a.indexOf(x)===i}));sel.innerHTML=cs.map(function(x){return '<option>'+x+'</option>'}).join('');function draw(){g.innerHTML=S.filter(function(x){return sel.value==='全部縣市'||x[0]===sel.value}).map(function(x){return '<div class="st"><h3>'+x[1]+'</h3><p>'+x[2]+'<br>營業時間 '+x[3]+'</p><span class="btn s o" aria-disabled="true">地圖尚未串接</span></div>'}).join('')}sel.onchange=draw;draw()})();
 sim();cartUI();</script>
 
-<script>
-/* Keep identical drink configurations together and make cart feedback consistent. */
-(function(){
- function addCartLine(item){
-   var same=cart.find(function(x){return x.i===item.i&&x.s===item.s&&x.su===item.su&&x.ic===item.ic});
-   if(same){
-     if(same.qty>=30){toast('單一品項最多 30 杯');return}
-     same.qty=Math.min(30,(Number(same.qty)||1)+(Number(item.qty)||1));
-   }else{
-     cart.push({i:item.i,n:item.n,s:item.s,su:item.su,ic:item.ic,p:item.p,qty:Math.min(30,Math.max(1,Number(item.qty)||1))});
-   }
-   cartUI();saveCart();
-   var count=cart.reduce(function(n,x){return n+(Number(x.qty)||1)},0);
-   toast('已加入點單，目前共 '+count+' 杯');
- }
- document.addEventListener('click',function(e){
-   var quick=e.target.closest('[data-quick]');
-   if(!quick)return;
-   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
-   var p=P[Number(quick.dataset.quick)];
-   if(!p)return;
-   addCartLine({i:p.i,n:p.n,s:'M',su:'半糖',ic:'少冰',p:p.m,qty:1});
- },true);
- $('add').onclick=function(){
-   var p=P[st.i];
-   addCartLine({i:p.i,n:p.n,s:st.size,su:SU[st.su],ic:IC[st.ic],p:st.size==='M'?p.m:p.l,qty:1});
- };
- function updateCartHeading(){
-   var count=cart.reduce(function(n,x){return n+(Number(x.qty)||1)},0);
-   var title=$('cart-title');
-   if(title)title.textContent='我的點單（'+count+' 杯）';
- }
- var oldCartUI=cartUI;
- cartUI=function(){oldCartUI();updateCartHeading()};
- updateCartHeading();
-})();
-</script>
+
 
 
 <style id="menu-layout-refinement">
@@ -3926,43 +3494,7 @@ $('newsl').innerHTML=N.map(function(n,k){return '<li><button data-n="'+k+'"><tim
 (function(){var sel=$('city'),g=$('stg'),cs=['全部縣市'].concat(S.map(function(x){return x[0]}).filter(function(x,i,a){return a.indexOf(x)===i}));sel.innerHTML=cs.map(function(x){return '<option>'+x+'</option>'}).join('');function draw(){g.innerHTML=S.filter(function(x){return sel.value==='全部縣市'||x[0]===sel.value}).map(function(x){return '<div class="st"><h3>'+x[1]+'</h3><p>'+x[2]+'<br>營業時間 '+x[3]+'</p><span class="btn s o" aria-disabled="true">地圖尚未串接</span></div>'}).join('')}sel.onchange=draw;draw()})();
 sim();cartUI();</script>
 
-<script>
-/* Keep identical drink configurations together and make cart feedback consistent. */
-(function(){
- function addCartLine(item){
-   var same=cart.find(function(x){return x.i===item.i&&x.s===item.s&&x.su===item.su&&x.ic===item.ic});
-   if(same){
-     if(same.qty>=30){toast('單一品項最多 30 杯');return}
-     same.qty=Math.min(30,(Number(same.qty)||1)+(Number(item.qty)||1));
-   }else{
-     cart.push({i:item.i,n:item.n,s:item.s,su:item.su,ic:item.ic,p:item.p,qty:Math.min(30,Math.max(1,Number(item.qty)||1))});
-   }
-   cartUI();saveCart();
-   var count=cart.reduce(function(n,x){return n+(Number(x.qty)||1)},0);
-   toast('已加入點單，目前共 '+count+' 杯');
- }
- document.addEventListener('click',function(e){
-   var quick=e.target.closest('[data-quick]');
-   if(!quick)return;
-   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
-   var p=P[Number(quick.dataset.quick)];
-   if(!p)return;
-   addCartLine({i:p.i,n:p.n,s:'M',su:'半糖',ic:'少冰',p:p.m,qty:1});
- },true);
- $('add').onclick=function(){
-   var p=P[st.i];
-   addCartLine({i:p.i,n:p.n,s:st.size,su:SU[st.su],ic:IC[st.ic],p:st.size==='M'?p.m:p.l,qty:1});
- };
- function updateCartHeading(){
-   var count=cart.reduce(function(n,x){return n+(Number(x.qty)||1)},0);
-   var title=$('cart-title');
-   if(title)title.textContent='我的點單（'+count+' 杯）';
- }
- var oldCartUI=cartUI;
- cartUI=function(){oldCartUI();updateCartHeading()};
- updateCartHeading();
-})();
-</script>
+
 
 
 <style id="menu-layout-refinement">
@@ -4174,43 +3706,7 @@ $('newsl').innerHTML=N.map(function(n,k){return '<li><button data-n="'+k+'"><tim
 (function(){var sel=$('city'),g=$('stg'),cs=['全部縣市'].concat(S.map(function(x){return x[0]}).filter(function(x,i,a){return a.indexOf(x)===i}));sel.innerHTML=cs.map(function(x){return '<option>'+x+'</option>'}).join('');function draw(){g.innerHTML=S.filter(function(x){return sel.value==='全部縣市'||x[0]===sel.value}).map(function(x){return '<div class="st"><h3>'+x[1]+'</h3><p>'+x[2]+'<br>營業時間 '+x[3]+'</p><span class="btn s o" aria-disabled="true">地圖尚未串接</span></div>'}).join('')}sel.onchange=draw;draw()})();
 sim();cartUI();</script>
 
-<script>
-/* Keep identical drink configurations together and make cart feedback consistent. */
-(function(){
- function addCartLine(item){
-   var same=cart.find(function(x){return x.i===item.i&&x.s===item.s&&x.su===item.su&&x.ic===item.ic});
-   if(same){
-     if(same.qty>=30){toast('單一品項最多 30 杯');return}
-     same.qty=Math.min(30,(Number(same.qty)||1)+(Number(item.qty)||1));
-   }else{
-     cart.push({i:item.i,n:item.n,s:item.s,su:item.su,ic:item.ic,p:item.p,qty:Math.min(30,Math.max(1,Number(item.qty)||1))});
-   }
-   cartUI();saveCart();
-   var count=cart.reduce(function(n,x){return n+(Number(x.qty)||1)},0);
-   toast('已加入點單，目前共 '+count+' 杯');
- }
- document.addEventListener('click',function(e){
-   var quick=e.target.closest('[data-quick]');
-   if(!quick)return;
-   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
-   var p=P[Number(quick.dataset.quick)];
-   if(!p)return;
-   addCartLine({i:p.i,n:p.n,s:'M',su:'半糖',ic:'少冰',p:p.m,qty:1});
- },true);
- $('add').onclick=function(){
-   var p=P[st.i];
-   addCartLine({i:p.i,n:p.n,s:st.size,su:SU[st.su],ic:IC[st.ic],p:st.size==='M'?p.m:p.l,qty:1});
- };
- function updateCartHeading(){
-   var count=cart.reduce(function(n,x){return n+(Number(x.qty)||1)},0);
-   var title=$('cart-title');
-   if(title)title.textContent='我的點單（'+count+' 杯）';
- }
- var oldCartUI=cartUI;
- cartUI=function(){oldCartUI();updateCartHeading()};
- updateCartHeading();
-})();
-</script>
+
 
 
 <style id="menu-layout-refinement">
@@ -4420,43 +3916,7 @@ $('newsl').innerHTML=N.map(function(n,k){return '<li><button data-n="'+k+'"><tim
 (function(){var sel=$('city'),g=$('stg'),cs=['全部縣市'].concat(S.map(function(x){return x[0]}).filter(function(x,i,a){return a.indexOf(x)===i}));sel.innerHTML=cs.map(function(x){return '<option>'+x+'</option>'}).join('');function draw(){g.innerHTML=S.filter(function(x){return sel.value==='全部縣市'||x[0]===sel.value}).map(function(x){return '<div class="st"><h3>'+x[1]+'</h3><p>'+x[2]+'<br>營業時間 '+x[3]+'</p><span class="btn s o" aria-disabled="true">地圖尚未串接</span></div>'}).join('')}sel.onchange=draw;draw()})();
 sim();cartUI();</script>
 
-<script>
-/* Keep identical drink configurations together and make cart feedback consistent. */
-(function(){
- function addCartLine(item){
-   var same=cart.find(function(x){return x.i===item.i&&x.s===item.s&&x.su===item.su&&x.ic===item.ic});
-   if(same){
-     if(same.qty>=30){toast('單一品項最多 30 杯');return}
-     same.qty=Math.min(30,(Number(same.qty)||1)+(Number(item.qty)||1));
-   }else{
-     cart.push({i:item.i,n:item.n,s:item.s,su:item.su,ic:item.ic,p:item.p,qty:Math.min(30,Math.max(1,Number(item.qty)||1))});
-   }
-   cartUI();saveCart();
-   var count=cart.reduce(function(n,x){return n+(Number(x.qty)||1)},0);
-   toast('已加入點單，目前共 '+count+' 杯');
- }
- document.addEventListener('click',function(e){
-   var quick=e.target.closest('[data-quick]');
-   if(!quick)return;
-   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
-   var p=P[Number(quick.dataset.quick)];
-   if(!p)return;
-   addCartLine({i:p.i,n:p.n,s:'M',su:'半糖',ic:'少冰',p:p.m,qty:1});
- },true);
- $('add').onclick=function(){
-   var p=P[st.i];
-   addCartLine({i:p.i,n:p.n,s:st.size,su:SU[st.su],ic:IC[st.ic],p:st.size==='M'?p.m:p.l,qty:1});
- };
- function updateCartHeading(){
-   var count=cart.reduce(function(n,x){return n+(Number(x.qty)||1)},0);
-   var title=$('cart-title');
-   if(title)title.textContent='我的點單（'+count+' 杯）';
- }
- var oldCartUI=cartUI;
- cartUI=function(){oldCartUI();updateCartHeading()};
- updateCartHeading();
-})();
-</script>
+
 
 
 <style id="menu-layout-refinement">

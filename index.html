@@ -406,12 +406,1006 @@ function groupRender(){$('groupPeople').innerHTML=groupPeople.map(function(perso
 $('addPerson').onclick=function(){groupAddPerson($('groupName').value.trim());$('groupName').value=''};
 $('addGroupItem').onclick=function(){if(!groupPeople.length)groupAddPerson('我');groupAddItem(groupPeople[0].id)};
 $('groupPeople').oninput=function(e){var id=+e.target.dataset.personName,p=groupPeople.find(function(x){return x.id===id});if(p){p.name=e.target.value;groupSummary();return}var row=e.target.closest('.group-row');if(row&&e.target.dataset.field==='qty'&&e.target.value!==''){var person=groupPeople.find(function(x){return x.id===+row.dataset.person}),item=person&&person.items[+row.dataset.item];if(item){item.qty=Math.max(1,Math.min(30,Math.floor(+e.target.value||1)));groupSummary()}}};
-$('groupPeople').onchange=function(e){var row=e.target.closest('.group-row');if(!row)return;var p=groupPeople.find(function(x){return x.id===+row.dataset.person}),it=p&&p.items[+row.dataset.item];if(!it)return;var f=e.target.dataset.field;if(f==='pid')it.pid=+e.target.value;if(f==='size')it.size=e.target.value;if(f==='su')it.su=+e.target.value;if(f==='ic')it.ic=+e.target.value;if(f==='qty')it.qty=Math.max(1,Math.min(30,+e.target.value||1));groupRender()};
+$('groupPeople').onchange=function(e){var row=e.target.closest('.group-row');if(!row)return;var p=groupPeople.find(function(x){return x.id===+row.dataset.person}),it=p&&p.items[+row.dataset.item];if(!it)return;var f=e.target.dataset.field;if(f==='pid')it.pid=+e.target.value;if(f==='size')it.size=e.target.value;if(f==='su')it.su=+e.target.value;if(f==='ic')it.ic=+e.target.value;if(f==='qty')it.qty=Math.max(1,Math.min(30,Math.floor(Number(e.target.value)||1)));groupRender()};
+$('groupPeople').onfocusout=function(e){if(e.target.dataset.field!=='qty')return;var row=e.target.closest('.group-row');if(!row)return;var p=groupPeople.find(function(x){return x.id===+row.dataset.person}),it=p&&p.items[+row.dataset.item];if(!it)return;var qty=Math.max(1,Math.min(30,Math.floor(Number(e.target.value)||1)));if(String(qty)!==e.target.value){it.qty=qty;groupRender()}};
 $('groupPeople').onclick=function(e){var r=e.target.closest('[data-remove-person]'),a=e.target.closest('[data-add-item]'),d=e.target.closest('[data-remove-item]');if(r){groupPeople=groupPeople.filter(function(x){return x.id!==+r.dataset.removePerson});groupRender()}else if(a)groupAddItem(+a.dataset.addItem);else if(d){var row=d.closest('.group-row'),p=groupPeople.find(function(x){return x.id===+row.dataset.person});p.items.splice(+row.dataset.item,1);groupRender()}};
 function openGroup(){if(!groupPeople.length){var imported=cart.map(function(x){return{pid:x.i,size:x.s==='L'?'L':'M',su:Math.max(0,SU.indexOf(x.su)),ic:Math.max(0,IC.indexOf(x.ic)),qty:Math.max(1,Math.min(30,Math.floor(+x.qty||1)))}});groupPeople.push({id:groupNext++,name:'我',items:imported})}groupRender();$('dgroup').showModal()}
 $('openGroup').onclick=function(){$('dcart').close();openGroup()};
 $('groupStore').innerHTML=S.map(function(s,i){return '<option value="'+i+'">'+s[0]+'・'+s[1]+'</option>'}).join('');
-function groupText(){var x=groupSummary(),s=S[groupStore]||S[0];return '山牧茶事｜團體訂單（示意）\n'+x.detail.join('\n')+'\n門市：'+s[0]+' '+s[1]+'\n取餐時間：'+$('groupPickup').value+'\n總計：'+x.cups+' 杯／$'+x.total+'\n此為示範訂單，未送至門市。'}
+function groupText(){var x=groupSummary();if(!x.cups)return '';var selected=Math.max(0,Math.min(S.length-1,Number($('groupStore').value)||0)),s=S[selected]||S[0];return '山牧茶事｜團體訂單（示意）\n'+x.detail.join('\n')+'\n門市：'+s[0]+' '+s[1]+'\n取餐時間：'+$('groupPickup').value+'\n總計：'+x.cups+' 杯／
+$('groupStore').onchange=function(){groupStore=+this.value};
+function fallbackCopy(v){var t=document.createElement('textarea');t.value=v;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand('copy')===true}catch(e){ok=false}t.remove();toast(ok?'已複製團體訂單摘要':'複製失敗，請手動選取訂單摘要')}
+$('copyGroup').onclick=function(){var v=groupText();if(!v){toast('請先新增至少一杯飲料，再複製訂單摘要');return}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).then(function(){toast('已複製團體訂單摘要')}).catch(function(){fallbackCopy(v)});else fallbackCopy(v)};
+$('confirmGroup').onclick=function(){var empty=groupPeople.filter(function(person){return !person.items.length});if(!groupPeople.length||empty.length){toast(empty.length?'每位訂購者至少需要選擇一杯飲料':'請先新增訂購者與飲料');return}var x=groupSummary();if(!x.cups){toast('請先新增飲料');return}toast('團體示範訂單已整理：'+x.cups+' 杯，$'+x.total+'；未送出')};
+/* Native dialog handles Escape; clicking the backdrop closes the active dialog. */
+document.querySelectorAll('dialog').forEach(function(d){d.addEventListener('click',function(e){if(e.target===d)d.close()})});
+(function(){var slides=[].slice.call(document.querySelectorAll('.sl')),dots=$('dots'),i=0,timer,car=document.querySelector('.car'),paused=false;function stop(){clearInterval(timer);timer=null}function start(){stop();if(!rm&&!paused&&!document.hidden)timer=setInterval(function(){go(i+1)},6500)}slides.forEach(function(_,k){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','切換至第 '+(k+1)+' 張');b.onclick=function(){go(k)};dots.appendChild(b)});function go(k){i=(k+slides.length)%slides.length;slides.forEach(function(x,j){x.classList.toggle('on',j===i)});[].forEach.call(dots.children,function(x,j){x.setAttribute('aria-current',j===i?'true':'false')});$('cnt').textContent='0'+(i+1)+' / 0'+slides.length;start()}$('pv').onclick=function(){go(i-1)};$('nx').onclick=function(){go(i+1)};car.addEventListener('mouseenter',function(){paused=true;stop()});car.addEventListener('mouseleave',function(){paused=false;start()});car.addEventListener('focusin',function(){paused=true;stop()});car.addEventListener('focusout',function(e){if(!car.contains(e.relatedTarget)){paused=false;start()}});car.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){e.preventDefault();go(i-1)}else if(e.key==='ArrowRight'){e.preventDefault();go(i+1)}});document.addEventListener('visibilitychange',function(){if(document.hidden)stop();else start()});go(0)})();
+(function(){var rv=[].slice.call(document.querySelectorAll('.rv'));if(rm||!('IntersectionObserver'in window))rv.forEach(function(x){x.classList.add('in')});else{var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})});rv.forEach(function(x){io.observe(x)})}})();
+(function(){var m=[['😄','開心想慶祝','草莓鮮奶','粉嫩的草莓配鮮奶，今天的好心情值得一杯甜的。'],['😌','想放鬆一下','高山烏龍','花香清爽，慢慢喝，讓肩膀放下來。'],['😴','有點疲憊','黑糖珍珠鮮奶','黑糖的甜與珍珠的嚼勁，陪你撐過下午。'],['🥹','想被療癒','金萱鮮奶茶','天然乳香很溫柔，像有人輕輕說一句辛苦了。'],['🎯','想專心','檸檬紅茶','酸香清爽，讓腦袋重新整理一下。'],['🍃','平靜自在','抹茶鮮奶','抹茶的安靜香氣，配上柔和的鮮奶。'],['🌤️','心情輕盈','茉莉綠茶','茉莉花香乾淨清爽，剛好配好天氣。'],['✨','想嘗鮮','百香綠茶','酸甜百香加綠茶，給今天一點小驚喜。'],['🎁','犒賞自己','芋頭鮮奶','綿密芋泥配鮮奶，你今天值得一杯。'],['🧸','想懷舊','珍珠鮮奶茶','經典奶茶與珍珠，是熟悉的味道。']],f=$('qz');f.onchange=function(){var d=new FormData(f),k=d.get('m');if(k===null)return;var z=m[+k],hot=d.get('t')==='hot',p=P.filter(function(x){return x.n===z[2]})[0];$('res').innerHTML='<b>'+z[0]+' '+z[1]+'｜'+p.n+(hot?'（熱）':'')+'</b><p>'+z[3]+'</p><a class="btn b s" href="#custom" id="qgo">客製這一杯</a>';$('qgo').onclick=function(){st.i=p.i;st.ic=hot?4:2;sim()}}})();
+function promo(n){$('pk').textContent=n[1];$('pt').textContent=n[2];$('pb').textContent=n[3];var match=P.filter(function(p){return(n[2]+' '+n[3]).indexOf(p.n)>-1})[0];$('pgo').onclick=function(){if(match){st.i=match.i;sim()}$('dpromo').close()};$('dpromo').showModal()}
+$('newsl').innerHTML=N.map(function(n,k){return '<li><button data-n="'+k+'"><time>'+n[0]+'</time><b>'+n[1]+'</b><span>'+n[2]+'</span><i>›</i></button></li>'}).join('');$('newsl').onclick=function(e){var b=e.target.closest('[data-n]');if(b)promo(N[+b.dataset.n])};$('pgo').onclick=function(){$('dpromo').close()};
+(function(){var sel=$('city'),g=$('stg'),cs=['全部縣市'].concat(S.map(function(x){return x[0]}).filter(function(x,i,a){return a.indexOf(x)===i}));sel.innerHTML=cs.map(function(x){return '<option>'+x+'</option>'}).join('');function draw(){g.innerHTML=S.filter(function(x){return sel.value==='全部縣市'||x[0]===sel.value}).map(function(x){return '<div class="st"><h3>'+x[1]+'</h3><p>'+x[2]+'<br>營業時間 '+x[3]+'</p><span class="btn s o" aria-disabled="true">地圖尚未串接</span></div>'}).join('')}sel.onchange=draw;draw()})();
+sim();cartUI();</script>
+
+<script>
+/* Keep identical drink configurations together and make cart feedback consistent. */
+(function(){
+ function addCartLine(item){
+   var same=cart.find(function(x){return x.i===item.i&&x.s===item.s&&x.su===item.su&&x.ic===item.ic});
+   if(same){
+     if(same.qty>=30){toast('單一品項最多 30 杯');return}
+     same.qty=Math.min(30,(Number(same.qty)||1)+(Number(item.qty)||1));
+   }else{
+     cart.push({i:item.i,n:item.n,s:item.s,su:item.su,ic:item.ic,p:item.p,qty:Math.min(30,Math.max(1,Number(item.qty)||1))});
+   }
+   cartUI();saveCart();
+   var count=cart.reduce(function(n,x){return n+(Number(x.qty)||1)},0);
+   toast('已加入點單，目前共 '+count+' 杯');
+ }
+ document.addEventListener('click',function(e){
+   var quick=e.target.closest('[data-quick]');
+   if(!quick)return;
+   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+   var p=P[Number(quick.dataset.quick)];
+   if(!p)return;
+   addCartLine({i:p.i,n:p.n,s:'M',su:'半糖',ic:'少冰',p:p.m,qty:1});
+ },true);
+ $('add').onclick=function(){
+   var p=P[st.i];
+   addCartLine({i:p.i,n:p.n,s:st.size,su:SU[st.su],ic:IC[st.ic],p:st.size==='M'?p.m:p.l,qty:1});
+ };
+ function updateCartHeading(){
+   var count=cart.reduce(function(n,x){return n+(Number(x.qty)||1)},0);
+   var title=$('cart-title');
+   if(title)title.textContent='我的點單（'+count+' 杯）';
+ }
+ var oldCartUI=cartUI;
+ cartUI=function(){oldCartUI();updateCartHeading()};
+ updateCartHeading();
+})();
+</script>
+
+
+<style id="menu-layout-refinement">
+/* Menu refinement: preserve the original drink artwork and improve the browsing rhythm. */
+#menu .menu-tools{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:30px 0 20px}
+#menu .menu-search{display:flex;align-items:center;gap:12px;width:min(100%,420px);min-height:54px;padding:0 16px;border:1px solid var(--line);border-radius:5px;background:var(--card);color:var(--car)}
+#menu .menu-search span{font-size:1.35rem;line-height:1}
+#menu .menu-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:400 .95rem "Noto Sans TC",sans-serif}
+#menu .menu-search input::placeholder{color:var(--mute);opacity:.9}
+#menu .menu-search:focus-within{border-color:var(--car);box-shadow:0 0 0 3px rgba(140,98,57,.10)}
+#menu .menu-hint{font-size:.8rem;color:var(--mute);text-align:right}
+#menu .tabs{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 26px}
+#menu .tabs button{min-height:40px;padding:8px 18px;border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--ink);font:500 .9rem "Noto Sans TC",sans-serif;transition:background .2s,color .2s,border-color .2s}
+#menu .tabs button:hover{border-color:var(--pine)}
+#menu .tabs button[aria-pressed="true"]{border-color:var(--pine);background:var(--pine);color:var(--onp)}
+#menu .grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;align-items:stretch}
+#menu .pc{min-width:0;border-radius:7px;box-shadow:0 2px 10px rgba(30,57,42,.035);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+#menu .pc:hover{transform:translateY(-3px);border-color:rgba(30,57,42,.25);box-shadow:0 10px 22px rgba(30,57,42,.09)}
+#menu .pc::after{display:none}
+#menu .pc .im{flex:0 0 auto;aspect-ratio:5/4}
+#menu .pc .tx{padding:16px 16px 17px;gap:7px}
+#menu .pc h3{font-size:1.08rem;line-height:1.5}
+#menu .pc p{font-size:.84rem;line-height:1.65;min-height:2.75em}
+#menu .pc-foot{margin-top:auto;padding-top:7px;gap:11px}
+#menu .pc-price{font-size:.86rem;letter-spacing:.01em}
+#menu .pc-actions{gap:7px}
+#menu .pc-actions .btn{min-height:40px;padding:8px 6px;font-size:.82rem;white-space:nowrap}
+#menu .menu-empty{grid-column:1/-1;padding:36px 16px;text-align:center;color:var(--mute);border:1px dashed var(--line)}
+@media(max-width:1100px){#menu .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+@media(max-width:700px){#menu .menu-tools{align-items:stretch;flex-direction:column;gap:10px;margin:22px 0 16px}#menu .menu-search{width:100%;min-height:50px}#menu .menu-hint{text-align:left;font-size:.76rem}#menu .tabs{gap:7px;margin-bottom:18px}#menu .tabs button{padding:7px 14px;min-height:38px}}
+@media(max-width:480px){#menu .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#menu .pc .im{aspect-ratio:1/1}#menu .pc .tx{padding:11px 10px 12px;gap:5px}#menu .pc h3{font-size:.94rem}#menu .pc p{font-size:.76rem;min-height:3.2em}#menu .pc-price{font-size:.7rem;letter-spacing:-.025em}#menu .pc-actions{grid-template-columns:1fr;gap:6px}#menu .pc-actions .btn{min-height:36px;font-size:.78rem;padding:7px 5px}}
+@media(prefers-reduced-motion:reduce){#menu .pc,#menu .tabs button{transition:none}}
+</style>
+
+
+<style id="custom-cart-refinement">
+/* Customizer: clearer grouping, quieter preview and stronger selection feedback. */
+#custom{padding-top:clamp(58px,7vw,100px);padding-bottom:clamp(58px,7vw,100px)}
+#custom .simg{grid-template-columns:minmax(260px,390px) minmax(0,1fr);gap:clamp(28px,5vw,68px);align-items:start;margin-top:34px}
+#custom .pv{width:100%;max-width:390px;aspect-ratio:4/4.7;border-radius:8px;box-shadow:0 14px 36px rgba(30,57,42,.12)}
+#custom .simg>div:last-child{min-width:0;padding:4px 0}
+#custom .cg{margin:0 0 25px;padding:0 0 20px;border-bottom:1px solid var(--line)}
+#custom .cg legend{font-family:"Noto Serif TC",serif;font-size:1.04rem;letter-spacing:.04em;margin-bottom:12px}
+#custom .dr{gap:8px;padding:2px 2px 9px}
+#custom .dr button{padding:9px 15px;border-radius:4px;font-size:.88rem;transition:background .18s,border-color .18s,color .18s}
+#custom .dr button[aria-pressed="true"]{background:var(--pine);border-color:var(--pine);color:var(--onp)}
+#custom .chips{gap:9px}
+#custom .chips span{min-width:74px;text-align:center;padding:9px 17px;border-radius:4px;font-size:.9rem}
+#custom .chips input:checked+span{box-shadow:inset 0 0 0 1px var(--pine)}
+#custom .gauge{margin:2px 0 18px;gap:22px;color:var(--mute);font-size:.84rem}
+#custom .tip{padding:13px 16px;border-left-width:2px;border-radius:0 4px 4px 0;font-size:.86rem;line-height:1.65}
+#custom .tot{margin-top:22px;padding:17px 0 0;border-top:1px solid var(--line);gap:12px}
+#custom .tot b{font-size:2rem;min-width:100px}
+#custom .tot .btn{min-height:46px;padding:11px 22px}
+#custom #add{min-width:150px}
+#custom #opencart{min-width:130px}
+#custom button:focus-visible,#dcart button:focus-visible{outline:3px solid var(--but);outline-offset:3px}
+/* Cart dialog: keep the order total and primary action visible while items scroll. */
+#dcart{width:min(92vw,540px);max-height:90dvh;overflow:hidden}
+#dcart .dg{display:flex;flex-direction:column;max-height:90dvh;padding:28px 28px 22px}
+#dcart #cart-title{flex:none;margin:3px 42px 18px 0;padding-bottom:14px;border-bottom:1px solid var(--line)}
+#dcart #cl{min-height:70px;overflow-y:auto;overscroll-behavior:contain;padding-right:4px}
+#dcart .ci{align-items:center;gap:16px;padding:15px 2px}
+#dcart .ci-main b{display:block;font-size:.95rem;line-height:1.5}
+#dcart .ci small{margin-top:3px;font-size:.8rem}
+#dcart .qty-control{gap:10px;margin-top:9px}
+#dcart .qty-control button{width:30px;height:30px;border-radius:4px;font-size:1rem}
+#dcart .ci-price{min-width:74px;font-weight:700;color:var(--pine)}
+#dcart .ci button.remove{font-size:.78rem;font-weight:400;margin-top:5px}
+#dcart .tot{flex:none;justify-content:space-between;gap:12px;margin:14px 0 0;padding:16px 0 0;border-top:1px solid var(--line);background:var(--card)}
+#dcart .tot b{font-size:1.8rem}
+#dcart #send{min-height:46px;padding:10px 22px}
+#dcart #openGroup{flex:none;min-height:43px}
+#dcart .dg>p{flex:none}
+@media(max-width:820px){
+ #custom .simg{grid-template-columns:1fr;gap:26px;margin-top:24px}
+ #custom .pv{position:relative;top:auto;max-width:340px;aspect-ratio:4/3.8}
+ #custom .simg>div:last-child{padding:0}
+}
+@media(max-width:520px){
+ #custom{padding-top:54px;padding-bottom:58px}
+ #custom .pv{max-width:100%;aspect-ratio:1/1;border-radius:6px}
+ #custom .cg{margin-bottom:19px;padding-bottom:16px}
+ #custom .cg legend{font-size:1rem}
+ #custom .dr button{font-size:.82rem;padding:8px 12px}
+ #custom .chips span{min-width:68px;padding:8px 13px;font-size:.84rem}
+ #custom .tot{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+ #custom .tot b{grid-column:1/-1;font-size:1.85rem}
+ #custom .tot .btn{width:100%;min-width:0;padding:10px 8px;font-size:.86rem}
+ #dcart{width:calc(100vw - 24px);max-height:88dvh;border-radius:12px}
+ #dcart .dg{max-height:88dvh;padding:24px 18px 18px}
+ #dcart .ci{gap:8px}
+ #dcart .ci-price{min-width:62px;font-size:.88rem}
+ #dcart .tot b{font-size:1.55rem}
+ #dcart #send{padding:9px 13px;font-size:.86rem}
+}
+@media(prefers-reduced-motion:reduce){#custom .dr button,#custom .chips span{transition:none}}
+</style>
+
+
+<style id="brand-content-refinement">
+/* Brand story: give the editorial content more room and reduce decorative weight. */
+#about{padding-top:clamp(72px,9vw,124px);padding-bottom:clamp(62px,8vw,108px)}
+#about .about{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(36px,6vw,88px);align-items:center}
+#about .about blockquote{font-size:clamp(1.7rem,3.1vw,2.55rem);line-height:1.75;letter-spacing:.035em}
+#about .pr3{gap:clamp(12px,2vw,24px);margin-top:clamp(26px,4vw,42px)}
+#about .pr3 div{border-top:1px solid var(--car);padding-top:12px}
+#about .pr3 b{font-size:1.35rem}
+#about .pr3 h3{font-size:.98rem;margin-top:5px}
+#about .pr3 p{font-size:.82rem;line-height:1.7}
+#about .ph2{height:min(58vw,500px)}
+#about .ph2 .im{border-radius:5px;box-shadow:0 12px 30px rgba(30,57,42,.12)}
+#about .ph2 .b{border:5px solid var(--mist)}
+#about .band{margin-top:clamp(34px,5vw,64px);border-radius:5px}
+/* Store locator: make cards calmer and improve scanability of location details. */
+#stores{padding-top:clamp(62px,8vw,104px);padding-bottom:clamp(62px,8vw,104px)}
+#stores .flt{gap:12px;margin:26px 0 24px;align-items:center}
+#stores .flt label{font-size:.86rem;color:var(--mute)}
+#stores .flt select{min-width:150px;min-height:42px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink);padding:8px 34px 8px 12px}
+#stores .stg{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#stores .st{padding:22px 20px;border-radius:5px;box-shadow:none;transition:border-color .2s,background .2s}
+#stores .st:hover{transform:none;border-color:rgba(30,57,42,.35);background:var(--mist)}
+#stores .st h3{font-family:"Noto Serif TC",serif;font-size:1.12rem;letter-spacing:.03em}
+#stores .st p{line-height:1.7;font-size:.84rem;margin:8px 0 14px}
+#stores .st .btn{min-height:38px;padding:8px 13px;font-size:.82rem}
+/* News: align date, label and title without oversized pill decorations. */
+#news{padding-top:clamp(62px,8vw,104px);padding-bottom:clamp(62px,8vw,104px)}
+#news .news{max-width:940px;margin-top:22px}
+#news .news li button{grid-template-columns:110px 74px minmax(0,1fr) 18px;gap:18px;padding:21px 4px}
+#news .news time{font-variant-numeric:tabular-nums;font-size:.84rem}
+#news .news b{border-radius:3px;padding:4px 7px;font-weight:500}
+#news .news span{font-size:.98rem;line-height:1.55;transition:color .2s}
+#news .news li button i{font-style:normal;color:var(--car);font-size:1.1rem}
+/* FAQ: larger touch targets and a restrained open state. */
+#faq{padding-top:clamp(62px,8vw,104px);padding-bottom:clamp(70px,9vw,116px)}
+#faq details{max-width:940px;padding:19px 4px;border-bottom:1px solid var(--line)}
+#faq summary{position:relative;list-style:none;padding:2px 42px 2px 0;font-size:.98rem;line-height:1.6}
+#faq summary::-webkit-details-marker{display:none}
+#faq summary::after{content:"＋";position:absolute;right:4px;top:0;color:var(--car);font-size:1.1rem;font-weight:400;transition:transform .2s}
+#faq details[open] summary::after{content:"－"}
+#faq details p{max-width:760px;margin:12px 42px 3px 0;font-size:.9rem;line-height:1.8}
+/* Footer: improve hierarchy while retaining existing links and brand colors. */
+footer{padding:clamp(44px,6vw,70px) 5vw 28px}
+footer .fg{grid-template-columns:minmax(220px,1.8fr) repeat(3,minmax(110px,1fr));gap:clamp(18px,3vw,40px)}
+footer .fg>div:first-child p{max-width:290px;color:rgba(250,248,245,.76);font-size:.88rem;line-height:1.8}
+footer h4{font-size:.9rem;letter-spacing:.08em;margin-bottom:13px}
+footer a{font-size:.84rem;line-height:1.8;opacity:.78;transition:opacity .2s}
+footer a:hover{opacity:1;text-decoration:none}
+footer small{max-width:1180px;margin:30px auto 0;padding-top:18px;border-top:1px solid rgba(250,248,245,.16);font-size:.72rem;line-height:1.7}
+@media(max-width:900px){
+ #stores .stg{grid-template-columns:repeat(2,minmax(0,1fr))}
+ footer .fg{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+ #about{padding-top:58px;padding-bottom:54px}
+ #about .about{grid-template-columns:1fr;gap:28px}
+ #about .about blockquote{font-size:clamp(1.55rem,6vw,2rem)}
+ #about .pr3{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:25px}
+ #about .pr3 h3{font-size:.88rem}
+ #about .pr3 p{font-size:.76rem}
+ #about .ph2{height:76vw;max-height:420px}
+ #about .band{height:180px;margin-top:28px}
+ #stores .flt{align-items:stretch}
+ #stores .flt select{flex:1;min-width:0}
+ #stores .flt .btn{flex:1;min-width:0;text-align:center}
+ #stores .stg{grid-template-columns:1fr}
+ #news .news li button{grid-template-columns:86px 66px minmax(0,1fr) 14px;gap:9px;padding:16px 0}
+ #news .news time{font-size:.76rem}
+ #news .news span{font-size:.88rem}
+ #faq details{padding:17px 2px}
+ footer .fg{gap:22px 18px}
+}
+@media(max-width:420px){
+ #about .pr3{grid-template-columns:1fr;gap:14px}
+ #about .pr3 div{display:grid;grid-template-columns:34px 1fr;column-gap:8px;align-items:baseline}
+ #about .pr3 b{grid-row:span 2;font-size:1.2rem}
+ #about .pr3 h3{margin:0}
+ #about .pr3 p{margin:2px 0 0}
+ #news .news li button{grid-template-columns:1fr auto;gap:5px 10px}
+ #news .news time{grid-column:1}
+ #news .news b{grid-column:2;grid-row:1}
+ #news .news span{grid-column:1/-1;grid-row:2}
+ #news .news li button i{display:none}
+ footer .fg{grid-template-columns:1fr 1fr}
+ footer .fg>div:first-child{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){#about .ph2 .im,#stores .st,#faq summary::after,footer a{transition:none}}
+</style>
+
+
+<style id="content-integrity-refinement">
+#stores .store-disclaimer,#faq .faq-disclaimer{margin:12px 0 18px;color:var(--mute);font-size:.82rem;line-height:1.7}
+#stores .flt [aria-disabled="true"]{display:inline-flex;align-items:center;justify-content:center;opacity:.68;cursor:not-allowed;pointer-events:none}
+#stores .st [aria-disabled="true"]{display:inline-flex;align-items:center;justify-content:center;opacity:.68;cursor:not-allowed}
+#faq .faq-disclaimer{max-width:940px;margin:10px 0 18px;padding:10px 13px;border-left:2px solid var(--car);background:var(--soft)}
+@media(max-width:700px){#stores .flt [aria-disabled="true"]{min-height:40px;padding:8px 10px;font-size:.78rem}#stores .store-disclaimer,#faq .faq-disclaimer{font-size:.78rem}}
+@media(max-width:650px){#dgroup .group-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 10px}#dgroup .group-row label:first-child{grid-column:1/-1}#dgroup .group-row label{min-width:0}#dgroup .group-row .qty-input{max-width:none;width:100%}#dgroup .group-row button{grid-column:2;justify-self:end;min-height:36px;padding:6px 4px}#dgroup .person-head input{width:min(62%,230px);min-width:0}}
+</style>
+
+</body>
+</html>
++x.total+'；未送出')};
+(function(){var slides=[].slice.call(document.querySelectorAll('.sl')),dots=$('dots'),i=0,timer,car=document.querySelector('.car'),paused=false;function stop(){clearInterval(timer);timer=null}function start(){stop();if(!rm&&!paused&&!document.hidden)timer=setInterval(function(){go(i+1)},6500)}slides.forEach(function(_,k){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','切換至第 '+(k+1)+' 張');b.onclick=function(){go(k)};dots.appendChild(b)});function go(k){i=(k+slides.length)%slides.length;slides.forEach(function(x,j){x.classList.toggle('on',j===i)});[].forEach.call(dots.children,function(x,j){x.setAttribute('aria-current',j===i?'true':'false')});$('cnt').textContent='0'+(i+1)+' / 0'+slides.length;start()}$('pv').onclick=function(){go(i-1)};$('nx').onclick=function(){go(i+1)};car.addEventListener('mouseenter',function(){paused=true;stop()});car.addEventListener('mouseleave',function(){paused=false;start()});car.addEventListener('focusin',function(){paused=true;stop()});car.addEventListener('focusout',function(e){if(!car.contains(e.relatedTarget)){paused=false;start()}});car.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){e.preventDefault();go(i-1)}else if(e.key==='ArrowRight'){e.preventDefault();go(i+1)}});document.addEventListener('visibilitychange',function(){if(document.hidden)stop();else start()});go(0)})();
+(function(){var rv=[].slice.call(document.querySelectorAll('.rv'));if(rm||!('IntersectionObserver'in window))rv.forEach(function(x){x.classList.add('in')});else{var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})});rv.forEach(function(x){io.observe(x)})}})();
+(function(){var m=[['😄','開心想慶祝','草莓鮮奶','粉嫩的草莓配鮮奶，今天的好心情值得一杯甜的。'],['😌','想放鬆一下','高山烏龍','花香清爽，慢慢喝，讓肩膀放下來。'],['😴','有點疲憊','黑糖珍珠鮮奶','黑糖的甜與珍珠的嚼勁，陪你撐過下午。'],['🥹','想被療癒','金萱鮮奶茶','天然乳香很溫柔，像有人輕輕說一句辛苦了。'],['🎯','想專心','檸檬紅茶','酸香清爽，讓腦袋重新整理一下。'],['🍃','平靜自在','抹茶鮮奶','抹茶的安靜香氣，配上柔和的鮮奶。'],['🌤️','心情輕盈','茉莉綠茶','茉莉花香乾淨清爽，剛好配好天氣。'],['✨','想嘗鮮','百香綠茶','酸甜百香加綠茶，給今天一點小驚喜。'],['🎁','犒賞自己','芋頭鮮奶','綿密芋泥配鮮奶，你今天值得一杯。'],['🧸','想懷舊','珍珠鮮奶茶','經典奶茶與珍珠，是熟悉的味道。']],f=$('qz');f.onchange=function(){var d=new FormData(f),k=d.get('m');if(k===null)return;var z=m[+k],hot=d.get('t')==='hot',p=P.filter(function(x){return x.n===z[2]})[0];$('res').innerHTML='<b>'+z[0]+' '+z[1]+'｜'+p.n+(hot?'（熱）':'')+'</b><p>'+z[3]+'</p><a class="btn b s" href="#custom" id="qgo">客製這一杯</a>';$('qgo').onclick=function(){st.i=p.i;st.ic=hot?4:2;sim()}}})();
+function promo(n){$('pk').textContent=n[1];$('pt').textContent=n[2];$('pb').textContent=n[3];var match=P.filter(function(p){return(n[2]+' '+n[3]).indexOf(p.n)>-1})[0];$('pgo').onclick=function(){if(match){st.i=match.i;sim()}$('dpromo').close()};$('dpromo').showModal()}
+$('newsl').innerHTML=N.map(function(n,k){return '<li><button data-n="'+k+'"><time>'+n[0]+'</time><b>'+n[1]+'</b><span>'+n[2]+'</span><i>›</i></button></li>'}).join('');$('newsl').onclick=function(e){var b=e.target.closest('[data-n]');if(b)promo(N[+b.dataset.n])};$('pgo').onclick=function(){$('dpromo').close()};
+(function(){var sel=$('city'),g=$('stg'),cs=['全部縣市'].concat(S.map(function(x){return x[0]}).filter(function(x,i,a){return a.indexOf(x)===i}));sel.innerHTML=cs.map(function(x){return '<option>'+x+'</option>'}).join('');function draw(){g.innerHTML=S.filter(function(x){return sel.value==='全部縣市'||x[0]===sel.value}).map(function(x){return '<div class="st"><h3>'+x[1]+'</h3><p>'+x[2]+'<br>營業時間 '+x[3]+'</p><span class="btn s o" aria-disabled="true">地圖尚未串接</span></div>'}).join('')}sel.onchange=draw;draw()})();
+sim();cartUI();</script>
+
+<script>
+/* Keep identical drink configurations together and make cart feedback consistent. */
+(function(){
+ function addCartLine(item){
+   var same=cart.find(function(x){return x.i===item.i&&x.s===item.s&&x.su===item.su&&x.ic===item.ic});
+   if(same){
+     if(same.qty>=30){toast('單一品項最多 30 杯');return}
+     same.qty=Math.min(30,(Number(same.qty)||1)+(Number(item.qty)||1));
+   }else{
+     cart.push({i:item.i,n:item.n,s:item.s,su:item.su,ic:item.ic,p:item.p,qty:Math.min(30,Math.max(1,Number(item.qty)||1))});
+   }
+   cartUI();saveCart();
+   var count=cart.reduce(function(n,x){return n+(Number(x.qty)||1)},0);
+   toast('已加入點單，目前共 '+count+' 杯');
+ }
+ document.addEventListener('click',function(e){
+   var quick=e.target.closest('[data-quick]');
+   if(!quick)return;
+   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+   var p=P[Number(quick.dataset.quick)];
+   if(!p)return;
+   addCartLine({i:p.i,n:p.n,s:'M',su:'半糖',ic:'少冰',p:p.m,qty:1});
+ },true);
+ $('add').onclick=function(){
+   var p=P[st.i];
+   addCartLine({i:p.i,n:p.n,s:st.size,su:SU[st.su],ic:IC[st.ic],p:st.size==='M'?p.m:p.l,qty:1});
+ };
+ function updateCartHeading(){
+   var count=cart.reduce(function(n,x){return n+(Number(x.qty)||1)},0);
+   var title=$('cart-title');
+   if(title)title.textContent='我的點單（'+count+' 杯）';
+ }
+ var oldCartUI=cartUI;
+ cartUI=function(){oldCartUI();updateCartHeading()};
+ updateCartHeading();
+})();
+</script>
+
+
+<style id="menu-layout-refinement">
+/* Menu refinement: preserve the original drink artwork and improve the browsing rhythm. */
+#menu .menu-tools{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:30px 0 20px}
+#menu .menu-search{display:flex;align-items:center;gap:12px;width:min(100%,420px);min-height:54px;padding:0 16px;border:1px solid var(--line);border-radius:5px;background:var(--card);color:var(--car)}
+#menu .menu-search span{font-size:1.35rem;line-height:1}
+#menu .menu-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:400 .95rem "Noto Sans TC",sans-serif}
+#menu .menu-search input::placeholder{color:var(--mute);opacity:.9}
+#menu .menu-search:focus-within{border-color:var(--car);box-shadow:0 0 0 3px rgba(140,98,57,.10)}
+#menu .menu-hint{font-size:.8rem;color:var(--mute);text-align:right}
+#menu .tabs{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 26px}
+#menu .tabs button{min-height:40px;padding:8px 18px;border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--ink);font:500 .9rem "Noto Sans TC",sans-serif;transition:background .2s,color .2s,border-color .2s}
+#menu .tabs button:hover{border-color:var(--pine)}
+#menu .tabs button[aria-pressed="true"]{border-color:var(--pine);background:var(--pine);color:var(--onp)}
+#menu .grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;align-items:stretch}
+#menu .pc{min-width:0;border-radius:7px;box-shadow:0 2px 10px rgba(30,57,42,.035);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+#menu .pc:hover{transform:translateY(-3px);border-color:rgba(30,57,42,.25);box-shadow:0 10px 22px rgba(30,57,42,.09)}
+#menu .pc::after{display:none}
+#menu .pc .im{flex:0 0 auto;aspect-ratio:5/4}
+#menu .pc .tx{padding:16px 16px 17px;gap:7px}
+#menu .pc h3{font-size:1.08rem;line-height:1.5}
+#menu .pc p{font-size:.84rem;line-height:1.65;min-height:2.75em}
+#menu .pc-foot{margin-top:auto;padding-top:7px;gap:11px}
+#menu .pc-price{font-size:.86rem;letter-spacing:.01em}
+#menu .pc-actions{gap:7px}
+#menu .pc-actions .btn{min-height:40px;padding:8px 6px;font-size:.82rem;white-space:nowrap}
+#menu .menu-empty{grid-column:1/-1;padding:36px 16px;text-align:center;color:var(--mute);border:1px dashed var(--line)}
+@media(max-width:1100px){#menu .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+@media(max-width:700px){#menu .menu-tools{align-items:stretch;flex-direction:column;gap:10px;margin:22px 0 16px}#menu .menu-search{width:100%;min-height:50px}#menu .menu-hint{text-align:left;font-size:.76rem}#menu .tabs{gap:7px;margin-bottom:18px}#menu .tabs button{padding:7px 14px;min-height:38px}}
+@media(max-width:480px){#menu .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#menu .pc .im{aspect-ratio:1/1}#menu .pc .tx{padding:11px 10px 12px;gap:5px}#menu .pc h3{font-size:.94rem}#menu .pc p{font-size:.76rem;min-height:3.2em}#menu .pc-price{font-size:.7rem;letter-spacing:-.025em}#menu .pc-actions{grid-template-columns:1fr;gap:6px}#menu .pc-actions .btn{min-height:36px;font-size:.78rem;padding:7px 5px}}
+@media(prefers-reduced-motion:reduce){#menu .pc,#menu .tabs button{transition:none}}
+</style>
+
+
+<style id="custom-cart-refinement">
+/* Customizer: clearer grouping, quieter preview and stronger selection feedback. */
+#custom{padding-top:clamp(58px,7vw,100px);padding-bottom:clamp(58px,7vw,100px)}
+#custom .simg{grid-template-columns:minmax(260px,390px) minmax(0,1fr);gap:clamp(28px,5vw,68px);align-items:start;margin-top:34px}
+#custom .pv{width:100%;max-width:390px;aspect-ratio:4/4.7;border-radius:8px;box-shadow:0 14px 36px rgba(30,57,42,.12)}
+#custom .simg>div:last-child{min-width:0;padding:4px 0}
+#custom .cg{margin:0 0 25px;padding:0 0 20px;border-bottom:1px solid var(--line)}
+#custom .cg legend{font-family:"Noto Serif TC",serif;font-size:1.04rem;letter-spacing:.04em;margin-bottom:12px}
+#custom .dr{gap:8px;padding:2px 2px 9px}
+#custom .dr button{padding:9px 15px;border-radius:4px;font-size:.88rem;transition:background .18s,border-color .18s,color .18s}
+#custom .dr button[aria-pressed="true"]{background:var(--pine);border-color:var(--pine);color:var(--onp)}
+#custom .chips{gap:9px}
+#custom .chips span{min-width:74px;text-align:center;padding:9px 17px;border-radius:4px;font-size:.9rem}
+#custom .chips input:checked+span{box-shadow:inset 0 0 0 1px var(--pine)}
+#custom .gauge{margin:2px 0 18px;gap:22px;color:var(--mute);font-size:.84rem}
+#custom .tip{padding:13px 16px;border-left-width:2px;border-radius:0 4px 4px 0;font-size:.86rem;line-height:1.65}
+#custom .tot{margin-top:22px;padding:17px 0 0;border-top:1px solid var(--line);gap:12px}
+#custom .tot b{font-size:2rem;min-width:100px}
+#custom .tot .btn{min-height:46px;padding:11px 22px}
+#custom #add{min-width:150px}
+#custom #opencart{min-width:130px}
+#custom button:focus-visible,#dcart button:focus-visible{outline:3px solid var(--but);outline-offset:3px}
+/* Cart dialog: keep the order total and primary action visible while items scroll. */
+#dcart{width:min(92vw,540px);max-height:90dvh;overflow:hidden}
+#dcart .dg{display:flex;flex-direction:column;max-height:90dvh;padding:28px 28px 22px}
+#dcart #cart-title{flex:none;margin:3px 42px 18px 0;padding-bottom:14px;border-bottom:1px solid var(--line)}
+#dcart #cl{min-height:70px;overflow-y:auto;overscroll-behavior:contain;padding-right:4px}
+#dcart .ci{align-items:center;gap:16px;padding:15px 2px}
+#dcart .ci-main b{display:block;font-size:.95rem;line-height:1.5}
+#dcart .ci small{margin-top:3px;font-size:.8rem}
+#dcart .qty-control{gap:10px;margin-top:9px}
+#dcart .qty-control button{width:30px;height:30px;border-radius:4px;font-size:1rem}
+#dcart .ci-price{min-width:74px;font-weight:700;color:var(--pine)}
+#dcart .ci button.remove{font-size:.78rem;font-weight:400;margin-top:5px}
+#dcart .tot{flex:none;justify-content:space-between;gap:12px;margin:14px 0 0;padding:16px 0 0;border-top:1px solid var(--line);background:var(--card)}
+#dcart .tot b{font-size:1.8rem}
+#dcart #send{min-height:46px;padding:10px 22px}
+#dcart #openGroup{flex:none;min-height:43px}
+#dcart .dg>p{flex:none}
+@media(max-width:820px){
+ #custom .simg{grid-template-columns:1fr;gap:26px;margin-top:24px}
+ #custom .pv{position:relative;top:auto;max-width:340px;aspect-ratio:4/3.8}
+ #custom .simg>div:last-child{padding:0}
+}
+@media(max-width:520px){
+ #custom{padding-top:54px;padding-bottom:58px}
+ #custom .pv{max-width:100%;aspect-ratio:1/1;border-radius:6px}
+ #custom .cg{margin-bottom:19px;padding-bottom:16px}
+ #custom .cg legend{font-size:1rem}
+ #custom .dr button{font-size:.82rem;padding:8px 12px}
+ #custom .chips span{min-width:68px;padding:8px 13px;font-size:.84rem}
+ #custom .tot{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+ #custom .tot b{grid-column:1/-1;font-size:1.85rem}
+ #custom .tot .btn{width:100%;min-width:0;padding:10px 8px;font-size:.86rem}
+ #dcart{width:calc(100vw - 24px);max-height:88dvh;border-radius:12px}
+ #dcart .dg{max-height:88dvh;padding:24px 18px 18px}
+ #dcart .ci{gap:8px}
+ #dcart .ci-price{min-width:62px;font-size:.88rem}
+ #dcart .tot b{font-size:1.55rem}
+ #dcart #send{padding:9px 13px;font-size:.86rem}
+}
+@media(prefers-reduced-motion:reduce){#custom .dr button,#custom .chips span{transition:none}}
+</style>
+
+
+<style id="brand-content-refinement">
+/* Brand story: give the editorial content more room and reduce decorative weight. */
+#about{padding-top:clamp(72px,9vw,124px);padding-bottom:clamp(62px,8vw,108px)}
+#about .about{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(36px,6vw,88px);align-items:center}
+#about .about blockquote{font-size:clamp(1.7rem,3.1vw,2.55rem);line-height:1.75;letter-spacing:.035em}
+#about .pr3{gap:clamp(12px,2vw,24px);margin-top:clamp(26px,4vw,42px)}
+#about .pr3 div{border-top:1px solid var(--car);padding-top:12px}
+#about .pr3 b{font-size:1.35rem}
+#about .pr3 h3{font-size:.98rem;margin-top:5px}
+#about .pr3 p{font-size:.82rem;line-height:1.7}
+#about .ph2{height:min(58vw,500px)}
+#about .ph2 .im{border-radius:5px;box-shadow:0 12px 30px rgba(30,57,42,.12)}
+#about .ph2 .b{border:5px solid var(--mist)}
+#about .band{margin-top:clamp(34px,5vw,64px);border-radius:5px}
+/* Store locator: make cards calmer and improve scanability of location details. */
+#stores{padding-top:clamp(62px,8vw,104px);padding-bottom:clamp(62px,8vw,104px)}
+#stores .flt{gap:12px;margin:26px 0 24px;align-items:center}
+#stores .flt label{font-size:.86rem;color:var(--mute)}
+#stores .flt select{min-width:150px;min-height:42px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink);padding:8px 34px 8px 12px}
+#stores .stg{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#stores .st{padding:22px 20px;border-radius:5px;box-shadow:none;transition:border-color .2s,background .2s}
+#stores .st:hover{transform:none;border-color:rgba(30,57,42,.35);background:var(--mist)}
+#stores .st h3{font-family:"Noto Serif TC",serif;font-size:1.12rem;letter-spacing:.03em}
+#stores .st p{line-height:1.7;font-size:.84rem;margin:8px 0 14px}
+#stores .st .btn{min-height:38px;padding:8px 13px;font-size:.82rem}
+/* News: align date, label and title without oversized pill decorations. */
+#news{padding-top:clamp(62px,8vw,104px);padding-bottom:clamp(62px,8vw,104px)}
+#news .news{max-width:940px;margin-top:22px}
+#news .news li button{grid-template-columns:110px 74px minmax(0,1fr) 18px;gap:18px;padding:21px 4px}
+#news .news time{font-variant-numeric:tabular-nums;font-size:.84rem}
+#news .news b{border-radius:3px;padding:4px 7px;font-weight:500}
+#news .news span{font-size:.98rem;line-height:1.55;transition:color .2s}
+#news .news li button i{font-style:normal;color:var(--car);font-size:1.1rem}
+/* FAQ: larger touch targets and a restrained open state. */
+#faq{padding-top:clamp(62px,8vw,104px);padding-bottom:clamp(70px,9vw,116px)}
+#faq details{max-width:940px;padding:19px 4px;border-bottom:1px solid var(--line)}
+#faq summary{position:relative;list-style:none;padding:2px 42px 2px 0;font-size:.98rem;line-height:1.6}
+#faq summary::-webkit-details-marker{display:none}
+#faq summary::after{content:"＋";position:absolute;right:4px;top:0;color:var(--car);font-size:1.1rem;font-weight:400;transition:transform .2s}
+#faq details[open] summary::after{content:"－"}
+#faq details p{max-width:760px;margin:12px 42px 3px 0;font-size:.9rem;line-height:1.8}
+/* Footer: improve hierarchy while retaining existing links and brand colors. */
+footer{padding:clamp(44px,6vw,70px) 5vw 28px}
+footer .fg{grid-template-columns:minmax(220px,1.8fr) repeat(3,minmax(110px,1fr));gap:clamp(18px,3vw,40px)}
+footer .fg>div:first-child p{max-width:290px;color:rgba(250,248,245,.76);font-size:.88rem;line-height:1.8}
+footer h4{font-size:.9rem;letter-spacing:.08em;margin-bottom:13px}
+footer a{font-size:.84rem;line-height:1.8;opacity:.78;transition:opacity .2s}
+footer a:hover{opacity:1;text-decoration:none}
+footer small{max-width:1180px;margin:30px auto 0;padding-top:18px;border-top:1px solid rgba(250,248,245,.16);font-size:.72rem;line-height:1.7}
+@media(max-width:900px){
+ #stores .stg{grid-template-columns:repeat(2,minmax(0,1fr))}
+ footer .fg{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+ #about{padding-top:58px;padding-bottom:54px}
+ #about .about{grid-template-columns:1fr;gap:28px}
+ #about .about blockquote{font-size:clamp(1.55rem,6vw,2rem)}
+ #about .pr3{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:25px}
+ #about .pr3 h3{font-size:.88rem}
+ #about .pr3 p{font-size:.76rem}
+ #about .ph2{height:76vw;max-height:420px}
+ #about .band{height:180px;margin-top:28px}
+ #stores .flt{align-items:stretch}
+ #stores .flt select{flex:1;min-width:0}
+ #stores .flt .btn{flex:1;min-width:0;text-align:center}
+ #stores .stg{grid-template-columns:1fr}
+ #news .news li button{grid-template-columns:86px 66px minmax(0,1fr) 14px;gap:9px;padding:16px 0}
+ #news .news time{font-size:.76rem}
+ #news .news span{font-size:.88rem}
+ #faq details{padding:17px 2px}
+ footer .fg{gap:22px 18px}
+}
+@media(max-width:420px){
+ #about .pr3{grid-template-columns:1fr;gap:14px}
+ #about .pr3 div{display:grid;grid-template-columns:34px 1fr;column-gap:8px;align-items:baseline}
+ #about .pr3 b{grid-row:span 2;font-size:1.2rem}
+ #about .pr3 h3{margin:0}
+ #about .pr3 p{margin:2px 0 0}
+ #news .news li button{grid-template-columns:1fr auto;gap:5px 10px}
+ #news .news time{grid-column:1}
+ #news .news b{grid-column:2;grid-row:1}
+ #news .news span{grid-column:1/-1;grid-row:2}
+ #news .news li button i{display:none}
+ footer .fg{grid-template-columns:1fr 1fr}
+ footer .fg>div:first-child{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){#about .ph2 .im,#stores .st,#faq summary::after,footer a{transition:none}}
+</style>
+
+
+<style id="content-integrity-refinement">
+#stores .store-disclaimer,#faq .faq-disclaimer{margin:12px 0 18px;color:var(--mute);font-size:.82rem;line-height:1.7}
+#stores .flt [aria-disabled="true"]{display:inline-flex;align-items:center;justify-content:center;opacity:.68;cursor:not-allowed;pointer-events:none}
+#stores .st [aria-disabled="true"]{display:inline-flex;align-items:center;justify-content:center;opacity:.68;cursor:not-allowed}
+#faq .faq-disclaimer{max-width:940px;margin:10px 0 18px;padding:10px 13px;border-left:2px solid var(--car);background:var(--soft)}
+@media(max-width:700px){#stores .flt [aria-disabled="true"]{min-height:40px;padding:8px 10px;font-size:.78rem}#stores .store-disclaimer,#faq .faq-disclaimer{font-size:.78rem}}
+</style>
+
+</body>
+</html>
++x.total+'；未送出')};
+/* Native dialog handles Escape; clicking the backdrop closes the active dialog. */
+document.querySelectorAll('dialog').forEach(function(d){d.addEventListener('click',function(e){if(e.target===d)d.close()})});
+(function(){var slides=[].slice.call(document.querySelectorAll('.sl')),dots=$('dots'),i=0,timer,car=document.querySelector('.car'),paused=false;function stop(){clearInterval(timer);timer=null}function start(){stop();if(!rm&&!paused&&!document.hidden)timer=setInterval(function(){go(i+1)},6500)}slides.forEach(function(_,k){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','切換至第 '+(k+1)+' 張');b.onclick=function(){go(k)};dots.appendChild(b)});function go(k){i=(k+slides.length)%slides.length;slides.forEach(function(x,j){x.classList.toggle('on',j===i)});[].forEach.call(dots.children,function(x,j){x.setAttribute('aria-current',j===i?'true':'false')});$('cnt').textContent='0'+(i+1)+' / 0'+slides.length;start()}$('pv').onclick=function(){go(i-1)};$('nx').onclick=function(){go(i+1)};car.addEventListener('mouseenter',function(){paused=true;stop()});car.addEventListener('mouseleave',function(){paused=false;start()});car.addEventListener('focusin',function(){paused=true;stop()});car.addEventListener('focusout',function(e){if(!car.contains(e.relatedTarget)){paused=false;start()}});car.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){e.preventDefault();go(i-1)}else if(e.key==='ArrowRight'){e.preventDefault();go(i+1)}});document.addEventListener('visibilitychange',function(){if(document.hidden)stop();else start()});go(0)})();
+(function(){var rv=[].slice.call(document.querySelectorAll('.rv'));if(rm||!('IntersectionObserver'in window))rv.forEach(function(x){x.classList.add('in')});else{var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})});rv.forEach(function(x){io.observe(x)})}})();
+(function(){var m=[['😄','開心想慶祝','草莓鮮奶','粉嫩的草莓配鮮奶，今天的好心情值得一杯甜的。'],['😌','想放鬆一下','高山烏龍','花香清爽，慢慢喝，讓肩膀放下來。'],['😴','有點疲憊','黑糖珍珠鮮奶','黑糖的甜與珍珠的嚼勁，陪你撐過下午。'],['🥹','想被療癒','金萱鮮奶茶','天然乳香很溫柔，像有人輕輕說一句辛苦了。'],['🎯','想專心','檸檬紅茶','酸香清爽，讓腦袋重新整理一下。'],['🍃','平靜自在','抹茶鮮奶','抹茶的安靜香氣，配上柔和的鮮奶。'],['🌤️','心情輕盈','茉莉綠茶','茉莉花香乾淨清爽，剛好配好天氣。'],['✨','想嘗鮮','百香綠茶','酸甜百香加綠茶，給今天一點小驚喜。'],['🎁','犒賞自己','芋頭鮮奶','綿密芋泥配鮮奶，你今天值得一杯。'],['🧸','想懷舊','珍珠鮮奶茶','經典奶茶與珍珠，是熟悉的味道。']],f=$('qz');f.onchange=function(){var d=new FormData(f),k=d.get('m');if(k===null)return;var z=m[+k],hot=d.get('t')==='hot',p=P.filter(function(x){return x.n===z[2]})[0];$('res').innerHTML='<b>'+z[0]+' '+z[1]+'｜'+p.n+(hot?'（熱）':'')+'</b><p>'+z[3]+'</p><a class="btn b s" href="#custom" id="qgo">客製這一杯</a>';$('qgo').onclick=function(){st.i=p.i;st.ic=hot?4:2;sim()}}})();
+function promo(n){$('pk').textContent=n[1];$('pt').textContent=n[2];$('pb').textContent=n[3];var match=P.filter(function(p){return(n[2]+' '+n[3]).indexOf(p.n)>-1})[0];$('pgo').onclick=function(){if(match){st.i=match.i;sim()}$('dpromo').close()};$('dpromo').showModal()}
+$('newsl').innerHTML=N.map(function(n,k){return '<li><button data-n="'+k+'"><time>'+n[0]+'</time><b>'+n[1]+'</b><span>'+n[2]+'</span><i>›</i></button></li>'}).join('');$('newsl').onclick=function(e){var b=e.target.closest('[data-n]');if(b)promo(N[+b.dataset.n])};$('pgo').onclick=function(){$('dpromo').close()};
+(function(){var sel=$('city'),g=$('stg'),cs=['全部縣市'].concat(S.map(function(x){return x[0]}).filter(function(x,i,a){return a.indexOf(x)===i}));sel.innerHTML=cs.map(function(x){return '<option>'+x+'</option>'}).join('');function draw(){g.innerHTML=S.filter(function(x){return sel.value==='全部縣市'||x[0]===sel.value}).map(function(x){return '<div class="st"><h3>'+x[1]+'</h3><p>'+x[2]+'<br>營業時間 '+x[3]+'</p><span class="btn s o" aria-disabled="true">地圖尚未串接</span></div>'}).join('')}sel.onchange=draw;draw()})();
+sim();cartUI();</script>
+
+<script>
+/* Keep identical drink configurations together and make cart feedback consistent. */
+(function(){
+ function addCartLine(item){
+   var same=cart.find(function(x){return x.i===item.i&&x.s===item.s&&x.su===item.su&&x.ic===item.ic});
+   if(same){
+     if(same.qty>=30){toast('單一品項最多 30 杯');return}
+     same.qty=Math.min(30,(Number(same.qty)||1)+(Number(item.qty)||1));
+   }else{
+     cart.push({i:item.i,n:item.n,s:item.s,su:item.su,ic:item.ic,p:item.p,qty:Math.min(30,Math.max(1,Number(item.qty)||1))});
+   }
+   cartUI();saveCart();
+   var count=cart.reduce(function(n,x){return n+(Number(x.qty)||1)},0);
+   toast('已加入點單，目前共 '+count+' 杯');
+ }
+ document.addEventListener('click',function(e){
+   var quick=e.target.closest('[data-quick]');
+   if(!quick)return;
+   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+   var p=P[Number(quick.dataset.quick)];
+   if(!p)return;
+   addCartLine({i:p.i,n:p.n,s:'M',su:'半糖',ic:'少冰',p:p.m,qty:1});
+ },true);
+ $('add').onclick=function(){
+   var p=P[st.i];
+   addCartLine({i:p.i,n:p.n,s:st.size,su:SU[st.su],ic:IC[st.ic],p:st.size==='M'?p.m:p.l,qty:1});
+ };
+ function updateCartHeading(){
+   var count=cart.reduce(function(n,x){return n+(Number(x.qty)||1)},0);
+   var title=$('cart-title');
+   if(title)title.textContent='我的點單（'+count+' 杯）';
+ }
+ var oldCartUI=cartUI;
+ cartUI=function(){oldCartUI();updateCartHeading()};
+ updateCartHeading();
+})();
+</script>
+
+
+<style id="menu-layout-refinement">
+/* Menu refinement: preserve the original drink artwork and improve the browsing rhythm. */
+#menu .menu-tools{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:30px 0 20px}
+#menu .menu-search{display:flex;align-items:center;gap:12px;width:min(100%,420px);min-height:54px;padding:0 16px;border:1px solid var(--line);border-radius:5px;background:var(--card);color:var(--car)}
+#menu .menu-search span{font-size:1.35rem;line-height:1}
+#menu .menu-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:400 .95rem "Noto Sans TC",sans-serif}
+#menu .menu-search input::placeholder{color:var(--mute);opacity:.9}
+#menu .menu-search:focus-within{border-color:var(--car);box-shadow:0 0 0 3px rgba(140,98,57,.10)}
+#menu .menu-hint{font-size:.8rem;color:var(--mute);text-align:right}
+#menu .tabs{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 26px}
+#menu .tabs button{min-height:40px;padding:8px 18px;border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--ink);font:500 .9rem "Noto Sans TC",sans-serif;transition:background .2s,color .2s,border-color .2s}
+#menu .tabs button:hover{border-color:var(--pine)}
+#menu .tabs button[aria-pressed="true"]{border-color:var(--pine);background:var(--pine);color:var(--onp)}
+#menu .grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;align-items:stretch}
+#menu .pc{min-width:0;border-radius:7px;box-shadow:0 2px 10px rgba(30,57,42,.035);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+#menu .pc:hover{transform:translateY(-3px);border-color:rgba(30,57,42,.25);box-shadow:0 10px 22px rgba(30,57,42,.09)}
+#menu .pc::after{display:none}
+#menu .pc .im{flex:0 0 auto;aspect-ratio:5/4}
+#menu .pc .tx{padding:16px 16px 17px;gap:7px}
+#menu .pc h3{font-size:1.08rem;line-height:1.5}
+#menu .pc p{font-size:.84rem;line-height:1.65;min-height:2.75em}
+#menu .pc-foot{margin-top:auto;padding-top:7px;gap:11px}
+#menu .pc-price{font-size:.86rem;letter-spacing:.01em}
+#menu .pc-actions{gap:7px}
+#menu .pc-actions .btn{min-height:40px;padding:8px 6px;font-size:.82rem;white-space:nowrap}
+#menu .menu-empty{grid-column:1/-1;padding:36px 16px;text-align:center;color:var(--mute);border:1px dashed var(--line)}
+@media(max-width:1100px){#menu .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+@media(max-width:700px){#menu .menu-tools{align-items:stretch;flex-direction:column;gap:10px;margin:22px 0 16px}#menu .menu-search{width:100%;min-height:50px}#menu .menu-hint{text-align:left;font-size:.76rem}#menu .tabs{gap:7px;margin-bottom:18px}#menu .tabs button{padding:7px 14px;min-height:38px}}
+@media(max-width:480px){#menu .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#menu .pc .im{aspect-ratio:1/1}#menu .pc .tx{padding:11px 10px 12px;gap:5px}#menu .pc h3{font-size:.94rem}#menu .pc p{font-size:.76rem;min-height:3.2em}#menu .pc-price{font-size:.7rem;letter-spacing:-.025em}#menu .pc-actions{grid-template-columns:1fr;gap:6px}#menu .pc-actions .btn{min-height:36px;font-size:.78rem;padding:7px 5px}}
+@media(prefers-reduced-motion:reduce){#menu .pc,#menu .tabs button{transition:none}}
+</style>
+
+
+<style id="custom-cart-refinement">
+/* Customizer: clearer grouping, quieter preview and stronger selection feedback. */
+#custom{padding-top:clamp(58px,7vw,100px);padding-bottom:clamp(58px,7vw,100px)}
+#custom .simg{grid-template-columns:minmax(260px,390px) minmax(0,1fr);gap:clamp(28px,5vw,68px);align-items:start;margin-top:34px}
+#custom .pv{width:100%;max-width:390px;aspect-ratio:4/4.7;border-radius:8px;box-shadow:0 14px 36px rgba(30,57,42,.12)}
+#custom .simg>div:last-child{min-width:0;padding:4px 0}
+#custom .cg{margin:0 0 25px;padding:0 0 20px;border-bottom:1px solid var(--line)}
+#custom .cg legend{font-family:"Noto Serif TC",serif;font-size:1.04rem;letter-spacing:.04em;margin-bottom:12px}
+#custom .dr{gap:8px;padding:2px 2px 9px}
+#custom .dr button{padding:9px 15px;border-radius:4px;font-size:.88rem;transition:background .18s,border-color .18s,color .18s}
+#custom .dr button[aria-pressed="true"]{background:var(--pine);border-color:var(--pine);color:var(--onp)}
+#custom .chips{gap:9px}
+#custom .chips span{min-width:74px;text-align:center;padding:9px 17px;border-radius:4px;font-size:.9rem}
+#custom .chips input:checked+span{box-shadow:inset 0 0 0 1px var(--pine)}
+#custom .gauge{margin:2px 0 18px;gap:22px;color:var(--mute);font-size:.84rem}
+#custom .tip{padding:13px 16px;border-left-width:2px;border-radius:0 4px 4px 0;font-size:.86rem;line-height:1.65}
+#custom .tot{margin-top:22px;padding:17px 0 0;border-top:1px solid var(--line);gap:12px}
+#custom .tot b{font-size:2rem;min-width:100px}
+#custom .tot .btn{min-height:46px;padding:11px 22px}
+#custom #add{min-width:150px}
+#custom #opencart{min-width:130px}
+#custom button:focus-visible,#dcart button:focus-visible{outline:3px solid var(--but);outline-offset:3px}
+/* Cart dialog: keep the order total and primary action visible while items scroll. */
+#dcart{width:min(92vw,540px);max-height:90dvh;overflow:hidden}
+#dcart .dg{display:flex;flex-direction:column;max-height:90dvh;padding:28px 28px 22px}
+#dcart #cart-title{flex:none;margin:3px 42px 18px 0;padding-bottom:14px;border-bottom:1px solid var(--line)}
+#dcart #cl{min-height:70px;overflow-y:auto;overscroll-behavior:contain;padding-right:4px}
+#dcart .ci{align-items:center;gap:16px;padding:15px 2px}
+#dcart .ci-main b{display:block;font-size:.95rem;line-height:1.5}
+#dcart .ci small{margin-top:3px;font-size:.8rem}
+#dcart .qty-control{gap:10px;margin-top:9px}
+#dcart .qty-control button{width:30px;height:30px;border-radius:4px;font-size:1rem}
+#dcart .ci-price{min-width:74px;font-weight:700;color:var(--pine)}
+#dcart .ci button.remove{font-size:.78rem;font-weight:400;margin-top:5px}
+#dcart .tot{flex:none;justify-content:space-between;gap:12px;margin:14px 0 0;padding:16px 0 0;border-top:1px solid var(--line);background:var(--card)}
+#dcart .tot b{font-size:1.8rem}
+#dcart #send{min-height:46px;padding:10px 22px}
+#dcart #openGroup{flex:none;min-height:43px}
+#dcart .dg>p{flex:none}
+@media(max-width:820px){
+ #custom .simg{grid-template-columns:1fr;gap:26px;margin-top:24px}
+ #custom .pv{position:relative;top:auto;max-width:340px;aspect-ratio:4/3.8}
+ #custom .simg>div:last-child{padding:0}
+}
+@media(max-width:520px){
+ #custom{padding-top:54px;padding-bottom:58px}
+ #custom .pv{max-width:100%;aspect-ratio:1/1;border-radius:6px}
+ #custom .cg{margin-bottom:19px;padding-bottom:16px}
+ #custom .cg legend{font-size:1rem}
+ #custom .dr button{font-size:.82rem;padding:8px 12px}
+ #custom .chips span{min-width:68px;padding:8px 13px;font-size:.84rem}
+ #custom .tot{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+ #custom .tot b{grid-column:1/-1;font-size:1.85rem}
+ #custom .tot .btn{width:100%;min-width:0;padding:10px 8px;font-size:.86rem}
+ #dcart{width:calc(100vw - 24px);max-height:88dvh;border-radius:12px}
+ #dcart .dg{max-height:88dvh;padding:24px 18px 18px}
+ #dcart .ci{gap:8px}
+ #dcart .ci-price{min-width:62px;font-size:.88rem}
+ #dcart .tot b{font-size:1.55rem}
+ #dcart #send{padding:9px 13px;font-size:.86rem}
+}
+@media(prefers-reduced-motion:reduce){#custom .dr button,#custom .chips span{transition:none}}
+</style>
+
+
+<style id="brand-content-refinement">
+/* Brand story: give the editorial content more room and reduce decorative weight. */
+#about{padding-top:clamp(72px,9vw,124px);padding-bottom:clamp(62px,8vw,108px)}
+#about .about{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(36px,6vw,88px);align-items:center}
+#about .about blockquote{font-size:clamp(1.7rem,3.1vw,2.55rem);line-height:1.75;letter-spacing:.035em}
+#about .pr3{gap:clamp(12px,2vw,24px);margin-top:clamp(26px,4vw,42px)}
+#about .pr3 div{border-top:1px solid var(--car);padding-top:12px}
+#about .pr3 b{font-size:1.35rem}
+#about .pr3 h3{font-size:.98rem;margin-top:5px}
+#about .pr3 p{font-size:.82rem;line-height:1.7}
+#about .ph2{height:min(58vw,500px)}
+#about .ph2 .im{border-radius:5px;box-shadow:0 12px 30px rgba(30,57,42,.12)}
+#about .ph2 .b{border:5px solid var(--mist)}
+#about .band{margin-top:clamp(34px,5vw,64px);border-radius:5px}
+/* Store locator: make cards calmer and improve scanability of location details. */
+#stores{padding-top:clamp(62px,8vw,104px);padding-bottom:clamp(62px,8vw,104px)}
+#stores .flt{gap:12px;margin:26px 0 24px;align-items:center}
+#stores .flt label{font-size:.86rem;color:var(--mute)}
+#stores .flt select{min-width:150px;min-height:42px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink);padding:8px 34px 8px 12px}
+#stores .stg{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#stores .st{padding:22px 20px;border-radius:5px;box-shadow:none;transition:border-color .2s,background .2s}
+#stores .st:hover{transform:none;border-color:rgba(30,57,42,.35);background:var(--mist)}
+#stores .st h3{font-family:"Noto Serif TC",serif;font-size:1.12rem;letter-spacing:.03em}
+#stores .st p{line-height:1.7;font-size:.84rem;margin:8px 0 14px}
+#stores .st .btn{min-height:38px;padding:8px 13px;font-size:.82rem}
+/* News: align date, label and title without oversized pill decorations. */
+#news{padding-top:clamp(62px,8vw,104px);padding-bottom:clamp(62px,8vw,104px)}
+#news .news{max-width:940px;margin-top:22px}
+#news .news li button{grid-template-columns:110px 74px minmax(0,1fr) 18px;gap:18px;padding:21px 4px}
+#news .news time{font-variant-numeric:tabular-nums;font-size:.84rem}
+#news .news b{border-radius:3px;padding:4px 7px;font-weight:500}
+#news .news span{font-size:.98rem;line-height:1.55;transition:color .2s}
+#news .news li button i{font-style:normal;color:var(--car);font-size:1.1rem}
+/* FAQ: larger touch targets and a restrained open state. */
+#faq{padding-top:clamp(62px,8vw,104px);padding-bottom:clamp(70px,9vw,116px)}
+#faq details{max-width:940px;padding:19px 4px;border-bottom:1px solid var(--line)}
+#faq summary{position:relative;list-style:none;padding:2px 42px 2px 0;font-size:.98rem;line-height:1.6}
+#faq summary::-webkit-details-marker{display:none}
+#faq summary::after{content:"＋";position:absolute;right:4px;top:0;color:var(--car);font-size:1.1rem;font-weight:400;transition:transform .2s}
+#faq details[open] summary::after{content:"－"}
+#faq details p{max-width:760px;margin:12px 42px 3px 0;font-size:.9rem;line-height:1.8}
+/* Footer: improve hierarchy while retaining existing links and brand colors. */
+footer{padding:clamp(44px,6vw,70px) 5vw 28px}
+footer .fg{grid-template-columns:minmax(220px,1.8fr) repeat(3,minmax(110px,1fr));gap:clamp(18px,3vw,40px)}
+footer .fg>div:first-child p{max-width:290px;color:rgba(250,248,245,.76);font-size:.88rem;line-height:1.8}
+footer h4{font-size:.9rem;letter-spacing:.08em;margin-bottom:13px}
+footer a{font-size:.84rem;line-height:1.8;opacity:.78;transition:opacity .2s}
+footer a:hover{opacity:1;text-decoration:none}
+footer small{max-width:1180px;margin:30px auto 0;padding-top:18px;border-top:1px solid rgba(250,248,245,.16);font-size:.72rem;line-height:1.7}
+@media(max-width:900px){
+ #stores .stg{grid-template-columns:repeat(2,minmax(0,1fr))}
+ footer .fg{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+ #about{padding-top:58px;padding-bottom:54px}
+ #about .about{grid-template-columns:1fr;gap:28px}
+ #about .about blockquote{font-size:clamp(1.55rem,6vw,2rem)}
+ #about .pr3{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:25px}
+ #about .pr3 h3{font-size:.88rem}
+ #about .pr3 p{font-size:.76rem}
+ #about .ph2{height:76vw;max-height:420px}
+ #about .band{height:180px;margin-top:28px}
+ #stores .flt{align-items:stretch}
+ #stores .flt select{flex:1;min-width:0}
+ #stores .flt .btn{flex:1;min-width:0;text-align:center}
+ #stores .stg{grid-template-columns:1fr}
+ #news .news li button{grid-template-columns:86px 66px minmax(0,1fr) 14px;gap:9px;padding:16px 0}
+ #news .news time{font-size:.76rem}
+ #news .news span{font-size:.88rem}
+ #faq details{padding:17px 2px}
+ footer .fg{gap:22px 18px}
+}
+@media(max-width:420px){
+ #about .pr3{grid-template-columns:1fr;gap:14px}
+ #about .pr3 div{display:grid;grid-template-columns:34px 1fr;column-gap:8px;align-items:baseline}
+ #about .pr3 b{grid-row:span 2;font-size:1.2rem}
+ #about .pr3 h3{margin:0}
+ #about .pr3 p{margin:2px 0 0}
+ #news .news li button{grid-template-columns:1fr auto;gap:5px 10px}
+ #news .news time{grid-column:1}
+ #news .news b{grid-column:2;grid-row:1}
+ #news .news span{grid-column:1/-1;grid-row:2}
+ #news .news li button i{display:none}
+ footer .fg{grid-template-columns:1fr 1fr}
+ footer .fg>div:first-child{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){#about .ph2 .im,#stores .st,#faq summary::after,footer a{transition:none}}
+</style>
+
+
+<style id="content-integrity-refinement">
+#stores .store-disclaimer,#faq .faq-disclaimer{margin:12px 0 18px;color:var(--mute);font-size:.82rem;line-height:1.7}
+#stores .flt [aria-disabled="true"]{display:inline-flex;align-items:center;justify-content:center;opacity:.68;cursor:not-allowed;pointer-events:none}
+#stores .st [aria-disabled="true"]{display:inline-flex;align-items:center;justify-content:center;opacity:.68;cursor:not-allowed}
+#faq .faq-disclaimer{max-width:940px;margin:10px 0 18px;padding:10px 13px;border-left:2px solid var(--car);background:var(--soft)}
+@media(max-width:700px){#stores .flt [aria-disabled="true"]{min-height:40px;padding:8px 10px;font-size:.78rem}#stores .store-disclaimer,#faq .faq-disclaimer{font-size:.78rem}}
+</style>
+
+</body>
+</html>
++x.total+'；未送出')};
+(function(){var slides=[].slice.call(document.querySelectorAll('.sl')),dots=$('dots'),i=0,timer,car=document.querySelector('.car'),paused=false;function stop(){clearInterval(timer);timer=null}function start(){stop();if(!rm&&!paused&&!document.hidden)timer=setInterval(function(){go(i+1)},6500)}slides.forEach(function(_,k){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','切換至第 '+(k+1)+' 張');b.onclick=function(){go(k)};dots.appendChild(b)});function go(k){i=(k+slides.length)%slides.length;slides.forEach(function(x,j){x.classList.toggle('on',j===i)});[].forEach.call(dots.children,function(x,j){x.setAttribute('aria-current',j===i?'true':'false')});$('cnt').textContent='0'+(i+1)+' / 0'+slides.length;start()}$('pv').onclick=function(){go(i-1)};$('nx').onclick=function(){go(i+1)};car.addEventListener('mouseenter',function(){paused=true;stop()});car.addEventListener('mouseleave',function(){paused=false;start()});car.addEventListener('focusin',function(){paused=true;stop()});car.addEventListener('focusout',function(e){if(!car.contains(e.relatedTarget)){paused=false;start()}});car.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){e.preventDefault();go(i-1)}else if(e.key==='ArrowRight'){e.preventDefault();go(i+1)}});document.addEventListener('visibilitychange',function(){if(document.hidden)stop();else start()});go(0)})();
+(function(){var rv=[].slice.call(document.querySelectorAll('.rv'));if(rm||!('IntersectionObserver'in window))rv.forEach(function(x){x.classList.add('in')});else{var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})});rv.forEach(function(x){io.observe(x)})}})();
+(function(){var m=[['😄','開心想慶祝','草莓鮮奶','粉嫩的草莓配鮮奶，今天的好心情值得一杯甜的。'],['😌','想放鬆一下','高山烏龍','花香清爽，慢慢喝，讓肩膀放下來。'],['😴','有點疲憊','黑糖珍珠鮮奶','黑糖的甜與珍珠的嚼勁，陪你撐過下午。'],['🥹','想被療癒','金萱鮮奶茶','天然乳香很溫柔，像有人輕輕說一句辛苦了。'],['🎯','想專心','檸檬紅茶','酸香清爽，讓腦袋重新整理一下。'],['🍃','平靜自在','抹茶鮮奶','抹茶的安靜香氣，配上柔和的鮮奶。'],['🌤️','心情輕盈','茉莉綠茶','茉莉花香乾淨清爽，剛好配好天氣。'],['✨','想嘗鮮','百香綠茶','酸甜百香加綠茶，給今天一點小驚喜。'],['🎁','犒賞自己','芋頭鮮奶','綿密芋泥配鮮奶，你今天值得一杯。'],['🧸','想懷舊','珍珠鮮奶茶','經典奶茶與珍珠，是熟悉的味道。']],f=$('qz');f.onchange=function(){var d=new FormData(f),k=d.get('m');if(k===null)return;var z=m[+k],hot=d.get('t')==='hot',p=P.filter(function(x){return x.n===z[2]})[0];$('res').innerHTML='<b>'+z[0]+' '+z[1]+'｜'+p.n+(hot?'（熱）':'')+'</b><p>'+z[3]+'</p><a class="btn b s" href="#custom" id="qgo">客製這一杯</a>';$('qgo').onclick=function(){st.i=p.i;st.ic=hot?4:2;sim()}}})();
+function promo(n){$('pk').textContent=n[1];$('pt').textContent=n[2];$('pb').textContent=n[3];var match=P.filter(function(p){return(n[2]+' '+n[3]).indexOf(p.n)>-1})[0];$('pgo').onclick=function(){if(match){st.i=match.i;sim()}$('dpromo').close()};$('dpromo').showModal()}
+$('newsl').innerHTML=N.map(function(n,k){return '<li><button data-n="'+k+'"><time>'+n[0]+'</time><b>'+n[1]+'</b><span>'+n[2]+'</span><i>›</i></button></li>'}).join('');$('newsl').onclick=function(e){var b=e.target.closest('[data-n]');if(b)promo(N[+b.dataset.n])};$('pgo').onclick=function(){$('dpromo').close()};
+(function(){var sel=$('city'),g=$('stg'),cs=['全部縣市'].concat(S.map(function(x){return x[0]}).filter(function(x,i,a){return a.indexOf(x)===i}));sel.innerHTML=cs.map(function(x){return '<option>'+x+'</option>'}).join('');function draw(){g.innerHTML=S.filter(function(x){return sel.value==='全部縣市'||x[0]===sel.value}).map(function(x){return '<div class="st"><h3>'+x[1]+'</h3><p>'+x[2]+'<br>營業時間 '+x[3]+'</p><span class="btn s o" aria-disabled="true">地圖尚未串接</span></div>'}).join('')}sel.onchange=draw;draw()})();
+sim();cartUI();</script>
+
+<script>
+/* Keep identical drink configurations together and make cart feedback consistent. */
+(function(){
+ function addCartLine(item){
+   var same=cart.find(function(x){return x.i===item.i&&x.s===item.s&&x.su===item.su&&x.ic===item.ic});
+   if(same){
+     if(same.qty>=30){toast('單一品項最多 30 杯');return}
+     same.qty=Math.min(30,(Number(same.qty)||1)+(Number(item.qty)||1));
+   }else{
+     cart.push({i:item.i,n:item.n,s:item.s,su:item.su,ic:item.ic,p:item.p,qty:Math.min(30,Math.max(1,Number(item.qty)||1))});
+   }
+   cartUI();saveCart();
+   var count=cart.reduce(function(n,x){return n+(Number(x.qty)||1)},0);
+   toast('已加入點單，目前共 '+count+' 杯');
+ }
+ document.addEventListener('click',function(e){
+   var quick=e.target.closest('[data-quick]');
+   if(!quick)return;
+   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+   var p=P[Number(quick.dataset.quick)];
+   if(!p)return;
+   addCartLine({i:p.i,n:p.n,s:'M',su:'半糖',ic:'少冰',p:p.m,qty:1});
+ },true);
+ $('add').onclick=function(){
+   var p=P[st.i];
+   addCartLine({i:p.i,n:p.n,s:st.size,su:SU[st.su],ic:IC[st.ic],p:st.size==='M'?p.m:p.l,qty:1});
+ };
+ function updateCartHeading(){
+   var count=cart.reduce(function(n,x){return n+(Number(x.qty)||1)},0);
+   var title=$('cart-title');
+   if(title)title.textContent='我的點單（'+count+' 杯）';
+ }
+ var oldCartUI=cartUI;
+ cartUI=function(){oldCartUI();updateCartHeading()};
+ updateCartHeading();
+})();
+</script>
+
+
+<style id="menu-layout-refinement">
+/* Menu refinement: preserve the original drink artwork and improve the browsing rhythm. */
+#menu .menu-tools{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:30px 0 20px}
+#menu .menu-search{display:flex;align-items:center;gap:12px;width:min(100%,420px);min-height:54px;padding:0 16px;border:1px solid var(--line);border-radius:5px;background:var(--card);color:var(--car)}
+#menu .menu-search span{font-size:1.35rem;line-height:1}
+#menu .menu-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:400 .95rem "Noto Sans TC",sans-serif}
+#menu .menu-search input::placeholder{color:var(--mute);opacity:.9}
+#menu .menu-search:focus-within{border-color:var(--car);box-shadow:0 0 0 3px rgba(140,98,57,.10)}
+#menu .menu-hint{font-size:.8rem;color:var(--mute);text-align:right}
+#menu .tabs{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 26px}
+#menu .tabs button{min-height:40px;padding:8px 18px;border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--ink);font:500 .9rem "Noto Sans TC",sans-serif;transition:background .2s,color .2s,border-color .2s}
+#menu .tabs button:hover{border-color:var(--pine)}
+#menu .tabs button[aria-pressed="true"]{border-color:var(--pine);background:var(--pine);color:var(--onp)}
+#menu .grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;align-items:stretch}
+#menu .pc{min-width:0;border-radius:7px;box-shadow:0 2px 10px rgba(30,57,42,.035);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+#menu .pc:hover{transform:translateY(-3px);border-color:rgba(30,57,42,.25);box-shadow:0 10px 22px rgba(30,57,42,.09)}
+#menu .pc::after{display:none}
+#menu .pc .im{flex:0 0 auto;aspect-ratio:5/4}
+#menu .pc .tx{padding:16px 16px 17px;gap:7px}
+#menu .pc h3{font-size:1.08rem;line-height:1.5}
+#menu .pc p{font-size:.84rem;line-height:1.65;min-height:2.75em}
+#menu .pc-foot{margin-top:auto;padding-top:7px;gap:11px}
+#menu .pc-price{font-size:.86rem;letter-spacing:.01em}
+#menu .pc-actions{gap:7px}
+#menu .pc-actions .btn{min-height:40px;padding:8px 6px;font-size:.82rem;white-space:nowrap}
+#menu .menu-empty{grid-column:1/-1;padding:36px 16px;text-align:center;color:var(--mute);border:1px dashed var(--line)}
+@media(max-width:1100px){#menu .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+@media(max-width:700px){#menu .menu-tools{align-items:stretch;flex-direction:column;gap:10px;margin:22px 0 16px}#menu .menu-search{width:100%;min-height:50px}#menu .menu-hint{text-align:left;font-size:.76rem}#menu .tabs{gap:7px;margin-bottom:18px}#menu .tabs button{padding:7px 14px;min-height:38px}}
+@media(max-width:480px){#menu .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#menu .pc .im{aspect-ratio:1/1}#menu .pc .tx{padding:11px 10px 12px;gap:5px}#menu .pc h3{font-size:.94rem}#menu .pc p{font-size:.76rem;min-height:3.2em}#menu .pc-price{font-size:.7rem;letter-spacing:-.025em}#menu .pc-actions{grid-template-columns:1fr;gap:6px}#menu .pc-actions .btn{min-height:36px;font-size:.78rem;padding:7px 5px}}
+@media(prefers-reduced-motion:reduce){#menu .pc,#menu .tabs button{transition:none}}
+</style>
+
+
+<style id="custom-cart-refinement">
+/* Customizer: clearer grouping, quieter preview and stronger selection feedback. */
+#custom{padding-top:clamp(58px,7vw,100px);padding-bottom:clamp(58px,7vw,100px)}
+#custom .simg{grid-template-columns:minmax(260px,390px) minmax(0,1fr);gap:clamp(28px,5vw,68px);align-items:start;margin-top:34px}
+#custom .pv{width:100%;max-width:390px;aspect-ratio:4/4.7;border-radius:8px;box-shadow:0 14px 36px rgba(30,57,42,.12)}
+#custom .simg>div:last-child{min-width:0;padding:4px 0}
+#custom .cg{margin:0 0 25px;padding:0 0 20px;border-bottom:1px solid var(--line)}
+#custom .cg legend{font-family:"Noto Serif TC",serif;font-size:1.04rem;letter-spacing:.04em;margin-bottom:12px}
+#custom .dr{gap:8px;padding:2px 2px 9px}
+#custom .dr button{padding:9px 15px;border-radius:4px;font-size:.88rem;transition:background .18s,border-color .18s,color .18s}
+#custom .dr button[aria-pressed="true"]{background:var(--pine);border-color:var(--pine);color:var(--onp)}
+#custom .chips{gap:9px}
+#custom .chips span{min-width:74px;text-align:center;padding:9px 17px;border-radius:4px;font-size:.9rem}
+#custom .chips input:checked+span{box-shadow:inset 0 0 0 1px var(--pine)}
+#custom .gauge{margin:2px 0 18px;gap:22px;color:var(--mute);font-size:.84rem}
+#custom .tip{padding:13px 16px;border-left-width:2px;border-radius:0 4px 4px 0;font-size:.86rem;line-height:1.65}
+#custom .tot{margin-top:22px;padding:17px 0 0;border-top:1px solid var(--line);gap:12px}
+#custom .tot b{font-size:2rem;min-width:100px}
+#custom .tot .btn{min-height:46px;padding:11px 22px}
+#custom #add{min-width:150px}
+#custom #opencart{min-width:130px}
+#custom button:focus-visible,#dcart button:focus-visible{outline:3px solid var(--but);outline-offset:3px}
+/* Cart dialog: keep the order total and primary action visible while items scroll. */
+#dcart{width:min(92vw,540px);max-height:90dvh;overflow:hidden}
+#dcart .dg{display:flex;flex-direction:column;max-height:90dvh;padding:28px 28px 22px}
+#dcart #cart-title{flex:none;margin:3px 42px 18px 0;padding-bottom:14px;border-bottom:1px solid var(--line)}
+#dcart #cl{min-height:70px;overflow-y:auto;overscroll-behavior:contain;padding-right:4px}
+#dcart .ci{align-items:center;gap:16px;padding:15px 2px}
+#dcart .ci-main b{display:block;font-size:.95rem;line-height:1.5}
+#dcart .ci small{margin-top:3px;font-size:.8rem}
+#dcart .qty-control{gap:10px;margin-top:9px}
+#dcart .qty-control button{width:30px;height:30px;border-radius:4px;font-size:1rem}
+#dcart .ci-price{min-width:74px;font-weight:700;color:var(--pine)}
+#dcart .ci button.remove{font-size:.78rem;font-weight:400;margin-top:5px}
+#dcart .tot{flex:none;justify-content:space-between;gap:12px;margin:14px 0 0;padding:16px 0 0;border-top:1px solid var(--line);background:var(--card)}
+#dcart .tot b{font-size:1.8rem}
+#dcart #send{min-height:46px;padding:10px 22px}
+#dcart #openGroup{flex:none;min-height:43px}
+#dcart .dg>p{flex:none}
+@media(max-width:820px){
+ #custom .simg{grid-template-columns:1fr;gap:26px;margin-top:24px}
+ #custom .pv{position:relative;top:auto;max-width:340px;aspect-ratio:4/3.8}
+ #custom .simg>div:last-child{padding:0}
+}
+@media(max-width:520px){
+ #custom{padding-top:54px;padding-bottom:58px}
+ #custom .pv{max-width:100%;aspect-ratio:1/1;border-radius:6px}
+ #custom .cg{margin-bottom:19px;padding-bottom:16px}
+ #custom .cg legend{font-size:1rem}
+ #custom .dr button{font-size:.82rem;padding:8px 12px}
+ #custom .chips span{min-width:68px;padding:8px 13px;font-size:.84rem}
+ #custom .tot{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+ #custom .tot b{grid-column:1/-1;font-size:1.85rem}
+ #custom .tot .btn{width:100%;min-width:0;padding:10px 8px;font-size:.86rem}
+ #dcart{width:calc(100vw - 24px);max-height:88dvh;border-radius:12px}
+ #dcart .dg{max-height:88dvh;padding:24px 18px 18px}
+ #dcart .ci{gap:8px}
+ #dcart .ci-price{min-width:62px;font-size:.88rem}
+ #dcart .tot b{font-size:1.55rem}
+ #dcart #send{padding:9px 13px;font-size:.86rem}
+}
+@media(prefers-reduced-motion:reduce){#custom .dr button,#custom .chips span{transition:none}}
+</style>
+
+
+<style id="brand-content-refinement">
+/* Brand story: give the editorial content more room and reduce decorative weight. */
+#about{padding-top:clamp(72px,9vw,124px);padding-bottom:clamp(62px,8vw,108px)}
+#about .about{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(36px,6vw,88px);align-items:center}
+#about .about blockquote{font-size:clamp(1.7rem,3.1vw,2.55rem);line-height:1.75;letter-spacing:.035em}
+#about .pr3{gap:clamp(12px,2vw,24px);margin-top:clamp(26px,4vw,42px)}
+#about .pr3 div{border-top:1px solid var(--car);padding-top:12px}
+#about .pr3 b{font-size:1.35rem}
+#about .pr3 h3{font-size:.98rem;margin-top:5px}
+#about .pr3 p{font-size:.82rem;line-height:1.7}
+#about .ph2{height:min(58vw,500px)}
+#about .ph2 .im{border-radius:5px;box-shadow:0 12px 30px rgba(30,57,42,.12)}
+#about .ph2 .b{border:5px solid var(--mist)}
+#about .band{margin-top:clamp(34px,5vw,64px);border-radius:5px}
+/* Store locator: make cards calmer and improve scanability of location details. */
+#stores{padding-top:clamp(62px,8vw,104px);padding-bottom:clamp(62px,8vw,104px)}
+#stores .flt{gap:12px;margin:26px 0 24px;align-items:center}
+#stores .flt label{font-size:.86rem;color:var(--mute)}
+#stores .flt select{min-width:150px;min-height:42px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink);padding:8px 34px 8px 12px}
+#stores .stg{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#stores .st{padding:22px 20px;border-radius:5px;box-shadow:none;transition:border-color .2s,background .2s}
+#stores .st:hover{transform:none;border-color:rgba(30,57,42,.35);background:var(--mist)}
+#stores .st h3{font-family:"Noto Serif TC",serif;font-size:1.12rem;letter-spacing:.03em}
+#stores .st p{line-height:1.7;font-size:.84rem;margin:8px 0 14px}
+#stores .st .btn{min-height:38px;padding:8px 13px;font-size:.82rem}
+/* News: align date, label and title without oversized pill decorations. */
+#news{padding-top:clamp(62px,8vw,104px);padding-bottom:clamp(62px,8vw,104px)}
+#news .news{max-width:940px;margin-top:22px}
+#news .news li button{grid-template-columns:110px 74px minmax(0,1fr) 18px;gap:18px;padding:21px 4px}
+#news .news time{font-variant-numeric:tabular-nums;font-size:.84rem}
+#news .news b{border-radius:3px;padding:4px 7px;font-weight:500}
+#news .news span{font-size:.98rem;line-height:1.55;transition:color .2s}
+#news .news li button i{font-style:normal;color:var(--car);font-size:1.1rem}
+/* FAQ: larger touch targets and a restrained open state. */
+#faq{padding-top:clamp(62px,8vw,104px);padding-bottom:clamp(70px,9vw,116px)}
+#faq details{max-width:940px;padding:19px 4px;border-bottom:1px solid var(--line)}
+#faq summary{position:relative;list-style:none;padding:2px 42px 2px 0;font-size:.98rem;line-height:1.6}
+#faq summary::-webkit-details-marker{display:none}
+#faq summary::after{content:"＋";position:absolute;right:4px;top:0;color:var(--car);font-size:1.1rem;font-weight:400;transition:transform .2s}
+#faq details[open] summary::after{content:"－"}
+#faq details p{max-width:760px;margin:12px 42px 3px 0;font-size:.9rem;line-height:1.8}
+/* Footer: improve hierarchy while retaining existing links and brand colors. */
+footer{padding:clamp(44px,6vw,70px) 5vw 28px}
+footer .fg{grid-template-columns:minmax(220px,1.8fr) repeat(3,minmax(110px,1fr));gap:clamp(18px,3vw,40px)}
+footer .fg>div:first-child p{max-width:290px;color:rgba(250,248,245,.76);font-size:.88rem;line-height:1.8}
+footer h4{font-size:.9rem;letter-spacing:.08em;margin-bottom:13px}
+footer a{font-size:.84rem;line-height:1.8;opacity:.78;transition:opacity .2s}
+footer a:hover{opacity:1;text-decoration:none}
+footer small{max-width:1180px;margin:30px auto 0;padding-top:18px;border-top:1px solid rgba(250,248,245,.16);font-size:.72rem;line-height:1.7}
+@media(max-width:900px){
+ #stores .stg{grid-template-columns:repeat(2,minmax(0,1fr))}
+ footer .fg{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+ #about{padding-top:58px;padding-bottom:54px}
+ #about .about{grid-template-columns:1fr;gap:28px}
+ #about .about blockquote{font-size:clamp(1.55rem,6vw,2rem)}
+ #about .pr3{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:25px}
+ #about .pr3 h3{font-size:.88rem}
+ #about .pr3 p{font-size:.76rem}
+ #about .ph2{height:76vw;max-height:420px}
+ #about .band{height:180px;margin-top:28px}
+ #stores .flt{align-items:stretch}
+ #stores .flt select{flex:1;min-width:0}
+ #stores .flt .btn{flex:1;min-width:0;text-align:center}
+ #stores .stg{grid-template-columns:1fr}
+ #news .news li button{grid-template-columns:86px 66px minmax(0,1fr) 14px;gap:9px;padding:16px 0}
+ #news .news time{font-size:.76rem}
+ #news .news span{font-size:.88rem}
+ #faq details{padding:17px 2px}
+ footer .fg{gap:22px 18px}
+}
+@media(max-width:420px){
+ #about .pr3{grid-template-columns:1fr;gap:14px}
+ #about .pr3 div{display:grid;grid-template-columns:34px 1fr;column-gap:8px;align-items:baseline}
+ #about .pr3 b{grid-row:span 2;font-size:1.2rem}
+ #about .pr3 h3{margin:0}
+ #about .pr3 p{margin:2px 0 0}
+ #news .news li button{grid-template-columns:1fr auto;gap:5px 10px}
+ #news .news time{grid-column:1}
+ #news .news b{grid-column:2;grid-row:1}
+ #news .news span{grid-column:1/-1;grid-row:2}
+ #news .news li button i{display:none}
+ footer .fg{grid-template-columns:1fr 1fr}
+ footer .fg>div:first-child{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){#about .ph2 .im,#stores .st,#faq summary::after,footer a{transition:none}}
+</style>
+
+
+<style id="content-integrity-refinement">
+#stores .store-disclaimer,#faq .faq-disclaimer{margin:12px 0 18px;color:var(--mute);font-size:.82rem;line-height:1.7}
+#stores .flt [aria-disabled="true"]{display:inline-flex;align-items:center;justify-content:center;opacity:.68;cursor:not-allowed;pointer-events:none}
+#stores .st [aria-disabled="true"]{display:inline-flex;align-items:center;justify-content:center;opacity:.68;cursor:not-allowed}
+#faq .faq-disclaimer{max-width:940px;margin:10px 0 18px;padding:10px 13px;border-left:2px solid var(--car);background:var(--soft)}
+@media(max-width:700px){#stores .flt [aria-disabled="true"]{min-height:40px;padding:8px 10px;font-size:.78rem}#stores .store-disclaimer,#faq .faq-disclaimer{font-size:.78rem}}
+</style>
+
+</body>
+</html>
++x.total+'\n此為示範訂單，未送至門市。'}
 $('groupStore').onchange=function(){groupStore=+this.value};
 function fallbackCopy(v){var t=document.createElement('textarea');t.value=v;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand('copy')===true}catch(e){ok=false}t.remove();toast(ok?'已複製團體訂單摘要':'複製失敗，請手動選取訂單摘要')}
 $('copyGroup').onclick=function(){var v=groupText();if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).then(function(){toast('已複製團體訂單摘要')}).catch(function(){fallbackCopy(v)});else fallbackCopy(v)};

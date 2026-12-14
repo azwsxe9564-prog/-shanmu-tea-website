@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>山牧茶事｜高山手摘茶與牧場鮮奶</title>
+<meta name="description" content="山牧茶事品牌示範網站，探索高山茶與鮮奶飲品，瀏覽飲品菜單、客製甜度冰量，並使用購物車整理示範點單。">
+<meta name="theme-color" content="#1e392a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="山牧茶事">
+<meta property="og:title" content="山牧茶事｜高山手摘茶與牧場鮮奶">
+<meta property="og:description" content="探索高山茶與鮮奶飲品，瀏覽菜單並客製專屬的一杯。">
 <meta name="claude:search" content="虛構台灣精品手搖飲品牌「山牧茶事」官網示範。晨霧白、冷萃深綠、焦糖與牧場暖黃的色系，襯線標題搭配無襯線內文。包含毛玻璃導覽列、活動輪播橫幅、品牌理念視差、可客製甜度與冰塊並即時預覽的點單模擬器、購物車、今日推薦小測驗、縣市門市查詢、最新消息視窗與常見問題。內容皆為示意。">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap">
 <style>
@@ -285,9 +292,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
  .nav a{padding-inline:7px}
 }
 
+
+.skip-link{position:fixed;z-index:9999;top:12px;left:12px;padding:11px 16px;background:var(--pine);color:var(--onp);border-radius:4px;transform:translateY(-160%);transition:transform .18s ease}
+.skip-link:focus{transform:translateY(0);outline:3px solid var(--but);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.skip-link{transition:none}}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#menu">跳至主要內容</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="hl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
 <symbol id="glass" viewBox="0 0 100 150"><path d="M6 8 L94 8 L87 142 Q86.6 146 82 146 L18 146 Q13.4 146 13 142 Z" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.85)" stroke-width="1.7" stroke-linejoin="round"/><path d="M6 8 L94 8 L87 142 Q86.6 146 82 146 L18 146 Q13.4 146 13 142 Z" fill="none" stroke="rgba(55,70,55,.38)" stroke-width=".6" stroke-linejoin="round"/>
 <path d="M13.4 133 L86.6 133 L87 142 Q86.6 146 82 146 L18 146 Q13.4 146 13 142 Z" fill="rgba(255,255,255,.4)"/><path d="M13.4 133 L86.6 133" stroke="rgba(255,255,255,.75)" stroke-width=".8"/>
@@ -351,7 +363,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 <details><summary>鮮奶從哪裡來？</summary><p>合作牧場每天清晨冷藏裝瓶，當天送到門市，不隔夜。</p></details>
 <details><summary>茶葉有做檢驗嗎？</summary><p>每批茶葉都會送檢，結果可在門市詢問。</p></details>
 <details><summary>乳糖不耐或吃素可以喝嗎？</summary><p>高山烏龍與茉莉綠茶不含奶，可以安心喝；鮮奶茶含乳製品，請留意。</p></details>
-<details><summary>可以先預訂嗎？</summary><p>可以，透過 LINE 點單選擇取杯時間。</p></details>
+<details><summary>可以先預訂嗎？</summary><p>目前網站僅提供點單流程示意，尚未串接 LINE 點單或門市預訂服務。</p></details>
 </div></section>
 
 <footer><div class="fg">

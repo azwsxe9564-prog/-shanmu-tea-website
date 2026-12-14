@@ -168,6 +168,123 @@ footer{padding-top:68px}footer a{transition:opacity .2s}footer a:hover{opacity:1
 dialog{border-radius:8px}.dg .x{border-radius:4px}
 @media(max-width:820px){.car{height:78svh;min-height:560px}.cn{bottom:20%}.about{gap:36px}.hero-actions{gap:16px}}
 @media(max-width:480px){html{scroll-padding-top:130px}.car{min-height:540px}.cn{bottom:20%}.cn h1,.cn h2{font-size:2.05rem}.cn p{font-size:.94rem;line-height:1.8}.hero-actions{gap:12px}.hero-actions .btn{padding:11px 17px}.hero-link{font-size:.85rem}.pr3{gap:12px}.ph2{height:76vw}.band{margin-top:38px}}
+
+
+/* 2026 refinement: homepage hierarchy, menu consistency, cart clarity, mobile ergonomics */
+:root{--page-width:1180px;--surface:#fbfaf6;--shadow-soft:0 10px 30px rgba(28,48,36,.08)}
+body{background:var(--mist);color:var(--ink)}
+.wrap{width:min(var(--page-width),88vw);margin-inline:auto}
+header{z-index:70}
+.brand{white-space:nowrap}
+.nav a{white-space:nowrap;transition:color .2s,background .2s}
+.nav a:hover{background:var(--soft);color:var(--car)}
+.tools{display:flex;align-items:center;gap:12px;flex:none}
+.cartb{position:relative;min-width:42px;min-height:42px;border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--pine);cursor:pointer;font-size:1.15rem}
+.cartb i{position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;padding:0 5px;display:grid;place-items:center;border-radius:99px;background:var(--car);color:white;font:700 .7rem/1 sans-serif;font-style:normal}
+.car{isolation:isolate}
+.sl .cn{z-index:3}
+.sl .bg{transform:scale(1.015)}
+.hero-actions .btn{min-height:46px}
+.ctl{z-index:5}
+section .wrap{max-width:var(--page-width)}
+h2.t{font-size:clamp(1.8rem,3vw,2.45rem);line-height:1.35}
+.lead{max-width:720px;color:var(--mute)}
+#menu .grid{align-items:stretch}
+#menu .pc{height:100%;display:flex;flex-direction:column;background:var(--surface);border:1px solid rgba(36,61,48,.1);overflow:hidden}
+#menu .pc .im{flex:none;background:var(--bgc);min-height:190px}
+#menu .pc .tx{flex:1;display:flex;flex-direction:column}
+#menu .pc .tx>p{flex:1;line-height:1.75}
+#menu .pc-foot{margin-top:auto}
+#menu .pc-actions .btn{min-height:40px}
+#menu .tabs button[aria-pressed="true"]{background:var(--pine);color:var(--mist);border-color:var(--pine)}
+#menu .tabs button[aria-pressed="false"]{background:transparent;border:1px solid var(--line);color:var(--ink)}
+#menu .menu-hint{line-height:1.6}
+#custom .simg{align-items:start;gap:clamp(24px,5vw,64px)}
+#custom .pv{box-shadow:var(--shadow-soft);border:1px solid rgba(36,61,48,.08)}
+#custom .cg{padding:16px 0}
+#custom .cg legend{font-weight:700;color:var(--pine);padding:0 0 9px}
+#custom .dr{display:flex;flex-wrap:wrap;gap:8px}
+#custom .dr button{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 12px;min-height:40px;cursor:pointer}
+#custom .dr button[aria-pressed="true"]{background:var(--pine);border-color:var(--pine);color:white}
+#custom .chips label span{min-height:40px;display:inline-flex;align-items:center;justify-content:center;padding:8px 14px}
+#custom .tot{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#custom .tot>b{font-size:1.45rem;color:var(--pine);margin-right:auto}
+#custom .tot .btn{min-height:44px;padding:10px 20px}
+#dcart{width:min(94vw,560px);max-height:90dvh}
+#dcart .dg{padding:clamp(20px,4vw,30px);max-height:90dvh;overflow:auto}
+#dcart #cl{max-height:52dvh;overflow:auto;overscroll-behavior:contain}
+#dcart .ci{gap:14px;padding:14px 0}
+#dcart .ci-main b{display:block;line-height:1.5}
+#dcart .ci-price{font-weight:700;color:var(--pine)}
+#dcart .ci-price .remove{font-weight:400}
+#dcart .qty-control button{width:34px;height:34px;font-size:1rem}
+#dcart .tot{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;bottom:-1px;background:var(--card);padding:14px 0 4px}
+#dcart .tot b{font-size:1.35rem;color:var(--pine)}
+#dcart #send{min-height:44px;padding:10px 18px}
+#dgroup .group-dg{max-height:90dvh}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid rgba(152,116,75,.55);outline-offset:3px}
+@media(max-width:820px){
+ header{left:3vw;right:3vw;top:8px}
+ .hd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:8px 12px}
+ .brand{grid-column:1;grid-row:1}
+ .tools{grid-column:2;grid-row:1}
+ .nav{grid-column:1/-1;grid-row:2;order:initial;width:100%;display:flex;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;white-space:nowrap;padding:2px 0 4px;gap:4px}
+ .nav::-webkit-scrollbar{display:none}
+ .nav a{flex:0 0 auto;padding:8px 10px}
+ .car{margin-top:0}
+ .car .cn{max-width:34em}
+ #menu .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+ #menu .pc .im{min-height:0}
+ #menu .pc .tx{padding:14px}
+ #dcart{width:min(96vw,560px)}
+}
+@media(max-width:520px){
+ .wrap{width:90vw}
+ .hd{padding:7px 10px}
+ .brand{font-size:.95rem;letter-spacing:.08em}
+ .mk{width:54px}
+ .tools .btn{display:none}
+ .nav a{font-size:.78rem;padding:7px 9px}
+ .car{height:76svh;min-height:540px}
+ .sl::after{background:linear-gradient(90deg,rgba(15,35,24,.76),rgba(15,35,24,.3) 78%),linear-gradient(0deg,rgba(15,35,24,.45),transparent 48%)}
+ .cn{left:6vw;right:6vw;bottom:17%}
+ .cn h1,.cn h2{font-size:clamp(1.8rem,8vw,2.2rem);line-height:1.3}
+ .cn p{font-size:.9rem;max-width:28em}
+ .hero-actions{align-items:flex-start;gap:10px}
+ .hero-actions .btn{padding:10px 14px;font-size:.84rem}
+ .hero-link{font-size:.82rem}
+ .ctl{left:6vw;bottom:4%}
+ section{padding:58px 0}
+ #menu .grid{gap:10px}
+ #menu .pc .im{aspect-ratio:1/1}
+ #menu .pc .tx{padding:10px 9px 12px;gap:5px}
+ #menu .pc h3{font-size:.94rem;line-height:1.45}
+ #menu .pc .tx>p{font-size:.76rem;line-height:1.55;min-height:3.1em}
+ #menu .pc-price{font-size:.72rem;white-space:nowrap}
+ #menu .pc-actions{grid-template-columns:1fr;gap:6px}
+ #menu .pc-actions .btn{min-height:36px;font-size:.76rem}
+ #menu .tabs{display:flex;overflow-x:auto;white-space:nowrap;padding-bottom:5px}
+ #menu .tabs button{flex:0 0 auto}
+ #custom .simg{gap:20px}
+ #custom .pv{width:min(100%,320px);margin:auto}
+ #custom .dr{gap:6px}
+ #custom .dr button{font-size:.8rem;padding:8px 9px}
+ #custom .chips label span{padding:7px 10px;font-size:.82rem}
+ #dcart{width:100vw;max-width:none;max-height:92dvh;margin:auto 0 0;border-radius:12px 12px 0 0}
+ #dcart .dg{max-height:92dvh;padding:24px 18px calc(20px + env(safe-area-inset-bottom,0px))}
+ #dcart #cl{max-height:48dvh}
+ #dcart .ci{gap:8px}
+ #dcart .ci-price{font-size:.9rem}
+ #dcart .tot{bottom:0}
+ .bar{left:3vw;right:3vw;bottom:calc(8px + env(safe-area-inset-bottom,0px));padding:7px;gap:6px}
+ .bar .btn{font-size:.82rem}
+}
+@media(max-width:360px){
+ #menu .pc-price{font-size:.66rem}
+ #menu .pc-actions .btn{font-size:.7rem}
+ .nav a{padding-inline:7px}
+}
+
 </style>
 </head>
 <body>
@@ -294,5 +411,44 @@ function promo(n){$('pk').textContent=n[1];$('pt').textContent=n[2];$('pb').text
 $('newsl').innerHTML=N.map(function(n,k){return '<li><button data-n="'+k+'"><time>'+n[0]+'</time><b>'+n[1]+'</b><span>'+n[2]+'</span><i>›</i></button></li>'}).join('');$('newsl').onclick=function(e){var b=e.target.closest('[data-n]');if(b)promo(N[+b.dataset.n])};$('pgo').onclick=function(){$('dpromo').close()};
 (function(){var sel=$('city'),g=$('stg'),cs=['全部縣市'].concat(S.map(function(x){return x[0]}).filter(function(x,i,a){return a.indexOf(x)===i}));sel.innerHTML=cs.map(function(x){return '<option>'+x+'</option>'}).join('');function draw(){g.innerHTML=S.filter(function(x){return sel.value==='全部縣市'||x[0]===sel.value}).map(function(x){return '<div class="st"><h3>'+x[1]+'</h3><p>'+x[2]+'<br>營業時間 '+x[3]+'</p><a class="btn s o" href="#stores">導航（示意）</a></div>'}).join('')}sel.onchange=draw;draw()})();
 sim();cartUI();</script>
+
+<script>
+/* Keep identical drink configurations together and make cart feedback consistent. */
+(function(){
+ function addCartLine(item){
+   var same=cart.find(function(x){return x.i===item.i&&x.s===item.s&&x.su===item.su&&x.ic===item.ic});
+   if(same){
+     if(same.qty>=30){toast('單一品項最多 30 杯');return}
+     same.qty=Math.min(30,(Number(same.qty)||1)+(Number(item.qty)||1));
+   }else{
+     cart.push({i:item.i,n:item.n,s:item.s,su:item.su,ic:item.ic,p:item.p,qty:Math.min(30,Math.max(1,Number(item.qty)||1))});
+   }
+   cartUI();saveCart();
+   var count=cart.reduce(function(n,x){return n+(Number(x.qty)||1)},0);
+   toast('已加入點單，目前共 '+count+' 杯');
+ }
+ document.addEventListener('click',function(e){
+   var quick=e.target.closest('[data-quick]');
+   if(!quick)return;
+   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+   var p=P[Number(quick.dataset.quick)];
+   if(!p)return;
+   addCartLine({i:p.i,n:p.n,s:'M',su:'半糖',ic:'少冰',p:p.m,qty:1});
+ },true);
+ $('add').onclick=function(){
+   var p=P[st.i];
+   addCartLine({i:p.i,n:p.n,s:st.size,su:SU[st.su],ic:IC[st.ic],p:st.size==='M'?p.m:p.l,qty:1});
+ };
+ function updateCartHeading(){
+   var count=cart.reduce(function(n,x){return n+(Number(x.qty)||1)},0);
+   var title=$('cart-title');
+   if(title)title.textContent='我的點單（'+count+' 杯）';
+ }
+ var oldCartUI=cartUI;
+ cartUI=function(){oldCartUI();updateCartHeading()};
+ updateCartHeading();
+})();
+</script>
+
 </body>
 </html>
